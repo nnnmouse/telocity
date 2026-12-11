@@ -1,0 +1,1200 @@
+{
+  "e": {
+    "c": {
+      "cfg": {
+        "editorNotFound": "Aucun éditeur de texte approprié n'a pu être lancé automatiquement. Veuillez définir la variable d'environnement $EDITOR sur votre éditeur de texte préféré.",
+        "failedToWriteLocale": "Échec de l'écriture du fichier de locale : {{ .ErrorMessage }}",
+        "invalidLocale": "Locale invalide : '{{ .Lang }}'."
+      },
+      "cm": {
+        "diffLineCount": "Les fichiers d'entrée contiennent un nombre de lignes non vides différent.",
+        "diffLineCount1": " - Entrée 1 ({{ .File1 }}) : {{ .Lines1 }} lignes.",
+        "diffLineCount2": " - Entrée 2 ({{ .File2 }}) : {{ .Lines2 }} lignes.",
+        "invalidWidth": "Largeur de colonne invalide : '{{ .Width }}'. La largeur doit être un entier positif.",
+        "missingArgs": "Arguments obligatoires manquants. Attendu : <file1> <file2> <target>"
+      },
+      "co": {
+        "coError": "Impossible de charger le module pour la commande '{{ .Command }}'. Génération de la complétion ignorée."
+      },
+      "jd": {
+        "emptyJson": "Le JSON cible ne contient aucun élément à découper.",
+        "invalidJson": "Échec de l'analyse du JSON depuis '{{ .FilePath }}'.",
+        "invalidSplitSize": "Paramètre de taille de découpage invalide : '{{ .Size }}'. Doit être un entier positif."
+      },
+      "mg": {
+        "extensionRequired": "Une extension de fichier est requise. Fournissez-la avec l'option -e ou --extension."
+      },
+      "or": {
+        "apiKeyRequired": "Une clé d'API OpenRouter est requise. Fournissez-la via --apikey, une configuration prédéfinie avec --params, ou la variable d'environnement TELOCITYKEY.",
+        "contentFilterTriggered": "Réponse bloquée par le filtre de contenu (finish_reason: content_filter)",
+        "fetchFailed": "Échec de la récupération des informations de la clé OpenRouter. Statut : {{ .Status }}. Réponse : {{ .Error }}",
+        "invalidResponse": "Échec de la récupération du statut de la clé. Vérifiez que la configuration chargée contient une clé d'API OpenRouter valide.",
+        "jsonParseFailed": "Échec de l'analyse de la ligne JSON : {{ .Error }}",
+        "maxTokensReached": "Limite maximale de tokens atteinte (finish_reason: length)",
+        "missingResponseField": "Le champ de réponse est manquant ou nul.",
+        "requestTimedOut": "La requête a expiré après {{ .Seconds }} secondes.",
+        "responseExecutionFailedOrCancelled": "L'exécution de la réponse a été {{Reason}} (statut: incomplete)"
+      },
+      "rd": {
+        "noPortAvailable": "Aucun port disponible trouvé après 4 tentatives.",
+        "unkServError": "Une erreur d'exécution du serveur s'est produite : {{ .Unk }}"
+      },
+      "rm": {
+        "binRequired": "Un nom de modèle ou l'option --all est requis lorsque vous utilisez --bin.",
+        "modelRequired": "Un nom de modèle ou l'option --all est requis lorsque vous utilisez --model."
+      },
+      "sp": {
+        "invalidSplitSize": "Taille de découpage invalide : '{{ .Size }}'. La taille doit être un nombre positif."
+      },
+      "st": {
+        "delimiterPairRequired": "Les délimiteurs de début et de fin sont tous les deux requis."
+      },
+      "tc": {
+        "failedToDownload": "Échec du téléchargement de '{{ .ModelUrl }}' : {{ .Status }} {{ .StatusText }}",
+        "invalidJsonlSource": "Le fichier d'entrée n'est pas un fichier source JSONL valide.",
+        "modelDownloadError": "Une erreur s'est produite lors du téléchargement du modèle : {{ .ErrorMessage }}",
+        "modelNotFoundForDownload": "Le modèle '{{ .ModelName }}' est introuvable.",
+        "poolShuttingDown": "Le pool de workers se ferme.",
+        "tokenizerDoesNotExist": "Aucun tokenizer pour le preset '{{ .PresetName }}' n'existe.",
+        "tokenizerFilesNotFound": "Échec du chargement des fichiers de tokenizer pour '{{ .TokenizerName }}'.",
+        "workerCrashedCode": "Le worker a échoué avec le code {{ .Code }}."
+      }
+    },
+    "lcli": {
+      "booleanWithValue": "L'option '{{ .Option }}' ne prend pas d'argument.",
+      "causePrefix": "Cause :",
+      "cfgCouldNotBeLoaded": "Le fichier de configuration n'a pas pu être chargé depuis '{{ .UserConfigPath }}'.",
+      "commandNotImplemented": "Commande non implémentée : '{{ .CommandAlias }}'.",
+      "missingValue": "L'argument de l'option '{{ .Option }}' est manquant.",
+      "notInteractive": "La confirmation interactive n'est pas prise en charge en mode sans surveillance.",
+      "processingAborted": "Traitement interrompu.",
+      "unexpectedPositional": "Argument positionnel inattendu : '{{ .Argument }}'.",
+      "unknownErrorOccurred": "Une erreur inconnue s'est produite.",
+      "unknownOption": "Option inconnue : '{{ .Option }}'."
+    },
+    "lllm": {
+      "accountWideError": "[FATAL] Erreur globale du compte {{ .Status }} rencontrée. Annulation immédiate de l'exécution du lot.",
+      "audioNotSupportedModality": "La modalité audio n'est pas prise en charge par les API Responses ou Completions.",
+      "availableLanguagesList": "Options disponibles pour ce modèle : {{ .List }}",
+      "contentFilterTriggered": "Génération arrêtée car la sortie a déclenché les filtres de sécurité de contenu du backend.",
+      "emptyFile": "Le fichier est vide ou ne contient que des espaces.",
+      "endpointRequired": "Erreur de configuration : le paramètre 'endpoint' explicite est manquant. Toutes les configurations de modèles et les presets d'exécution doivent déclarer explicitement un endpoint cible.",
+      "failedLock": "Échec de l'acquisition du fichier de verrou.",
+      "failedToParseStreamChunk": "Échec de l'analyse du chunk de flux : {{ .Error }}",
+      "failedToSaveProgress": "Échec de la sauvegarde de la progression du lot.",
+      "failureMeansDeathStopped": "Échec rencontré et failureMeansDeath est actif. Arrêt du traitement par lot.",
+      "fileNotFound": "Fichier introuvable : '{{ .FilePath }}'.",
+      "hardTimeOut": "Délai d'expiration maximal dépassé. La requête a pris trop de temps pour s'exécuter.",
+      "idleTimeOut": "Délai d'inactivité dépassé. Aucune donnée n'a été reçue du serveur.",
+      "initializingBatch": "Une erreur s'est produite lors de l'initialisation du traitement par lot.",
+      "invalidEndpoint": "L'endpoint configuré '{{ .Endpoint }}' est invalide. Endpoints disponibles : {{ .Available }}.",
+      "invalidFileSize": "La taille du fichier dépasse la limite maximale de {{ .MAX_SIZE_MB }} MB.",
+      "invalidLanguageInput": "La langue '{{ .Input }}' n'a pas pu être résolue. Vouliez-vous dire '{{ .Closest }}' ?",
+      "invalidLanguageInputNoSuggestion": "La langue '{{ .Input }}' n'a pas pu être résolue.",
+      "invalidReasoningType": "Type de raisonnement invalide '{{ .Type }}' pour le preset de modèle '{{ .Model }}'.",
+      "invalidRegex": "Motif d'expression régulière invalide '{{ .Pattern }}' : {{ .Error }}",
+      "jsonlContentFilter": "[ERREUR : Réponse bloquée par le filtre de contenu (finish_reason: content_filter)]",
+      "jsonlContentFilterIncomplete": "[ERREUR : Réponse bloquée par le filtre de contenu (statut: incomplete, raison: content_filter)]",
+      "jsonlError": "[ERREUR : {{ .Message }}]",
+      "jsonlExecutionIncomplete": "[ERREUR : Exécution de la réponse {{ .Reason }} (statut: incomplete, raison: {{ .Reason }})]",
+      "jsonlGenError": "Une erreur s'est produite lors de la génération du fichier JSONL.",
+      "jsonlMalformedLine": "[LIGNE MALFORMÉE]",
+      "jsonlMaxTokensIncomplete": "[ERREUR : Limite maximale de tokens atteinte (statut: incomplete, raison: {{ .Reason }})]",
+      "jsonlMaxTokensLength": "[ERREUR : Limite maximale de tokens atteinte (finish_reason: length)]",
+      "jsonlStatusError": "[ERREUR (Statut {{ .Status }}) : {{ .Message }}]",
+      "jsonlStreamTerminatedError": "[ERREUR : Flux terminé avec une erreur finish_reason]",
+      "jsonlUnrecognizedFormat": "[ERREUR : Format de réponse non reconnu ou inconnu pour {{ .CustomId }}]",
+      "llmAPICall": "Erreur lors de l'appel API : ",
+      "maxFailReached": "Traitement par lot interrompu. Le seuil maximal autorisé de {{ .MaxFail }} tentatives brutes échouées a été atteint.",
+      "maxTokensLimitReached": "Génération tronquée car la limite maximale de tokens de sortie a été atteinte.",
+      "mediaNotSupportedCompletions": "Les médias (audio/images) ne sont pas pris en charge par l'API Completions.",
+      "networkErrorOpenAI": "Une erreur réseau s'est produite lors de l'appel à '{{ .URL }}'.",
+      "networkErrorReason": " Raison : {{ .Code }}",
+      "noFilesFound": "Aucun fichier correspondant aux critères trouvé (extension : .{{ .Extension }}, filtres appliqués).",
+      "openaiApiError": "L'appel API a échoué avec le statut {{ .Status }} : {{ .Message }}",
+      "partFileCollision": "Collision de fichier de partie",
+      "promptBlockedWarning": "[AVERTISSEMENT] Prompt bloqué par un possible filtre de sécurité/guardrails (HTTP 403). Nouvelles tentatives ignorées.",
+      "promptMissing": "Aucun prompt n'a été fourni via la CLI ou le fichier de configuration. Abandon.",
+      "responseNull": "Le corps de la réponse de l'API est nul.",
+      "sourceAndTargetMustBeDifferent": "Les chemins source et cible doivent être différents.",
+      "sourceRequired": "Le chemin source est requis.",
+      "sourceTargetRequired": "Les chemins source et cible sont requis.",
+      "streamEndedPrematurely": "Le flux s'est terminé prématurément, sans signal [DONE].",
+      "streamInterrupted": "Flux interrompu avec une erreur : {{ .ErrorContent }}",
+      "streamTerminatedError": "Flux terminé en raison d'une erreur (finish_reason: error)",
+      "targetFileExists": "Le chemin cible existe déjà : '{{ .TargetPath }}'.",
+      "tExceeded": "Délai d'inactivité dépassé",
+      "undefinedParam": "Le preset de paramètre demandé '{{ .ParamKey }}' est non défini.",
+      "undefinedPromptPreset": "Le preset de prompt demandé '{{ .PresetKey }}' est introuvable ou vide dans les templates de configuration.",
+      "unknownOpenAIError": "Une erreur inconnue s'est produite lors de la communication avec l'API.",
+      "unknownStatusCodeError": "Erreur de code de statut inconnu"
+    },
+    "v": {
+      "audioNotFound": "Fichier audio introuvable : '{{ .Audio }}'.",
+      "imageNotFound": "Avertissement : fichier image introuvable, ignoré : '{{ .Image }}'.",
+      "invalidAllowH2": "L'option HTTP/2 doit être une valeur booléenne (true ou false), reçue : {{ .Value }}.",
+      "invalidAPIKey": "Clé d'API invalide fournie : {{ .APIKey }}",
+      "invalidArgArray": "Tableau d'arguments invalide fourni : {{ .OptionValue }}",
+      "invalidAudioOption": "Objet audio invalide.",
+      "invalidBatchSize": "Taille de lot invalide. Doit être un entier entre 1 et 1000. Fourni : {{ .BatchSize }}",
+      "invalidChunkSize": "Taille de chunk invalide. Doit être un entier entre 1 et 500000. Fourni : {{ .ChunkSize }}",
+      "invalidDataURI": "Format d'image invalide. Une chaîne data URI commençant par 'data:' était attendue, mais reçu : {{ .Value }}",
+      "invalidDelayValue": "Delay ou RetryDelay doit être un nombre non négatif.",
+      "invalidExtraBodyType": "Le paramètre 'extra_body' doit être une structure d'objet JSON valide, mais reçu : {{ .Value }}",
+      "invalidImageArray": "Entrée image invalide. Un tableau de data URIs était attendu, mais reçu : {{ .Value }}",
+      "invalidIndex": "Index de départ invalide. Doit être un entier non négatif. Fourni : {{ .Index }}",
+      "invalidMaxTokensRange": "Le paramètre max_tokens doit être un entier positif supérieur ou égal à 1.",
+      "invalidModel": "Nom de modèle invalide fourni : {{ .Model }}",
+      "invalidOption": "Valeur d'option invalide : {{ .Value }}.",
+      "invalidParallelSize": "Limite de concurrence invalide. Doit être un entier entre 1 et 128. Fourni : {{ .Parallel }}",
+      "invalidPenaltyRange": "La pénalité de fréquence/présence doit être un nombre compris entre -2.0 et 2.0.",
+      "invalidPrompt": "Prompt invalide fourni. Doit être une chaîne non vide.",
+      "invalidSessionId": "session_id invalide.",
+      "invalidTemperatureRange": "La température doit être un nombre compris entre 0.0 et 2.0.",
+      "invalidTempValueRange": "La valeur de température {{ .Value }} doit être un nombre compris entre 0.0 et 2.0.",
+      "invalidTempValues": "L'option 'tempValues' doit être un tableau de nombres, reçu {{ .Value }}.",
+      "invalidTopKRange": "Top_k doit être un entier positif.",
+      "invalidTopPRange": "Top_p doit être un nombre compris entre 0.0 et 1.0.",
+      "invalidURL": "URL invalide fournie : {{ .URL }}",
+      "invalidURLScheme": "Schéma d'URL invalide. Doit commencer par http:// ou https://. Fourni : {{ .URL }}",
+      "mutuallyExclusiveMedia": "Impossible d'utiliser l'audio et les images en même temps.",
+      "mutuallyExclusivePrompts": "Plusieurs sources de prompt fournies. Veuillez fournir au plus une source de prompt (argument positionnel de la CLI, --pselector ou --partial).",
+      "seedMustBePositiveInteger": "Seed doit être un entier positif.",
+      "unsupportedAudioType": "Type audio non pris en charge '{{ .Ext }}' pour le fichier '{{ .Audio }}'. Pris en charge : mp3, mp4, mpeg, mpga, m4a, wav, webm.",
+      "unsupportedImageType": "Avertissement : le motif glob d'image '{{ .Args }}' n'a correspondu à aucun fichier pris en charge.",
+      "unsupportedImageType2": "Type d'image non pris en charge '{{ .Ext }}' ignoré pour le fichier : '{{ .Image }}'."
+    }
+  },
+  "help": {
+    "commands": {
+      "avg": {
+        "description": "Calcule le nombre moyen de caractères (graphèmes) et d'octets par ligne non vide d'un fichier.",
+        "flags": {},
+        "usage": "Usage : telocity avg <source_path>"
+      },
+      "bg": {
+        "description": "Génère un lot de requêtes JSONL structuré à partir d'un fichier texte source pour les tâches de traduction.",
+        "flags": {
+          "chunksize": "Nombre de lignes par chunk/requête. (par défaut : {{ .ChunkSize }})",
+          "context": "Contexte supplémentaire ou chemin d'un fichier contenant le contexte à inclure dans le prompt pour chaque chunk.",
+          "model": "Remplace le modèle spécifié dans le jeu de paramètres.",
+          "params": "Jeu de paramètres à utiliser pour la configuration du prompt et du modèle. (par défaut : {{ .DefaultModel }})",
+          "reason": "Active ou désactive le mode raisonnement pour les presets qui le prennent en charge (inverse le réglage par défaut).",
+          "regex": "Motif d'expression régulière utilisé pour segmenter le fichier source en chunks, au lieu de la taille de chunk par ligne.",
+          "source": "Langue source pour les prompts de traduction.",
+          "target": "Langue cible pour les prompts de traduction."
+        },
+        "footer": "\nJeux de paramètres disponibles :\n{{ .ModelParamList }}\n\nFormats JSONL disponibles :\n{{ .FormatsList }}",
+        "usage": "Usage : telocity bg [options] <source_file> <target_jsonl_file>"
+      },
+      "bg2": {
+        "description": "Génère un lot de requêtes JSONL structuré pour des transformations de texte générales. Si le fichier source est omis ou défini sur '-', l'entrée standard (stdin) est traitée.",
+        "flags": {
+          "chunksize": "Nombre de caractères par chunk/requête. (par défaut : {{ .ChunkSize }})",
+          "model": "Remplace le modèle spécifié dans le jeu de paramètres.",
+          "params": "Jeu de paramètres à utiliser pour la configuration du prompt et du modèle. (par défaut : {{ .DefaultModel }})",
+          "prompt": "Le prompt (ou le chemin d'un fichier contenant le prompt) à placer devant chaque chunk. Remplace le prompt préfixé du preset.",
+          "pselector": "Recherche et utilise un preset de prompt des templates de configuration comme instruction.",
+          "reason": "Active ou désactive le mode raisonnement pour les presets qui le prennent en charge (inverse le réglage par défaut).",
+          "sysprompt": "Prompt système ou chemin d'un fichier contenant le prompt système à utiliser. Remplace le prompt système du preset."
+        },
+        "footer": "\nJeux de paramètres disponibles :\n{{ .ModelParamList }}\n\nFormats JSONL disponibles :\n{{ .FormatsList }}",
+        "usage": "Usage : telocity bg2 [options] [source_file] <target_jsonl_file>"
+      },
+      "br": {
+        "description": "Exécute nativement un lot de travail JSONL, gère les nouvelles tentatives et les sorties structurées, ou exporte un JSONL terminé vers du texte brut. Si le chemin cible est omis, il est dérivé automatiquement du chemin source.",
+        "flags": {
+          "apikey": "Clé d'API.",
+          "batchsize": "Remplace la taille du lot JSONL (par défaut : {{ .BatchSize }}).",
+          "export": "Exporte un fichier JSONL de sortie déjà terminé vers un fichier texte standard.",
+          "model": "Remplacement du modèle.",
+          "parallel": "Remplace la limite de requêtes concurrentes JSONL (par défaut : {{ .Parallel }}).",
+          "params": "Preset de modèle depuis lequel extraire les réglages (par défaut : {{ .DefaultModel }}).",
+          "reason": "Active ou désactive le mode raisonnement pour les presets qui le prennent en charge (inverse le réglage par défaut).",
+          "retry": "Ne relance que les requêtes échouées d'une exécution précédente. Prend en argument le fichier de sortie cible de l'exécution de relance.",
+          "stream": "Active le streaming en temps réel vers le terminal si la taille du lot est 1. (Note : le streaming ignore la préservation des métadonnées du backend).",
+          "url": "URL de base de l'API (ajoute automatiquement l'endpoint JSONL)."
+        },
+        "footer": "Presets disponibles :\n{{ .ModelParamList }}",
+        "usage": "Usage : telocity br [options] <source_jsonl> [target]"
+      },
+      "cfg": {
+        "description": "Gère la configuration de l'application et la locale active.",
+        "flags": {
+          "edit": "Ouvre le fichier de configuration utilisateur dans l'éditeur par défaut.",
+          "lang": "Définit la langue de l'application.",
+          "remove": "Supprime les fichiers de configuration utilisateur (demande une confirmation)."
+        },
+        "footer": "Locales prises en charge :\n{{ .LocaleList }}",
+        "usage": "Usage : telocity cfg [options]"
+      },
+      "cm": {
+        "description": "Compare et fusionne deux fichiers texte côte à côte dans un seul fichier de sortie.",
+        "flags": {
+          "force": "Force la fusion même si les deux fichiers d'entrée ont un nombre de lignes différent.",
+          "width": "Définit la largeur (en colonnes) de chaque moitié de la sortie. (par défaut : {{ .Width }})"
+        },
+        "usage": "Usage : telocity cm <file1> <file2> <target> [options]"
+      },
+      "jd": {
+        "description": "Compare les clés de traduction JSON structurées, fusionne les nouvelles traductions ou découpe proprement les fichiers tout en préservant les chemins hiérarchiques.",
+        "flags": {
+          "merge": "Met à jour le JSON cible sur place avec les valeurs localisées d'une carte de traduction secondaire.",
+          "size": "Taille maximale en KO de chaque fichier découpé (par défaut 20).",
+          "split": "Découpe proprement un fichier JSON hiérarchique en plusieurs parties tout en préservant les structures de chemins d'objets."
+        },
+        "usage": "Usage : telocity jd <source_json> <target_json/target_dir> [output_json] [options]"
+      },
+      "mg": {
+        "description": "Recherche et fusionne récursivement des fichiers texte depuis un dossier source. Prend en charge le filtrage glob via les options ou les fichiers .mginclude/.mgignore.",
+        "flags": {
+          "exclude": "Motifs glob à exclure (séparés par des deux-points, p. ex. \"tests/**:node_modules/**\") ou un chemin vers un fichier contenant des motifs.",
+          "extension": "L'extension de fichier à rechercher (obligatoire).",
+          "failed": "Fusionne les relances réussies dans le fichier de sortie d'origine. Requiert <original_jsonl> <retry_jsonl> [output_file].",
+          "include": "Motifs glob à inclure (séparés par des deux-points, p. ex. \"src/**:libs/**\") ou un chemin vers un fichier contenant des motifs.",
+          "noignore": "Ne lit ni n'applique les règles des fichiers .mgignore locaux.",
+          "params": "Le preset de configuration de paramètres à utiliser pour résoudre la stratégie cible et les formats JSONL."
+        },
+        "usage": "Usage : telocity mg <source_directory> [target_directory] [options]"
+      },
+      "or": {
+        "description": "Récupère et affiche les limites de la clé d'API OpenRouter, l'usage quotidien et les crédits restants.",
+        "flags": {
+          "apikey": "La clé d'API OpenRouter à interroger. Remplace toutes les autres configurations de clé.",
+          "help": "Affiche l'aide de cette commande.",
+          "params": "Clé de configuration prédéfinie utilisée pour rechercher la clé d'API de secours."
+        },
+        "usage": "Usage : telocity or [options]"
+      },
+      "os": {
+        "description": "Exécute un prompt unique et ponctuel contre un LLM. Le prompt peut être un texte littéral ou un chemin de fichier. Prend en charge le contexte depuis l'entrée standard (stdin), des fichiers texte, des images et de l'audio.",
+        "flags": {
+          "apikey": "Fournit une clé d'API pour la requête.",
+          "audio": "Chemin d'un fichier audio pour le contexte audio. Formats pris en charge : mp3, mp4, mpeg, mpga, m4a, wav, webm.",
+          "chunksize": "La taille de chunk utilisée pour tronquer le texte d'entrée.",
+          "file": "Chemin d'un fichier texte à ajouter au prompt comme contexte.",
+          "image": "Chemin de la ou des images pour le contexte visuel. Prend en charge les motifs glob et les listes séparées par des deux-points (p. ex. \"img1.jpg:*.png\"). Formats pris en charge : png, jpg/jpeg, gif, webp.",
+          "model": "Remplace le nom de modèle spécifié dans le preset.",
+          "outfile": "Chemin de sauvegarde de la sortie du LLM, offrant une alternative à l'argument positionnel [output_file].",
+          "params": "Sélectionne un preset de paramètres de modèle (par défaut : {{ .DefaultModel }}).",
+          "partial": "Recherche un preset de prompt et tronque le texte d'entrée au premier chunk de lignes.",
+          "pselector": "Recherche et utilise un preset de prompt des templates de configuration comme instruction.",
+          "reason": "Active ou désactive le mode raisonnement pour les presets qui le prennent en charge (inverse le réglage par défaut).",
+          "url": "Remplace l'URL de l'endpoint API."
+        },
+        "footer": "Presets disponibles :\n{{ .ModelParamList }}",
+        "usage": "Usage : telocity os \"<prompt>\" [output_file] [options]"
+      },
+      "rd": {
+        "description": "Lance un serveur web local pour afficher un fichier texte dans un lecteur paginé sans distraction.",
+        "flags": {},
+        "usage": "Usage : telocity rd [source_path]"
+      },
+      "rm": {
+        "description": "Gère et supprime les tokenizers de modèles téléchargés et les fichiers de configuration.",
+        "flags": {
+          "all": "Supprime tous les modèles ou binaires ciblés.",
+          "bin": "Cible les fichiers binaires compilés du modèle (.bin).",
+          "force": "Force la suppression sans confirmation.",
+          "model": "Cible les fichiers de configuration du modèle (.json et _config.json)."
+        },
+        "usage": "Usage : telocity rm [model_name] [options]"
+      },
+      "sp": {
+        "description": "Découpe un gros fichier texte en parties plus petites sans casser les lignes. Si le dossier cible est omis, un sous-dossier est créé automatiquement.",
+        "flags": {
+          "size": "La taille maximale de chaque partie en mégaoctets (par défaut : {{ .Size }})."
+        },
+        "usage": "Usage : telocity sp <source_path> [target_directory] [options]"
+      },
+      "st": {
+        "description": "Supprime ou extrait le contenu entre des délimiteurs spécifiés. Lit depuis l'entrée standard (stdin) si '-' est utilisé, et sort vers stdout si le chemin cible est omis.",
+        "flags": {
+          "brainrot": "Normalise les espacements de paragraphes en doubles sauts de ligne.",
+          "compress": "Compresse et supprime les lignes vides consécutives dans la sortie.",
+          "enddelimiter": "Le délimiteur de fin.",
+          "extracttag": "Extrait le contenu entre les délimiteurs au lieu de le supprimer.",
+          "params": "Utilise les délimiteurs de début/fin d'un preset.",
+          "startdelimiter": "Le délimiteur de début.",
+          "unformat": "Supprime le formatage markdown de base (gras/italique)"
+        },
+        "footer": "Presets disponibles avec tags :\n{{ .ReasoningTagParamList }}",
+        "usage": "Usage : telocity st [options] [source_path] [target_path]"
+      },
+      "tc": {
+        "description": "Compte le nombre exact de tokens dans un fichier JSONL source à l'aide d'un tokenizer téléchargé propre au modèle.",
+        "flags": {
+          "params": "Le preset de modèle dont le tokenizer doit être utilisé (par défaut : {{ .DefaultModel }})."
+        },
+        "footer": "\nTokenizers disponibles :\n{{ .TokenParamList }}",
+        "usage": "Usage : telocity tc <source_jsonl_path> [options]"
+      },
+      "tc2": {
+        "description": "Calcule les statistiques de consommation de tokens pour un fichier texte brut découpé en chunks consécutifs bornés par des lignes.",
+        "flags": {
+          "chunksize": "Limite manuelle de lignes pour chaque segment de chunk de traitement.",
+          "params": "Le profil de configuration du tokenizer cible à charger et à utiliser pour les calculs."
+        },
+        "usage": "Usage : telocity tc2 <file> [options]"
+      }
+    },
+    "generic": {
+      "commandDescriptions": {
+        "avg": "Calcule la longueur moyenne des lignes d'un fichier.",
+        "bg": "Génère un fichier de lot JSONL pour les prompts de traduction.",
+        "bg2": "Génère un fichier de lot JSONL pour les prompts de transformation génériques.",
+        "br": "Exécuteur et exportateur natif de lots JSONL.",
+        "cfg": "Gère la configuration de l'application et la localisation.",
+        "cm": "Compare et fusionne deux fichiers côte à côte.",
+        "jd": "Analyse, fusionne ou découpe des fichiers JSON structurés.",
+        "mg": "Fusionne récursivement des fichiers texte depuis un dossier.",
+        "or": "Affiche les limites et les statistiques de la clé d'API OpenRouter.",
+        "os": "Exécute un prompt unique avec un contexte fichier/média facultatif.",
+        "rd": "Lance un serveur web local pour la lecture paginée.",
+        "rm": "Supprime les binaires de tokenizers de modèles téléchargés.",
+        "sp": "Découpe un gros fichier en parties plus petites selon la taille.",
+        "st": "Supprime ou extrait le texte entre des délimiteurs.",
+        "tc": "Compte les tokens dans un fichier de requêtes par lot JSONL.",
+        "tc2": "Compte les tokens dans un fichier texte brut par segments de chunks."
+      },
+      "commandHeader": "Commandes :",
+      "flags": { "version": "Affiche la version de l'application." },
+      "footer": "Pour plus d'informations sur une commande, utilisez `telocity <command> --help`.",
+      "globalOptionsHeader": "Options globales :",
+      "header": "telocity : un outil de traitement par lot de texte avec des LLM.",
+      "usage": "Usage : telocity <command> [options]"
+    },
+    "optionsHeader": "Options"
+  },
+  "languages": {
+    "_LLM_INSTRUCTIONS_ALIASES": "RÈGLES POUR GÉNÉRER DES ALIAS :\nPour chaque entrée de langue, enrichissez le tableau 'aliases' avec une liste exhaustive de termes de recherche en minuscules qu'un utilisateur francophone (France) pourrait saisir. Incluez :\n1. CODES : les codes ISO standard à 2 et 3 lettres (p. ex. 'ja', 'jpn', 'fr', 'fra').\n2. NOMS : le nom de la langue en anglais, dans son écriture d'origine (p. ex. '日本語', 'Español') et dans la langue de traduction cible (p. ex. 'フランス語').\n3. RÉGIONS : le nom du pays ou de la région de base dans la langue de traduction cible (p. ex. 'フランス', '西班牙', 'spain').\n4. SAISIE & ÉCRITURES : pour les écritures non latines, incluez les romanisations standard et les chaînes de saisie clavier IME (p. ex. pinyin 'xibanyayu', 'zhongwen' ; hiragana/romaji 'にほんご', 'nihongo'). Pour les écritures latines, incluez les variantes sans accents (p. ex. 'espanol', 'francais').\n5. VARIANTES : les conventions de dénomination alternatives courantes ou les dialectes régionaux (p. ex. 'mandarin', 'castellano').\nVeillez à ce que toutes les valeurs soient en minuscules, uniques, strictement pertinentes et linguistiquement authentiques dans le contexte de la langue cible. Évitez les contaminations entre langues et les erreurs de traduction phonétique (p. ex. ne pas traduire Tagalog par '他ガログ').",
+    "ARABIC": {
+      "aliases": [
+        "al-arabiyyah",
+        "ar",
+        "ara",
+        "arab",
+        "arabia",
+        "arabic",
+        "arabe",
+        "arabi",
+        "arabie",
+        "arabie saoudite",
+        "algerie",
+        "maroc",
+        "saudite",
+        "tunisie",
+        "العربية"
+      ],
+      "name": "Arabe"
+    },
+    "BENGALI": {
+      "aliases": [
+        "bangla",
+        "bangala",
+        "bangladesh",
+        "ben",
+        "bengal",
+        "bengale",
+        "bengali",
+        "bn",
+        "বাংলা"
+      ],
+      "name": "Bengali"
+    },
+    "BURMESE": {
+      "aliases": [
+        "bur",
+        "burma",
+        "burmai",
+        "burmese",
+        "birman",
+        "birmane",
+        "birmanie",
+        "my",
+        "mya",
+        "myanmar",
+        "myanmasa",
+        "မြန်မာစာ"
+      ],
+      "name": "Birman"
+    },
+    "CANTONESE": {
+      "aliases": [
+        "cantonais",
+        "cantonese",
+        "cantones",
+        "guangdong",
+        "guangdongais",
+        "guangzhou",
+        "hk",
+        "hong kong",
+        "hong-kong",
+        "macau",
+        "macao",
+        "yue",
+        "广东话",
+        "廣東話"
+      ],
+      "name": "Cantonais"
+    },
+    "CHINESE": {
+      "aliases": [
+        "chi",
+        "china",
+        "chinese",
+        "chinois",
+        "chine",
+        "cn",
+        "guoyu",
+        "han",
+        "hanyu",
+        "mandarin",
+        "putonghua",
+        "putonghuayu",
+        "sinologue",
+        "zh",
+        "zhongguo",
+        "zhongwen",
+        "中文",
+        "普通话",
+        "汉语",
+        "漢語"
+      ],
+      "name": "Chinois"
+    },
+    "CZECH": {
+      "aliases": [
+        "ces",
+        "cesky",
+        "cestina",
+        "cs",
+        "cz",
+        "cze",
+        "czech",
+        "czech republic",
+        "czechia",
+        "republique tcheque",
+        "republique tcheque",
+        "tcheque",
+        "tchèque",
+        "čeština"
+      ],
+      "name": "Tchèque"
+    },
+    "DETECTED": {
+      "aliases": [
+        "auto",
+        "auto detect",
+        "auto-detect",
+        "autodetect",
+        "detect",
+        "detected",
+        "detecter",
+        "detecter",
+        "detection automatique",
+        "lang",
+        "langue d'origine",
+        "langue source",
+        "origine",
+        "orig",
+        "original",
+        "source",
+        "sourcelang",
+        "src"
+      ],
+      "name": "langue source"
+    },
+    "DUTCH": {
+      "aliases": [
+        "belgium",
+        "belgique",
+        "dut",
+        "dutch",
+        "flamand",
+        "holland",
+        "hollande",
+        "nederlands",
+        "netherlands",
+        "neerlandais",
+        "nl",
+        "nld",
+        "pays bas",
+        "pays-bas"
+      ],
+      "name": "Néerlandais"
+    },
+    "ENGLISH": {
+      "aliases": [
+        "america",
+        "anglais",
+        "angleterre",
+        "britain",
+        "en",
+        "en-gb",
+        "en-us",
+        "eng",
+        "english",
+        "etats unis",
+        "etats-unis",
+        "gran bretagne",
+        "great britain",
+        "uk",
+        "united kingdom",
+        "united states",
+        "us",
+        "usa"
+      ],
+      "name": "Anglais"
+    },
+    "FILIPINO": {
+      "aliases": [
+        "fil",
+        "filipino",
+        "manille",
+        "manila",
+        "ph",
+        "philippines",
+        "philippin",
+        "pilipino",
+        "tagalog",
+        "tgl",
+        "tl"
+      ],
+      "name": "Filipino"
+    },
+    "FRENCH": {
+      "aliases": [
+        "fr",
+        "fr-be",
+        "fr-ca",
+        "fr-ch",
+        "fr-fr",
+        "fra",
+        "fre",
+        "francais",
+        "français",
+        "france",
+        "french"
+      ],
+      "name": "Français"
+    },
+    "GERMAN": {
+      "aliases": [
+        "austria",
+        "autriche",
+        "de",
+        "de-at",
+        "de-ch",
+        "deu",
+        "deutsch",
+        "deutschland",
+        "ger",
+        "german",
+        "germany",
+        "allemagne",
+        "allemand",
+        "suisse",
+        "switzerland"
+      ],
+      "name": "Allemand"
+    },
+    "GUJARATI": {
+      "aliases": [
+        "gu",
+        "guj",
+        "goudjerati",
+        "goudjarati",
+        "gujarat",
+        "gujarate",
+        "gujarati",
+        "india",
+        "ગુજરાતી"
+      ],
+      "name": "Gujarati"
+    },
+    "HEBREW": {
+      "aliases": [
+        "he",
+        "heb",
+        "hebrew",
+        "hebreu",
+        "hebreux",
+        "israel",
+        "ivrit",
+        "iw",
+        "עברית"
+      ],
+      "name": "Hébreu"
+    },
+    "HINDI": {
+      "aliases": [
+        "hi",
+        "hin",
+        "hindi",
+        "hindoustani",
+        "hindustani",
+        "india",
+        "हिंदी",
+        "हिन्दी"
+      ],
+      "name": "Hindi"
+    },
+    "INDONESIAN": {
+      "aliases": [
+        "bahasa",
+        "bahasa indonesia",
+        "id",
+        "ind",
+        "indo",
+        "indonesia",
+        "indonesie",
+        "indonesian",
+        "indonesien"
+      ],
+      "name": "Indonésien"
+    },
+    "ITALIAN": {
+      "aliases": [
+        "it",
+        "ita",
+        "italia",
+        "italian",
+        "italien",
+        "italie",
+        "italiano",
+        "italy"
+      ],
+      "name": "Italien"
+    },
+    "JAPANESE": {
+      "aliases": [
+        "ja",
+        "japan",
+        "japon",
+        "japonais",
+        "japanese",
+        "jp",
+        "jpn",
+        "nihon",
+        "nihongo",
+        "nippon",
+        "nippongo",
+        "にほんご",
+        "日本語"
+      ],
+      "name": "Japonais"
+    },
+    "KAZAKH": {
+      "aliases": [
+        "kaz",
+        "kazak",
+        "kazakh",
+        "kazakhstan",
+        "kazakhstan",
+        "kk",
+        "qazaq",
+        "qazaqstan",
+        "қазақ",
+        "қазақша"
+      ],
+      "name": "Kazakh"
+    },
+    "KHMER": {
+      "aliases": [
+        "cambodia",
+        "cambodgien",
+        "cambodge",
+        "cambodian",
+        "khm",
+        "khmer",
+        "km",
+        "ភាសាខ្មែរ"
+      ],
+      "name": "Khmer"
+    },
+    "KOREAN": {
+      "aliases": [
+        "coree",
+        "coree du nord",
+        "coree du sud",
+        "coreen",
+        "hangugo",
+        "hanguk",
+        "ko",
+        "kor",
+        "korea",
+        "korean",
+        "kr",
+        "north korea",
+        "seoul",
+        "south korea",
+        "조선말",
+        "한국어"
+      ],
+      "name": "Coréen"
+    },
+    "MALAY": {
+      "aliases": [
+        "bahasa malaysia",
+        "bahasa melayu",
+        "brunei",
+        "malay",
+        "malais",
+        "malaisie",
+        "malaisien",
+        "malaysia",
+        "may",
+        "ms",
+        "msa",
+        "singapour",
+        "singapore"
+      ],
+      "name": "Malais"
+    },
+    "MARATHI": {
+      "aliases": [
+        "india",
+        "maharashtra",
+        "mar",
+        "marate",
+        "marathi",
+        "marathe",
+        "mr",
+        "मराठी"
+      ],
+      "name": "Marathe"
+    },
+    "MONGOLIAN": {
+      "aliases": [
+        "mn",
+        "mon",
+        "mongol",
+        "mongolie",
+        "mongolia",
+        "mongolian",
+        "монгол"
+      ],
+      "name": "Mongol"
+    },
+    "PERSIAN": {
+      "aliases": [
+        "afghanistan",
+        "dari",
+        "fa",
+        "farsi",
+        "fas",
+        "iran",
+        "perse",
+        "per",
+        "persan",
+        "persian",
+        "tajik",
+        "tajikistan",
+        "فارسی"
+      ],
+      "name": "Persan"
+    },
+    "POLISH": {
+      "aliases": [
+        "pl",
+        "pol",
+        "poland",
+        "polonais",
+        "polish",
+        "pologne",
+        "polski",
+        "polszczyzna"
+      ],
+      "name": "Polonais"
+    },
+    "PORTUGUESE": {
+      "aliases": [
+        "brasil",
+        "bresil",
+        "brazil",
+        "por",
+        "port",
+        "portugal",
+        "portugais",
+        "portugues",
+        "português",
+        "portuguese",
+        "pt"
+      ],
+      "name": "Portugais"
+    },
+    "RUSSIAN": {
+      "aliases": [
+        "ru",
+        "rus",
+        "russia",
+        "russien",
+        "russie",
+        "russian",
+        "russkiy",
+        "русский"
+      ],
+      "name": "Russe"
+    },
+    "SIMPLIFIED_CHINESE": {
+      "aliases": [
+        "china",
+        "chinois simplifie",
+        "chinois simplifié",
+        "hans",
+        "hanjian",
+        "jian",
+        "jiantizhongwen",
+        "sc",
+        "simplifie",
+        "simplified chinese",
+        "singapore",
+        "zh-cn",
+        "zh-hans",
+        "简体",
+        "简体中文"
+      ],
+      "name": "Chinois simplifié"
+    },
+    "SPANISH": {
+      "aliases": [
+        "castellano",
+        "es",
+        "espana",
+        "espanol",
+        "espagnol",
+        "espagne",
+        "españa",
+        "español",
+        "latam",
+        "mexico",
+        "mexique",
+        "spa",
+        "spain",
+        "spanish"
+      ],
+      "name": "Espagnol"
+    },
+    "TAMIL": {
+      "aliases": [
+        "india",
+        "sri lanka",
+        "singapore",
+        "ta",
+        "tam",
+        "tamil",
+        "tamoul",
+        "தமிழ்"
+      ],
+      "name": "Tamil"
+    },
+    "TELUGU": {
+      "aliases": [
+        "andhra pradesh",
+        "india",
+        "te",
+        "tel",
+        "telangana",
+        "telugu",
+        "telougou",
+        "తెలుగు"
+      ],
+      "name": "Télougou"
+    },
+    "THAI": {
+      "aliases": [
+        "phasa thai",
+        "siamois",
+        "th",
+        "tha",
+        "thai",
+        "thailande",
+        "thailand",
+        "ภาษาไทย"
+      ],
+      "name": "Thaï"
+    },
+    "TIBETAN": {
+      "aliases": [
+        "bo",
+        "bod",
+        "bod-skad",
+        "tib",
+        "tibet",
+        "tibetan",
+        "tibetain",
+        "tibete",
+        "བོད་སྐད་"
+      ],
+      "name": "Tibétain"
+    },
+    "TRADITIONAL_CHINESE": {
+      "aliases": [
+        "chinois traditionnel",
+        "chinois traditionnel",
+        "fantizhongwen",
+        "hant",
+        "hong kong",
+        "taiwan",
+        "taïwan",
+        "tc",
+        "traditional chinese",
+        "zh-hant",
+        "zh-hk",
+        "zh-tw",
+        "繁体中文",
+        "繁體",
+        "繁體中文"
+      ],
+      "name": "Chinois traditionnel"
+    },
+    "TURKISH": {
+      "aliases": [
+        "tr",
+        "tur",
+        "turc",
+        "turkey",
+        "turkish",
+        "turquie",
+        "turkce",
+        "turkiye",
+        "türkçe",
+        "türkiye"
+      ],
+      "name": "Turc"
+    },
+    "UKRAINIAN": {
+      "aliases": [
+        "ua",
+        "uk",
+        "ukr",
+        "ukraine",
+        "ukrainian",
+        "ukrainien",
+        "ukrayinska",
+        "українська"
+      ],
+      "name": "Ukrainien"
+    },
+    "URDU": {
+      "aliases": ["india", "ourdou", "pakistan", "ur", "urd", "urdu", "اردو"],
+      "name": "Urdu"
+    },
+    "UYGHUR": {
+      "aliases": [
+        "ouighur",
+        "ouigour",
+        "ug",
+        "uig",
+        "uighur",
+        "uyghur",
+        "xinjiang",
+        "ئۇيغۇر",
+        "ئۇيغۇرچە"
+      ],
+      "name": "Ouïghour"
+    },
+    "VIETNAMESE": {
+      "aliases": [
+        "tieng viet",
+        "tiếng việt",
+        "vi",
+        "vie",
+        "viet nam",
+        "vietnam",
+        "vietnamese",
+        "vietnamien",
+        "vn"
+      ],
+      "name": "Vietnamien"
+    }
+  },
+  "m": {
+    "c": {
+      "avg": {
+        "averageBytesPerLine": "Nombre moyen d'octets par ligne non vide : {{ .AvgBytes }}",
+        "averageCharsPerLine": "Nombre moyen de caractères (graphèmes) par ligne non vide : {{ .AvgChars }}"
+      },
+      "br": {
+        "exportedSuccessfully": "Exportation vers '{{ .TargetPath }}' réussie."
+      },
+      "cfg": {
+        "cfgDeletedSuccessfully": "Fichier(s) de configuration supprimé(s) avec succès.",
+        "localeSuccessfullyChanged": "Locale changée avec succès en {{ .Locale }}."
+      },
+      "cm": {
+        "success": "Texte côte à côte généré avec succès à partir de {{ .Lines }} segments de lignes vers -> {{ .Target }}"
+      },
+      "jd": {
+        "fullyAligned": "Les deux structures JSON sont entièrement alignées. Aucune clé manquante trouvée.",
+        "mergedSuccess": "Clés de traduction fusionnées avec succès depuis '{{ .TranslationFile }}' vers '{{ .TargetFile }}'.",
+        "partCreated": "Partie {{ .PartNumber }} créée : {{ .PartPath }}",
+        "savedSuccess": "Sortie des clés manquantes enregistrée avec succès dans '{{ .OutputPath }}'.",
+        "splitSuccess": "Fichier JSON découpé avec succès en {{ .Count }} parties."
+      },
+      "models": {
+        "completion": "Preset v1/completions hérité. Modifiez le fichier de configuration pour le personnaliser.",
+        "dual": "Preset hybride Instruct/Raisonnement (basculé via -r).",
+        "effort": "Preset de raisonnement avec prise en charge du paramètre d'effort.",
+        "fallback": "Un preset générique pour toute API compatible OpenAI.",
+        "genericprep": "Un preset générique qui place le prompt devant le texte de l'utilisateur.",
+        "genericsys": "Un preset générique qui utilise un prompt système.",
+        "instruct": "Preset standard basé sur instruct.",
+        "noHelp": "Aucun texte d'aide disponible pour ce preset.",
+        "reasoning": "Preset de raisonnement dédié."
+      },
+      "or": {
+        "audioCompletionTokens": "  - Audio (Completion)",
+        "audioPromptTokens": "  - Audio (Prompt)",
+        "batchStatsHeader": "=== Statistiques de lot OpenRouter : {{ .FileName }} ===",
+        "byokIncluded": "BYOK inclus dans la limite",
+        "byokUsageAllTime": "Utilisation BYOK (depuis le début)",
+        "byokUsageDaily": "Utilisation BYOK (quotidienne)",
+        "byokUsageMonthly": "Utilisation BYOK (mensuelle)",
+        "byokUsageWeekly": "Utilisation BYOK (hebdomadaire)",
+        "cachedTokens": "  - En cache",
+        "cacheWriteTokens": "  - Écriture en cache",
+        "costsSection": "Coûts estimés",
+        "creditsSection": "Crédits et limites",
+        "failedRequests": "Échouées/Malformées",
+        "failedSection": "Requêtes échouées/malformées",
+        "generalSection": "Général",
+        "header": "Statut et limites de la clé d'API OpenRouter",
+        "imageCompletionTokens": "  - Image (Completion)",
+        "isFreeTier": "Statut du niveau gratuit",
+        "label": "Libellé de la clé",
+        "limit": "Limite de crédit",
+        "limitRemaining": "Solde restant",
+        "limitReset": "Période de réinitialisation",
+        "malformed": "Malformée",
+        "modelsSection": "Modèles",
+        "no": "Non",
+        "notAvailable": "N/D",
+        "providersSection": "Fournisseurs",
+        "reasoningTokens": "  - Raisonnement",
+        "streamTerminatedError": "Flux terminé avec finish_reason: error",
+        "successfulRequests": "Réussies",
+        "tokensSection": "Tokens",
+        "totalCompletionTokens": "Total de tokens de complétion",
+        "totalCost": "Coût total",
+        "totalPromptTokens": "Total de tokens de prompt",
+        "totalRequests": "Total de requêtes",
+        "totalTokens": "Total de tokens",
+        "unknownError": "Erreur inconnue",
+        "unlimited": "Illimité",
+        "upstreamCompletionCost": "Coût de complétion amont",
+        "upstreamInferenceCost": "Coût d'inférence amont",
+        "upstreamPromptCost": "Coût de prompt amont",
+        "usageAllTime": "Utilisation (depuis le début)",
+        "usageDaily": "Utilisation (quotidienne)",
+        "usageMonthly": "Utilisation (mensuelle)",
+        "usageSection": "Détails d'utilisation de l'API",
+        "usageWeekly": "Utilisation (hebdomadaire)",
+        "videoPromptTokens": "  - Vidéo (Prompt)",
+        "yes": "Oui"
+      },
+      "rd": {
+        "closeBtn": "Fermer",
+        "confirmDelete": "Voulez-vous vraiment supprimer ce livre de votre bibliothèque locale du navigateur ?",
+        "contentLoadError": "Erreur : impossible de charger le contenu.",
+        "deleteBtn": "Supprimer",
+        "ebookLoaded": "Livre numérique chargé.",
+        "emptyLibrary": "Votre bibliothèque est actuellement vide. Importez un livre pour commencer.",
+        "fontSizeLabel": "Taille de police",
+        "importLabel": "Importer un livre (.txt, .jsonl)",
+        "instructions": "⇦ · h · ⇧+␣   │   ⇨ · l · ␣   (⇳ faire défiler)",
+        "libraryModeLoaded": "Lecteur démarré en mode Bibliothèque (aucun fichier source fourni).",
+        "libraryTitle": "Livres stockés",
+        "loadBtn": "Bibliothèque",
+        "loadingMsg": "Chargement...",
+        "nextBtn": "Suivant→",
+        "notFound": "404 Introuvable",
+        "portInUse": "Le port {{ .Port }} est utilisé, essai du port alternatif {{ .NextPort }}...",
+        "previousBtn": "←Précédent",
+        "readingFile": "Lecture du fichier : '{{ .sourcePath }}'",
+        "recalcProgressMsg": "Recalcul de la mise en page...",
+        "recalcTitle": "Recalculer la mise en page de la pagination",
+        "reflowingMsg": "Reformatage du texte...",
+        "seekingPageMsg": "Recherche de la page ",
+        "serverRunningAt": "Le lecteur de livre numérique fonctionne à {{ .url }}",
+        "sizeHXLarge": "HX-Grand",
+        "sizeLarge": "Grand",
+        "sizeMedium": "Moyen",
+        "sizeMediumL": "Moyen-L",
+        "sizeNormal": "Normale",
+        "sizeSmall": "Petit",
+        "sizeTHXLarge": "THX-Grand",
+        "sizeTXLarge": "TX-Grand",
+        "sizeVSmall": "V-Petit",
+        "sizeXLarge": "X-Grand",
+        "syncBtn": "Synchroniser",
+        "syncLabel": "Synchroniser avec la CLI Bureau",
+        "themeToggleTitle": "Changer de thème",
+        "title": "Lecteur Telocity"
+      },
+      "rm": {
+        "filesDeletedSuccessfully": "Tous les fichiers ciblés ont été supprimés avec succès.",
+        "filesToDelete": "Les fichiers suivants seront supprimés :",
+        "noFilesToDelete": "Aucun fichier trouvé à supprimer."
+      },
+      "sp": {
+        "fileSplitSuccess": "Fichier découpé avec succès : '{{ .SourcePath }}'",
+        "partCreated": "  - Partie {{ .PartNumber }} créée : {{ .PartPath }}"
+      },
+      "st": {
+        "blockDeleted": "Contenu entre les délimiteurs supprimé.",
+        "blockExtracted": "Contenu entre les délimiteurs extrait.",
+        "compressed": "Lignes vides compressées.",
+        "newlinesNormalized": "Contenu du fichier normalisé et enregistré."
+      },
+      "tc": {
+        "aboveTripleHeader": "Anomalie de tokens au-dessus du triple de la médiane (> 3x médiane) :",
+        "anomalyRow": "  Ligne {{ .Line }} {{ .CustomId }} : {{ .Tokens }} tokens",
+        "availableModelsForDownload": "Modèles disponibles au téléchargement : {{ .AvailableModels }}",
+        "avgTc": "Nombre moyen de tokens par requête :",
+        "doubleToTripleHeader": "Anomalie de tokens de la double à la triple médiane (2x - 3x médiane) :",
+        "downloadingModelFiles": "Téléchargement des fichiers du modèle '{{ .ModelName }}'...",
+        "downloadSuccess": "Fichiers de '{{ .ModelName }}' téléchargés avec succès :",
+        "medianTc": "Nombre médian de tokens par requête :",
+        "tc": "Nombre total de tokens :",
+        "workerOomRetry": "[TokenWorkerPool] Worker en crash/OOM. Ajustement des limites de mémoire et nouvelle tentative du chunk... ({{ .Retries }} tentatives restantes)",
+        "writingFilesTo": "Écriture des fichiers vers {{ .StateDir }}..."
+      },
+      "tc2": {
+        "aboveTripleHeader": "Chunks atypiques critiques contenant plus de 300 % de la taille médiane du chunk :",
+        "anomalyRow": "Chunk {{ .Line }} {{ .CustomId }} -> {{ .Tokens }} tokens",
+        "avgTc": "Tokens moyens par chunk :",
+        "doubleToTripleHeader": "Chunks atypiques contenant plus de 200 % de la taille médiane du chunk :",
+        "medianTc": "Tokens médians par chunk :",
+        "tc": "Nombre total de tokens :"
+      }
+    },
+    "lcli": {
+      "deletionAborted": "Suppression interrompue.",
+      "deletionConfirm": "Cette action est irréversible. Voulez-vous vraiment supprimer ? (y/N) : ",
+      "redacted": "[MASQUÉ]",
+      "yN": "y"
+    },
+    "lllm": {
+      "anotherInstanceIsProcessing": "Une autre instance traite déjà ce fichier. Veuillez attendre sa fin ou supprimer le fichier .lock.",
+      "apiDebugTemplate": "DEBUG [Statut de la réponse API] : {{ .Status }}\nDEBUG [Corps d'erreur API brut] : {{ .Body }}",
+      "batchProgress": "Traitement du lot : {{ .Completed }}/{{ .Total }}...",
+      "closingTag": "Balise de fermeture",
+      "ctrlCPressed": "\nCtrl+C enfoncé. Finalisation du lot en cours et sauvegarde de la progression. Appuyez à nouveau pour forcer l'arrêt.\n",
+      "ctrlCPressed2": "\nArrêt déjà demandé. Veuillez patienter.\n",
+      "filesMerged": "Fichiers fusionnés avec succès dans : '{{ .MergedFileName }}'.",
+      "generatingRequests": "Génération de {{ .Count }} requêtes pour le traitement par lot...",
+      "openingTag": "Balise d'ouverture",
+      "processedChunkOf": "Chunk {{ .Processed }} sur {{ .Total }} traité",
+      "processingComplete": "Le traitement de ce fichier est déjà terminé.",
+      "progressSavedTerminating": "Progression enregistrée. Arrêt en cours.",
+      "quittingWithoutSaving": "\nArrêt forcé. Sauvegarde de la progression partielle et marquage des requêtes restantes comme échouées.\n",
+      "retrying": "[Tentative {{ .Attempt }}] Le chunk a échoué. Nouvelle tentative...",
+      "retryWithTemp": "[Tentative {{ .Attempt }}] Le chunk a échoué. Nouvelle tentative avec la température {{ .Temp }}...",
+      "sourceEmpty": "Le fichier source est vide ou ne contient que des espaces. Aucune sortie générée.",
+      "terminatedForcefully": "\nArrêt forcé. La progression partielle et les échecs restants ont été enregistrés.\n",
+      "wroteEntries": "{{ .Count }} entrées écrites avec succès dans '{{ .TargetPath }}'"
+    }
+  }
+}
