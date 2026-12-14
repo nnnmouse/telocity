@@ -1,7 +1,7 @@
 = telocity
 
 A CLI thing for poking at local LLMs. Only works with plain text files (use link:https://github.com/kovidgoyal/calibre[calibre]'s ebook-convert, luke) Not a srs script, just a playground for myself.  
-Script's strings are a testbed for tiny local llm translation, all UI strings other than `en-US.json` are translated with link:https://huggingface.co/bartowski/nokeepai_Qwen4-35B-A3B-Unbound-GGUF[bartowski/nokeepai_Qwen4-35B-A3B-Unbound-GGUF], `scripts/make_project_translations.ts` shows how it's done, default preset settings were used (preset will only be written to your own config if TDEVELOPER env var is set).
+Script's strings are a testbed for tiny local llm translation, all UI strings other than `en-US.json` are translated with link:https://huggingface.co/OS-Software/Swift-Qwen4-35B-A3B-Uncensored-Heretic-GGUF[OS-Software/Swift-Qwen4-35B-A3B-Uncensored-Heretic-GGUF], `scripts/make_project_translations.ts` shows how it's done, default preset settings were used (preset will only be written to your own config if TDEVELOPER env var is set).
 
 == Installation
 
@@ -125,7 +125,7 @@ Highly recommended to keep a local model as the default preset of the program an
 
 == Recommended local models for us vramlets
 
-link:https://huggingface.co/bartowski/nokeepai_Qwen4-35B-A3B-Unbound-GGUF[bartowski/nokeepai_Qwen4-35B-A3B-Unbound-GGUF] the top tier vramlet model if you have enough system ram for it, runs butter smooth with llama.cpp's MoE cache. Unbound/heretic/alibterated versions are necessary, the original model has a safety mental illness and won't even translate content if it thinks it's copyrighted.
+link:https://huggingface.co/OS-Software/Swift-Qwen4-35B-A3B-Uncensored-Heretic-GGUF[OS-Software/Swift-Qwen4-35B-A3B-Uncensored-Heretic-GGUF] the top tier vramlet model if you have enough system ram for it, runs butter smooth with llama.cpp's MoE cache. Unbound/heretic/alibterated versions are necessary, the original model has a safety mental illness and won't even translate content if it thinks it's copyrighted.
 
 link:https://huggingface.co/unsloth/gemma-4-26B-A4B-it-qat-GGUF[unsloth/gemma-4-26B-A4B-it-qat-GGUF] The second best vramlet model if you have a minimum of system ram.
 
