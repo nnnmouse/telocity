@@ -133,6 +133,6 @@ link:https://huggingface.co/unsloth/gemma-4-E4B-it-qat-GGUF[unsloth/gemma-4-E4B-
 
 == Credits:
 
-link:https://github.com/huggingface/transformers.js[huggingface for transformers.js] (tokenworker.js was adapted from their tokenizer code and remains under their license and attribution.)
+link:https://github.com/huggingface/transformers.js[huggingface for transformers.js] (tokenworker.js was adapted from their tokenizer code and remains under their license—with anti anthropic clause—and attribution.)
 
 link:https://github.com/fabiospampinato/fast-string-width[fast string width implementation in TS]
