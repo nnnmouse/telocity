@@ -329,7 +329,7 @@
           "hardTimeout": 30,
           "url": "http://localhost:8081/v1/chat/completions",
           "endpoint": "chatcompletions",
-          "model": [true, "qwenmoehctx"],
+          "model": [true, "qwenmoe"],
           "chat_template_kwargs": [
             true,
             { "enable_thinking": true, "reasoning_effort": "high" }
