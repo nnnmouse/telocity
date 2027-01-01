@@ -7,13 +7,12 @@ contracts worth reading before changing it — not every export.
 ## Entry and dispatch
 
 - `bin/start.ts` — dev entry (`telocity-dev`), runs the TS sources directly.
-- `src/main.ts` — inits config, scans argv, dispatches the command, and propagates the command's exit code.
-- `src/cmap.ts` — lazy alias → command-module registry; locale metadata and loading.
+- `src/main.ts` — inits config, scans argv, dispatches the command, runs shutdown hooks, and propagates the command's exit code.
+- `src/cmap.ts` — lazy alias → command-module registry; locale metadata/loading; `prepareDefaultConfig` hook.
 
 ## Core (`src/libs/core/`)
 
-- `context.ts` — app-state singleton (`x`), env-derived flags, `STATE_DIR`/locale
-  resolution, error and log helpers.
+- `context.ts` — app-state singleton (`x`), `STATE_DIR`/locale resolution, error/log helpers, shutdown hook registry.
 - `config.ts` — `config.json` load/create/reload, `{{KEY}}` `TEMPLATES` substitution.
 - `CLI.ts` — hand-rolled argv parser, help rendering, `{{ .Key }}` templating, ANSI
   styles, stdin.
@@ -21,6 +20,7 @@ contracts worth reading before changing it — not every export.
 - `validators.ts` — declarative validators and `resolveConfig`.
 - `launch.ts` — editor-launch heuristic.
 - `completions.ts` — recursive completion tree builder and Bash script renderer.
+- `wipe.ts` — guarded interactive `STATE_DIR` wipe flow (`config wipe`).
 
 ## LLM layer (`src/libs/LLM/`, shared types in `src/libs/types/`)
 
@@ -41,6 +41,7 @@ contracts worth reading before changing it — not every export.
 - `LLMutils.ts` — preset/variant resolution, i18n lookups, session ids.
 - `LLMArgConfig.ts` — option → validator registry.
 - `LLMReasoningEffort.ts` — the `-E/--effort` pipeline.
+- `runtimeFlags.ts` — `NOMD`/`NO_COLOR`/`TNOSTREAM` terminal output flags.
 
 ## Agent (`src/libs/agent/`)
 
@@ -66,7 +67,7 @@ contracts worth reading before changing it — not every export.
 - Interaction: `oneshot`, `chat`, `swe`.
 - Providers/tokens: `openrouter` (`prep`, `run`, `list`, `cancel`, `remove`, `key`, `stats`), `tokens`.
 - Files/text/JSON: `txt` (`avg`, `compare`, `merge`, `split`, `strip`), `json` (`diff`, `merge`, `split`).
-- Config/reader/scripts/help: `config` (`edit`, `lang`, `models`, `openrouter`, `reset`, `wipe`), `reader`, `scripts` (`completions`, `reader`, `skill`), `help`.
+- Config/reader/scripts/help: `config` (core `edit`, `lang`, `reset`, `wipe` + project `models`, `openrouter` via `src/commands/config/project.ts`), `reader`, `scripts` (`completions`, `reader`, `skill`), `help`.
 
 Commands are thin: the user-facing contract lives in the class JSDoc plus the i18n help
 tables.
@@ -77,7 +78,7 @@ tables.
 - `compare/` — text normalization, alignment, rendering.
 - `paginatedreader/` — HTML paginator, the `readerCore.ts` pure helpers injected into the client, and the `readerClient.js` browser asset.
 - `vendoring/`, `corevendoring/` — forked tokenizer/width code; boundary docs only.
-- `scripts/` — dev validation, translation generation (`atomicwrite.ts` backs the destructive tools), mock server, build steps.
+- `scripts/` — dev validation, translation generation (`atomicwrite.ts` backs the destructive tools), mock server, build steps, framework extractor (`extract_framework.ts`).
 - `build.ts` — esbuild bundle, verbatim assets, SEA externals.
 
 ## Terms and units
@@ -96,7 +97,7 @@ tables.
 
 ## Tests
 
-- `tests/testutils.ts` — shared harness; its header lists the invariants helpers rely on.
+- `tests/coretestutils.ts` / `tests/testutils.ts` — core harness (state, temp `STATE_DIR`, console capture) and telocity extension (fixtures, `llmFetch` fake).
 - `tests/unit/` — pure modules plus strategy/streamer/parser contracts.
 - `tests/integration/` — in-process `main()` runs against a temp `STATE_DIR`.
 - `tests/data/` — fixtures; see its README for provenance and consumers.

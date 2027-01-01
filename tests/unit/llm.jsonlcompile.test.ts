@@ -249,10 +249,12 @@ describe("JSONLRequestCompiler branches", () => {
     expect(appended.telocity?.injectORSessionId).toBe(true);
     expect(appended.telocity).not.toHaveProperty("apiKey");
 
-    await expect(
-      compiler.compile(source, testEnv.outDir),
-    ).rejects.toMatchObject({
-      code: expect.stringMatching(/EISDIR|EPERM/),
+    await withCapturedConsole(async () => {
+      await expect(
+        compiler.compile(source, testEnv.outDir),
+      ).rejects.toMatchObject({
+        code: expect.stringMatching(/EISDIR|EPERM/),
+      });
     });
   });
 

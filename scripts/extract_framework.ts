@@ -23,6 +23,7 @@ Repository rules for \`{{PROJECT_NAME}}\` (strict TypeScript CLI, ESM, Node.js, 
 
 ## Architecture & Workflow
 
+- Orientation: read \`docs/devcore/codemap.md\` for layout and \`docs/devcore/api.md\` for core framework API contracts.
 - Small, clear edits: execute directly. Non-trivial/architectural changes: propose a brief plan first; push back if a requested design is overly complex, redundant, or misplaced.
 - Favor first-class refactors over bolted-on compatibility hacks; delete dead/legacy code unless backwards compatibility is requested.
 - Do not commit or push unless explicitly asked.
@@ -1560,6 +1561,14 @@ export async function extractFramework(opts: ExtractOptions): Promise<void> {
   );
 
   // 8. Package metadata, configs, dotfiles (omitting .mgignore), legal, AGENTS.md
+  // Copy core framework documentation (`docs/devcore/`)
+  const devCoreDocsDir = path.join(REPO_ROOT, "docs", "devcore");
+  const devCoreDocFiles = await listFilesRecursive(devCoreDocsDir);
+  for (const absPath of devCoreDocFiles) {
+    const relPath = path.relative(REPO_ROOT, absPath).replace(/\\/g, "/");
+    await copySourceFile(relPath, outDir);
+  }
+
   const sourcePkg = JSON.parse(await readSourceText("package.json")) as Record<
     string,
     unknown

@@ -94,6 +94,7 @@ import {
   initTest,
   setupTestEnvironment,
   teardownTestEnvironment,
+  withCapturedConsole,
   type TestEnvironment,
 } from "../testutils.ts";
 
@@ -2091,7 +2092,11 @@ describe("Context managers", () => {
       threshold: 0.8,
     });
 
-    const first = await mgr.selectMessages(agent);
+    let first: AgentMessage[] = [];
+    const warningOut = await withCapturedConsole(async () => {
+      first = await mgr.selectMessages(agent);
+    });
+    expect(warningOut).toContain("empty summary");
     expect(model.recordedTextQueries).toHaveLength(1);
     expect(first).toHaveLength(agent.messages.length);
     expect(agent.nCalls).toBe(1);

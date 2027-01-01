@@ -3,8 +3,8 @@
 ## 1. EDITOR
 
 - **Evaluation Rule:** String value (executable name or path).
-- **Purpose:** Determines the user's preferred command-line text editor. Used as the primary choice for the `cfg -e` command before falling back to a hardcoded list of editors.
-- **First Used In:** `configcommand.ts` -> `CfgCommand.execute(argv: string[])`
+- **Purpose:** Determines the user's preferred command-line text editor. Used as the primary choice for the `config edit` command before falling back to a hardcoded list of editors.
+- **First Used In:** `src/commands/config/editcommand.ts` -> `CfgEditCommand.execute(argv: string[])`
 
 ## 2. LANG
 
@@ -17,7 +17,7 @@
 - **Evaluation Rule:** Presence check (`!!process.env["NO_COLOR"]`). Any assigned value (even `"0"` or `"false"`) makes it truthy.
 - **Purpose:** Standard environment variable to disable colored ANSI output in the terminal. If truthy, it forces all color functions to act as no-ops and simultaneously disables Markdown rendering.
 - **First Used In:** `CLI.ts` (module scope to export styling functions).
-- **Reused In:** `context.ts` -> `AppStateSingleton.init()` to conditionally toggle `_NO_MARKDOWN`.
+- **Reused In:** `src/libs/LLM/runtimeFlags.ts` -> `llmRuntimeFlags.NO_MARKDOWN`.
 
 ## 4. NODE_ENV
 
@@ -29,7 +29,7 @@
 
 - **Evaluation Rule:** Explicit truthy check (`!!nomd && nomd !== "false" && nomd !== "0"`).
 - **Purpose:** Custom flag to entirely disable markdown formatting in terminal outputs. Evaluates to true for any value **except** `"false"` or `"0"`.
-- **First Used In:** `context.ts` -> `AppStateSingleton.init()`
+- **First Used In:** `src/libs/LLM/runtimeFlags.ts` -> `llmRuntimeFlags.NO_MARKDOWN`
 
 ## 6. REASONING_CONTENT
 
@@ -51,7 +51,7 @@
 
 - **Evaluation Rule:** Explicit truthy check (`!!nost && nost !== "false" && nost !== "0"`).
 - **Purpose:** Custom flag to forcefully disable real-time streaming of LLM output to the terminal, waiting for the full response instead. Evaluates to true for any value **except** `"false"` or `"0"`.
-- **First Used In:** `context.ts` -> `AppStateSingleton.init()`
+- **First Used In:** `src/libs/LLM/runtimeFlags.ts` -> `llmRuntimeFlags.NO_STREAM`
 
 ## 9. TELOCITY_ERRLOG
 
@@ -63,8 +63,7 @@
 
 - **Evaluation Rule:** Explicit truthy check (`!!tdev && tdev !== "false" && tdev !== "0"`).
 - **Purpose:** Determines if the program is running in developer mode. If false or unset, certain internal developer-only presets (specifically `"internaltranslation"`) are programmatically omitted from the saved default user configuration (`config.json`) upon initialization.
-- **First Used In:** `context.ts` -> `AppStateSingleton.init()`
-- **Reused In:** `config.ts` -> `configInit()`
+- **First Used In:** `src/cmap.ts` -> `prepareDefaultConfig()` (called by `config.ts` during first-run default config creation).
 
 ## 11. DEBUG
 

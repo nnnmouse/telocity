@@ -154,6 +154,16 @@ describe("extract_framework", () => {
     expect(await exists(path.join(outDir, "scripts/mockserv.ts"))).toBe(false);
     expect(await exists(path.join(outDir, "data/i18n/fr-FR.json"))).toBe(false);
 
+    // Core docs copied; telocity-only docs excluded
+    expect(await exists(path.join(outDir, "docs/devcore/README.md"))).toBe(
+      true,
+    );
+    expect(await exists(path.join(outDir, "docs/devcore/codemap.md"))).toBe(
+      true,
+    );
+    expect(await exists(path.join(outDir, "docs/devcore/api.md"))).toBe(true);
+    expect(await exists(path.join(outDir, "docs/devtelocity"))).toBe(false);
+
     // Core + hello en-US.json keys only
     const enUsText = await fs.readFile(
       path.join(outDir, "data/i18n/en-US.json"),

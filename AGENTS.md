@@ -4,6 +4,7 @@ Repository rules for `telocity` (strict TypeScript CLI, ESM, Node.js, pnpm).
 
 ## Architecture & Workflow
 
+- Orientation: read `docs/devtelocity/codemap.md` when editing `telocity`; reusable core framework docs live in `docs/devcore/`.
 - Small, clear edits: execute directly. Non-trivial/architectural changes: propose a brief plan first; push back if a requested design is overly complex, redundant, or misplaced (e.g., global logic in a strategy leaf instead of the orchestration layer).
 - Favor first-class refactors over bolted-on compatibility hacks; delete dead/legacy code unless backwards compatibility is requested.
 - Do not commit or push unless explicitly asked.
@@ -24,7 +25,7 @@ Repository rules for `telocity` (strict TypeScript CLI, ESM, Node.js, pnpm).
 - **Commands & `config` subcommands:** register top-level commands in `src/cmap.ts` (`getCommand`) and keep `data/i18n/en-US.json` (`help.generic.commandDescriptions`, `help.commands.<alias>`) in sync. Keep reusable `config` subcommands (`edit`, `lang`, `reset`, `wipe`) in `src/commands/configcommand.ts` and register project-specific ones in `src/commands/config/project.ts`.
 - **Config:** keep `src/libs/types/LLMTypes.ts`, `scripts/configvalidator.ts`, `data/config/template.config.json`, and `docs/config.md` in sync.
 - **Shutdown cleanup:** register process-wide resource teardown via `registerShutdownHook()` (`src/libs/core/context.ts`) instead of importing subsystems into `src/main.ts`.
-- **Core framework & extractor:** when editing core framework files (`src/libs/core/`, `src/libs/types/types.ts`, `src/main.ts`, `src/commands/helpcommand.ts`, `src/commands/configcommand.ts`, core `config` subcommands, core tests, or core `en-US.json` keys), check whether `scripts/extract_framework.ts` needs updates and run `pnpm test:extract` (excluded from default test scripts).
+- **Core framework & extractor:** when editing core framework files (`src/libs/core/`, `src/libs/types/types.ts`, `src/main.ts`, `src/commands/helpcommand.ts`, `src/commands/configcommand.ts`, core `config` subcommands, core tests, core `en-US.json` keys, or `docs/devcore/`), keep `docs/devcore/` and `scripts/extract_framework.ts` in sync and run `pnpm test:extract` (excluded from default test scripts).
 - **telocity SWE agent source code:** (`AgentAction` union in `src/libs/agent/types.ts`, execution in `tools.ts`, gating in `policy.ts`, previews in `interactive.ts`). Keep all four in sync when changing tools.
 - **Agent skill export:** keep `src/commands/scripts/skillcommand.ts` (`telocity scripts skill`) in sync whenever a command's behavior, flags, or positionals change.
 - **Exit codes:** a command that reports failure must `return 1` (or throw); `main` and `bin/start.ts` now propagate that code. Treat every `return 1` path as a real process failure and keep tests aligned with it.
