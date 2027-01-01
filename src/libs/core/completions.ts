@@ -4,12 +4,12 @@ import type {
   ValueCompletionKind,
 } from "../types/index.ts";
 
-export interface DynamicCompletionSources {
-  presets: readonly string[];
-  templates: readonly string[];
-  tokenizers: readonly string[];
-  locales: readonly string[];
-}
+/**
+ * Named dynamic completion word lists keyed by `ValueCompletionKind` (for
+ * example `{ locale: ["en-US", "fr-FR"] }`). Commands that declare a custom
+ * `valueCompletion` or `positionalCompletion` resolve their word list here.
+ */
+export type DynamicCompletionSources = Record<string, readonly string[]>;
 
 export interface OptionCompletionSpec {
   longOpt: string;
@@ -54,38 +54,20 @@ function resolveValueKind(
   kind: ValueCompletionKind | undefined,
   sources: DynamicCompletionSources,
 ): CompletionValueSpec {
-  switch (kind ?? "none") {
+  const resolved = kind ?? "none";
+  switch (resolved) {
     case "file":
       return { kind: "file" };
     case "directory":
       return { kind: "directory" };
-    case "preset":
-      return sources.presets.length > 0
-        ? { kind: "words", words: sources.presets }
-        : { kind: "none" };
-    case "template":
-      return sources.templates.length > 0
-        ? { kind: "words", words: sources.templates }
-        : { kind: "none" };
-    case "tokenizer":
-      return sources.tokenizers.length > 0
-        ? { kind: "words", words: sources.tokenizers }
-        : { kind: "none" };
-    case "presetOrTokenizer": {
-      const combined = Array.from(
-        new Set([...sources.presets, ...sources.tokenizers]),
-      ).sort();
-      return combined.length > 0
-        ? { kind: "words", words: combined }
+    case "none":
+      return { kind: "none" };
+    default: {
+      const words = sources[resolved];
+      return words && words.length > 0
+        ? { kind: "words", words }
         : { kind: "none" };
     }
-    case "locale":
-      return sources.locales.length > 0
-        ? { kind: "words", words: sources.locales }
-        : { kind: "none" };
-    case "none":
-    default:
-      return { kind: "none" };
   }
 }
 

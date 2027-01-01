@@ -18,8 +18,8 @@ describe("commandMap scraping", () => {
     );
     const aliases = parseCommandAliases(source);
 
-    expect(aliases).toContain("batch");
-    expect(aliases).toContain("swe");
+    expect(aliases).toContain("config");
+    expect(aliases).toContain("help");
     expect(aliases).not.toContain("_default");
     expect(aliases.every((alias) => /^[a-z][a-z0-9]*$/.test(alias))).toBe(true);
     expect(new Set(aliases).size).toBe(aliases.length);

@@ -21,7 +21,10 @@ Repository rules for `telocity` (strict TypeScript CLI, ESM, Node.js, pnpm).
 - **Global state:** access via `x.a` / `x.appState`.
 - **Templating:** `simpleTemplate(template, data)` with dot-prefixed `{{ .VariableName }}` (never omit the dot). Exception: `renderAgentTemplate()` (`src/libs/agent/templates.ts`) also accepts `{{ key }}`.
 - **i18n:** user-facing CLI strings/errors via `appState.s` keys, never hardcoded. Default to editing `data/i18n/en-US.json` (other locales are normally generated via `scripts/make_project_translations.ts`; edit them directly only if asked). Run `pnpm schema` when keys change.
+- **Commands & `config` subcommands:** register top-level commands in `src/cmap.ts` (`getCommand`) and keep `data/i18n/en-US.json` (`help.generic.commandDescriptions`, `help.commands.<alias>`) in sync. Keep reusable `config` subcommands (`edit`, `lang`, `reset`, `wipe`) in `src/commands/configcommand.ts` and register project-specific ones in `src/commands/config/project.ts`.
 - **Config:** keep `src/libs/types/LLMTypes.ts`, `scripts/configvalidator.ts`, `data/config/template.config.json`, and `docs/config.md` in sync.
+- **Shutdown cleanup:** register process-wide resource teardown via `registerShutdownHook()` (`src/libs/core/context.ts`) instead of importing subsystems into `src/main.ts`.
+- **Core framework & extractor:** when editing core framework files (`src/libs/core/`, `src/libs/types/types.ts`, `src/main.ts`, `src/commands/helpcommand.ts`, `src/commands/configcommand.ts`, core `config` subcommands, core tests, or core `en-US.json` keys), check whether `scripts/extract_framework.ts` needs updates and run `pnpm test:extract` (excluded from default test scripts).
 - **telocity SWE agent source code:** (`AgentAction` union in `src/libs/agent/types.ts`, execution in `tools.ts`, gating in `policy.ts`, previews in `interactive.ts`). Keep all four in sync when changing tools.
 - **Agent skill export:** keep `src/commands/scripts/skillcommand.ts` (`telocity scripts skill`) in sync whenever a command's behavior, flags, or positionals change.
 - **Exit codes:** a command that reports failure must `return 1` (or throw); `main` and `bin/start.ts` now propagate that code. Treat every `return 1` path as a real process failure and keep tests aligned with it.
@@ -55,7 +58,8 @@ Repository rules for `telocity` (strict TypeScript CLI, ESM, Node.js, pnpm).
   protects. Every behavior fix ships a regression test that fails without it.
 - Integration tests drive `main(args, false)` in-process against a temp
   `STATE_DIR` and capture output with `withCapturedConsole`; never touch the
-  real profile. The harness and its invariants live in `tests/testutils.ts`.
+  real profile. The harness and its invariants live in `tests/coretestutils.ts`
+  (core) and `tests/testutils.ts` (LLM/fixtures).
 - Keep tests offline and deterministic through the existing seams: mocked
   `llmFetch`, scripted model/UI doubles, `LocalEnvironment.execute` stubs. No
   real network or shell in tests.

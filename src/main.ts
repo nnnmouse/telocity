@@ -8,9 +8,9 @@ import {
   exitOne,
   log,
   red,
+  runShutdownHooks,
   simpleTemplate,
 } from "./libs/core/index.ts";
-import { destroyFallbackGlobalContext } from "./libs/LLM/LLMNetwork.ts";
 
 /**
  * Loads and runs one command by alias. `_default` is the sentinel for a bare
@@ -71,9 +71,9 @@ export async function applyCommand(
  *
  * Exit contract: the returned number is the command's own code (0 on success)
  * or 1 for a thrown failure. `bin/start.ts` assigns it to `process.exitCode`,
- * so `return 1` and `exitOne()` both surface as a failing process. The
- * fallback network context is destroyed in `finally` so a half-used HTTP/2
- * session cannot keep the process alive.
+ * so `return 1` and `exitOne()` both surface as a failing process. Registered
+ * shutdown hooks run in `finally` so active subsystems can release handles
+ * before process exit.
  */
 export async function main(
   argv?: string[],
@@ -131,6 +131,6 @@ export async function main(
     }
     return 1;
   } finally {
-    destroyFallbackGlobalContext();
+    runShutdownHooks();
   }
 }

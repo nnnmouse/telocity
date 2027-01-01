@@ -23,13 +23,19 @@ import { defineConfig } from "vitest/config";
  * machine with one worker per file it changes nothing measurable, so the list
  * below is about safety and intent more than raw speed.
  */
-const ISOLATION_SAFE = [
-  "tests/unit/agent.environment.test.ts",
+const CORE_ISOLATION_SAFE: string[] = [
+  "tests/unit/cleanstrings.test.ts",
   "tests/unit/cmap.test.ts",
+  "tests/unit/completions.test.ts",
+  "tests/unit/core.test.ts",
+  "tests/unit/i18n.test.ts",
+  "tests/unit/launch.test.ts",
+];
+
+const PROJECT_ISOLATION_SAFE: string[] = [
+  "tests/unit/agent.environment.test.ts",
   "tests/unit/comments.test.ts",
   "tests/unit/compare.test.ts",
-  "tests/unit/core.test.ts",
-  "tests/unit/launch.test.ts",
   "tests/unit/llm.argconfig.test.ts",
   "tests/unit/llm.network.test.ts",
   "tests/unit/llm.responses.test.ts",
@@ -38,6 +44,50 @@ const ISOLATION_SAFE = [
   "tests/unit/paginatedreader.test.ts",
   "tests/unit/sessionid.test.ts",
   "tests/unit/tokencounter.test.ts",
+];
+
+const ISOLATION_SAFE = [...CORE_ISOLATION_SAFE, ...PROJECT_ISOLATION_SAFE];
+
+/**
+ * Tooling tests excluded from standard test lifecycles (`pnpm test`,
+ * `test:watch`, `test:coverage`, `test:shared`). Run explicitly via
+ * `pnpm test:extract`.
+ */
+const PROJECT_EXCLUDED_TESTS: string[] = [
+  "tests/unit/extract-framework.test.ts",
+];
+
+const CORE_COVERAGE_EXCLUDE: string[] = [
+  // Type declarations and re-export-only barrels add rows, not logic.
+  "**/*.d.ts",
+  "src/index.ts",
+  "src/libs/core/index.ts",
+  "src/libs/types/index.ts",
+
+  // Pure type modules.
+  "src/libs/**/types.ts",
+
+  // Vendored third-party implementations in core.
+  "src/libs/core/corevendoring/**",
+];
+
+const PROJECT_COVERAGE_EXCLUDE: string[] = [
+  // Re-export-only project barrels.
+  // (`src/libs/comments/index.ts` is deliberately NOT listed: it has logic.)
+  "src/libs/agent/index.ts",
+  "src/libs/chat/index.ts",
+  "src/libs/compare/index.ts",
+  "src/libs/LLM/index.ts",
+
+  // Generated assets.
+  "src/libs/paginatedreader/paginatedreader.css.ts",
+
+  // Vendored third-party implementations.
+  "src/libs/vendoring/**",
+
+  // Intentionally untested: long-running local reader server. Its
+  // pagination/HTML pieces are covered through the paginator/export tests.
+  "src/commands/rdcommand.ts",
 ];
 
 /**
@@ -67,10 +117,23 @@ export default defineConfig({
         test: {
           name: "isolated",
           include: ["tests/**/*.test.ts"],
-          exclude: ISOLATION_SAFE,
+          exclude: [...ISOLATION_SAFE, ...PROJECT_EXCLUDED_TESTS],
           isolate: true,
         },
       },
+      ...(process.env["TEST_EXTRACT"] === "1" &&
+      PROJECT_EXCLUDED_TESTS.length > 0
+        ? [
+            {
+              extends: true,
+              test: {
+                name: "extractor",
+                include: PROJECT_EXCLUDED_TESTS,
+                isolate: true,
+              },
+            },
+          ]
+        : []),
     ],
     coverage: {
       provider: "v8",
@@ -83,34 +146,7 @@ export default defineConfig({
       // Focus the table on files that still have uncovered code.
       skipFull: true,
       include: ["src/**/*.ts"],
-      exclude: [
-        // Type declarations and re-export-only barrels add rows, not logic.
-        // (`src/libs/comments/index.ts` is deliberately NOT listed: it has logic.)
-        "**/*.d.ts",
-        "src/index.ts",
-        "src/libs/agent/index.ts",
-        "src/libs/chat/index.ts",
-        "src/libs/compare/index.ts",
-        "src/libs/core/index.ts",
-        "src/libs/LLM/index.ts",
-        "src/libs/types/index.ts",
-
-        // Pure type modules. `src/libs/types/LLMTypes.ts` is deliberately NOT
-        // listed because it exports runtime constants.
-        "src/libs/**/types.ts",
-
-        // Generated assets.
-        "src/libs/paginatedreader/paginatedreader.css.ts",
-
-        // Vendored third-party implementations. They ship and are exercised by
-        // the tokenizer/string-width tests, but are not first-party code.
-        "src/libs/vendoring/**",
-        "src/libs/core/corevendoring/**",
-
-        // Intentionally untested: long-running local reader server. Its
-        // pagination/HTML pieces are covered through the paginator/export tests.
-        "src/commands/rdcommand.ts",
-      ],
+      exclude: [...CORE_COVERAGE_EXCLUDE, ...PROJECT_COVERAGE_EXCLUDE],
       // Regression floors, intentionally a few points below the current
       // numbers so day-to-day work has headroom. Ratchet upward as coverage
       // improves.

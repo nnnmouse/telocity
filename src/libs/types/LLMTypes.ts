@@ -5,7 +5,52 @@
  * Runtime constants live here alongside the types because the config validator
  * and the strategies import them as values.
  */
-import type { INetworkContext } from "./types.ts";
+import type { Agent as HttpAgent } from "node:http";
+import type { ClientHttp2Session } from "node:http2";
+import type { Agent as HttpsAgent } from "node:https";
+import type { TLSSocket } from "node:tls";
+
+import type { BaseAppConfig } from "./types.ts";
+
+export interface IMiniResponseHeaders {
+  get(name: string): string | null;
+}
+
+export interface CancellableJob {
+  cancel: () => void;
+}
+
+/**
+ * Transport resources owned by one job: pooled HTTP agents, the HTTP/2
+ * sessions and sockets that may stay alive, and the per-authority protocol
+ * decision.
+ *
+ * The job (LLM instance, chat session, agent session) creates one context and
+ * reuses it for all of its requests, so one probe pins HTTP/2 versus HTTP/1.1
+ * per authority until `evictHost` drops it; stray calls that pass no context
+ * fall back to a shared process-wide one. The maps are engine bookkeeping,
+ * not a caller API. `shutdown` drains gracefully (GOAWAY/FIN, bounded wait)
+ * then destroys, while `destroy` is immediate and terminal: afterwards
+ * `llmFetch` rejects with `TypeError("fetch failed")`, which is the path
+ * `LLM.cancel` takes.
+ */
+export interface INetworkContext {
+  readonly httpAgent: HttpAgent;
+  readonly httpsAgent: HttpsAgent;
+  readonly h2Sessions: Map<string, ClientHttp2Session>;
+  readonly h2IdleTimers: Map<string, ReturnType<typeof setTimeout>>;
+  readonly h2ActiveRequests: Map<string, number>;
+  readonly protocolCache: Map<string, "h2" | "http/1.1">;
+  readonly pendingProbes: Map<string, Promise<"h2" | "http/1.1">>;
+  readonly activeProbeSockets: Set<TLSSocket>;
+  readonly probeSafetyTimers: Set<ReturnType<typeof setTimeout>>;
+  readonly establishedSockets: Map<string, TLSSocket>;
+
+  destroy(): void;
+  shutdown(): Promise<void>;
+  isDestroyed(): boolean;
+  evictHost(authority: string): void;
+}
 
 export interface GenerateOptions {
   localJSONL?: boolean;
@@ -682,7 +727,7 @@ export interface SweConfig {
  * `DEFAULT_MODEL`; `PARAM_CONFIGS` holds the named presets; `SWE` carries the
  * agent defaults; `VERSION` tracks the config file schema.
  */
-export interface AppConfig {
+export interface AppConfig extends BaseAppConfig {
   DEFAULT_MODEL: string;
   DEFAULT_MODEL_BT?: string;
   DEFAULT_MODEL_BP?: string;

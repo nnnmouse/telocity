@@ -21,8 +21,8 @@ describe("i18n schema validation", () => {
     const broken = JSON.parse(JSON.stringify(enUS)) as Record<string, unknown>;
     const messages = broken["m"] as Record<string, unknown>;
     const commands = messages["c"] as Record<string, unknown>;
-    const reader = commands["rd"] as Record<string, unknown>;
-    reader["title"] = 42;
+    const cfg = commands["cfg"] as Record<string, unknown>;
+    cfg["cfgDeletedSuccessfully"] = 42;
 
     const result = validateI18nFile(broken);
     expect(result.isValid).toBe(false);

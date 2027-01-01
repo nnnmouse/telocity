@@ -16,8 +16,24 @@ import {
   type OnResolveArgs,
 } from "esbuild";
 import { copyFileSync, mkdirSync } from "node:fs";
+import path from "node:path";
 
 const buildSea = process.argv.includes("--sea");
+
+/**
+ * Runtime assets copied verbatim into `dist/` instead of bundled (also
+ * referenced by `scripts/compile_sea.ts`).
+ */
+const RUNTIME_ASSETS: ReadonlyArray<{ from: string; to: string }> = [
+  {
+    from: "src/libs/paginatedreader/readerClient.js",
+    to: "dist/readerClient.js",
+  },
+  {
+    from: "src/libs/vendoring/worker/tokenworker.js",
+    to: "dist/worker/tokenworker.js",
+  },
+];
 
 const plugins: Plugin[] = [];
 
@@ -72,22 +88,18 @@ async function runBuild() {
     plugins: plugins,
   });
 
-  console.log("Esbuild completed successfully. Copying assets...");
+  if (RUNTIME_ASSETS.length > 0) {
+    console.log("Esbuild completed successfully. Copying assets...");
 
-  // Copied verbatim, not bundled: these are runtime assets read from disk (or
-  // embedded by compile_sea.ts), so the exact dist paths matter.
-  mkdirSync("dist/worker", { recursive: true });
+    for (const asset of RUNTIME_ASSETS) {
+      mkdirSync(path.dirname(asset.to), { recursive: true });
+      copyFileSync(asset.from, asset.to);
+    }
 
-  copyFileSync(
-    "src/libs/paginatedreader/readerClient.js",
-    "dist/readerClient.js",
-  );
-  copyFileSync(
-    "src/libs/vendoring/worker/tokenworker.js",
-    "dist/worker/tokenworker.js",
-  );
-
-  console.log("Build and asset copying completed successfully!");
+    console.log("Build and asset copying completed successfully!");
+  } else {
+    console.log("Esbuild completed successfully!");
+  }
 }
 
 runBuild().catch((err) => {

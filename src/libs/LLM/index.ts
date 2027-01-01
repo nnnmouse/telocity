@@ -12,5 +12,6 @@ export * from "./TextUtils.ts";
 export * from "./LLMArgConfig.ts";
 export * from "./LLMReasoningEffort.ts";
 export * from "./TokenCountUtils.ts";
+export * from "./runtimeFlags.ts";
 export * from "../comments/index.ts";
 export * from "../compare/index.ts";

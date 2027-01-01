@@ -28,11 +28,6 @@ export const stringWidth: (str: string) => number = fastStringWidth;
  * The instance is published before the awaited locale/string setup completes,
  * so a failure in that window leaves a half-built singleton registered and a
  * later `init(true)` reports "already called" instead of retrying.
- *
- * Environment-derived flags are read here and never refreshed: `TDEVELOPER`,
- * `NOMD` and `TNOSTREAM` treat "0"/"false" as off, but `NO_COLOR` is a
- * presence check (even `NO_COLOR=0` counts) and additionally enables
- * `NO_MARKDOWN`. Evaluation details live in `docs/devnotes/envvars.md`.
  */
 export class AppStateSingleton implements AppState {
   private static _instance: AppStateSingleton | null = null;
@@ -43,9 +38,6 @@ export class AppStateSingleton implements AppState {
   private _HOME_DIR: string = "";
   private _STATE_DIR: string = "";
   private _isInteractive: boolean = false;
-  private _TDEVELOPER: boolean = false;
-  private _NO_MARKDOWN: boolean = false;
-  private _NO_STREAM: boolean = false;
   private _LIST_INDENT_WIDTH: number = 2;
   private _TERMINAL_WIDTH: number = 80;
   private _SEPARATOR: string = " - ";
@@ -83,17 +75,11 @@ export class AppStateSingleton implements AppState {
     instance._isInteractive = isInteractive;
     instance._HOME_DIR = homedir();
 
-    const tdev = process.env["TDEVELOPER"];
-    instance._TDEVELOPER = !!tdev && tdev !== "false" && tdev !== "0";
-
-    const noColor = !!process.env["NO_COLOR"];
-    const nomd = process.env["NOMD"];
-    const nost = process.env["TNOSTREAM"];
-    const isNomdSet = !!nomd && nomd !== "false" && nomd !== "0";
-    instance._NO_MARKDOWN = isNomdSet || noColor;
-    instance._NO_STREAM = !!nost && nost !== "false" && nost !== "0";
-
-    const packageJson = packageJsonData;
+    const packageJson = packageJsonData as {
+      name?: string;
+      version?: string;
+      url?: string;
+    };
 
     if (!packageJson.name || !packageJson.version) {
       throw new Error("package.json must contain 'name' and 'version' fields.");
@@ -101,7 +87,7 @@ export class AppStateSingleton implements AppState {
 
     instance._P_NAME = packageJson.name;
     instance._P_VERSION = packageJson.version;
-    instance._P_URL = packageJson.url;
+    instance._P_URL = packageJson.url ?? "";
     instance._STATE_DIR = instance.getStateDirPath(packageJson.name);
     const localeMap = getLocaleInfoMap();
     const supportedLocales = Object.keys(localeMap);
@@ -337,18 +323,6 @@ export class AppStateSingleton implements AppState {
   }
   public get isInteractive(): boolean {
     return this._isInteractive;
-  }
-  public get TDEVELOPER(): boolean {
-    return this._TDEVELOPER;
-  }
-  public get NO_MARKDOWN(): boolean {
-    return this._NO_MARKDOWN;
-  }
-  public get NO_STREAM(): boolean {
-    return this._NO_STREAM;
-  }
-  public set NO_STREAM(value: boolean) {
-    this._NO_STREAM = value;
   }
   public get LIST_INDENT_WIDTH(): number {
     return this._LIST_INDENT_WIDTH;
@@ -647,8 +621,8 @@ export function isObjectNotArray(
 
 /**
  * cyrb53 string hash, returned as hex. Cheap and stable, not cryptographic: it
- * supplies short ids such as the batch lock file name and book ids, where a
- * collision would alias two different inputs.
+ * supplies short deterministic identifiers where cryptographic collision
+ * resistance is not required.
  */
 export function fastHash(str: string, seed = 0): string {
   let h1 = 0xdeadbeef ^ seed;
@@ -666,4 +640,36 @@ export function fastHash(str: string, seed = 0): string {
   h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
 
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+}
+
+const shutdownHooks = new Set<() => void>();
+
+/**
+ * Registers a synchronous cleanup callback invoked when `main()` finishes.
+ * Subsystems with process-wide resources (such as pooled network contexts)
+ * register themselves here so the CLI entry point stays decoupled from them.
+ */
+export function registerShutdownHook(hook: () => void): void {
+  shutdownHooks.add(hook);
+}
+
+/**
+ * Removes a previously registered shutdown hook.
+ */
+export function unregisterShutdownHook(hook: () => void): void {
+  shutdownHooks.delete(hook);
+}
+
+/**
+ * Runs all registered shutdown hooks best-effort; individual errors are
+ * swallowed so every hook gets a chance to release its resources.
+ */
+export function runShutdownHooks(): void {
+  for (const hook of shutdownHooks) {
+    try {
+      hook();
+    } catch {
+      // Best-effort cleanup during shutdown.
+    }
+  }
 }

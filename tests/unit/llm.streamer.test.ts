@@ -253,4 +253,12 @@ describe("stripMarkdownFormatting", () => {
     expect(code).toContain("let a = 1;");
     expect(code).not.toContain("```");
   });
+
+  test("LayoutEngine keeps Arabic punctuation attached when wrapping markdown paragraphs", () => {
+    const engine = new LayoutEngine(true);
+    const lines = engine
+      .layout("مرحبا، حالك؟", false, 11, 24)
+      .map((line) => renderLineToString(line).trimEnd());
+    expect(lines).toEqual(["مرحبا،", "حالك؟"]);
+  });
 });

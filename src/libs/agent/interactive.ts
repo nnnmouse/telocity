@@ -44,6 +44,7 @@ import {
 } from "../core/index.ts";
 import {
   handleInteractiveEffortCommand,
+  llmRuntimeFlags,
   TerminalStreamer,
 } from "../LLM/index.ts";
 import { SweAgent, type SweAgentOptions } from "./agent.ts";
@@ -314,11 +315,11 @@ export class TerminalAgentUI implements AgentUI {
       async (chunk) => {
         await writeToStream(process.stdout, chunk);
       },
-      !a.NO_MARKDOWN,
+      !llmRuntimeFlags.NO_MARKDOWN,
       {
         stripEmpty: false,
         markdownBrainRot: false,
-        streaming: !a.NO_STREAM,
+        streaming: !llmRuntimeFlags.NO_STREAM,
       },
     );
 
@@ -326,7 +327,7 @@ export class TerminalAgentUI implements AgentUI {
       process: async (chunk: string, isReasoning?: boolean) => {
         if (isReasoning) {
           if (process.env["REASONING_CONTENT"]) {
-            if (!process.stdout.isTTY || a.NO_STREAM) {
+            if (!process.stdout.isTTY || llmRuntimeFlags.NO_STREAM) {
               await writeToStream(process.stderr, chunk);
               return;
             }

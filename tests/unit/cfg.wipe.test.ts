@@ -1,5 +1,5 @@
 /**
- * Isolated unit tests for `src/libs/cfg/wipe.ts`.
+ * Isolated unit tests for `src/libs/core/wipe.ts`.
  *
  * Every test operates strictly inside a fresh temp tree created under
  * `os.tmpdir()` and never references `appState.STATE_DIR` or the user's real
@@ -15,14 +15,16 @@ import {
   assertSafeStateDirForWipe,
   executeWipeFlow,
   WIPE_CONFIRMATION_PHRASE,
-} from "../../src/libs/cfg/index.ts";
-import { initTest } from "../testutils.ts";
+} from "../../src/libs/core/index.ts";
+import { initCoreTest } from "../coretestutils.ts";
+
+const TEST_APP_NAME = "myapp";
 
 describe("cfg wipe safety & behavior", () => {
   const createdTempRoots: string[] = [];
 
   beforeAll(async () => {
-    await initTest();
+    await initCoreTest();
   });
 
   afterEach(async () => {
@@ -39,16 +41,14 @@ describe("cfg wipe safety & behavior", () => {
     preciousFile: string;
     preciousSubFile: string;
   }> {
-    const root = await fs.mkdtemp(
-      path.join(os.tmpdir(), "telocity-wipe-unit-"),
-    );
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), "app-wipe-unit-"));
     createdTempRoots.push(root);
 
-    const stateDir = path.join(root, "telocity");
+    const stateDir = path.join(root, TEST_APP_NAME);
     const outsideDir = path.join(root, "outside");
     const outsideSub = path.join(outsideDir, "precious-dir");
-    await fs.mkdir(path.join(stateDir, "models"), { recursive: true });
-    await fs.mkdir(path.join(stateDir, "openrouter", "batches"), {
+    await fs.mkdir(path.join(stateDir, "cache"), { recursive: true });
+    await fs.mkdir(path.join(stateDir, "nested", "items"), {
       recursive: true,
     });
     await fs.mkdir(outsideSub, { recursive: true });
@@ -60,12 +60,12 @@ describe("cfg wipe safety & behavior", () => {
       "utf-8",
     );
     await fs.writeFile(
-      path.join(stateDir, "models", "qwen.bin"),
+      path.join(stateDir, "cache", "item.bin"),
       "bin",
       "utf-8",
     );
     await fs.writeFile(
-      path.join(stateDir, "openrouter", "batches", "abc.json"),
+      path.join(stateDir, "nested", "items", "abc.json"),
       "{}",
       "utf-8",
     );
@@ -83,15 +83,15 @@ describe("cfg wipe safety & behavior", () => {
     const { root, outsideDir } = await makeSandbox();
 
     const fsRoot = path.parse(os.tmpdir()).root;
-    const wrongName = path.join(root, "not-telocity");
+    const wrongName = path.join(root, "not-myapp");
     await fs.mkdir(wrongName, { recursive: true });
 
-    const fileNamedTelocity = path.join(outsideDir, "telocity");
-    await fs.writeFile(fileNamedTelocity, "file", "utf-8");
+    const fileNamedApp = path.join(outsideDir, TEST_APP_NAME);
+    await fs.writeFile(fileNamedApp, "file", "utf-8");
 
     const symlinkParent = path.join(root, "symholder");
     await fs.mkdir(symlinkParent, { recursive: true });
-    const symlinkedStateDir = path.join(symlinkParent, "telocity");
+    const symlinkedStateDir = path.join(symlinkParent, TEST_APP_NAME);
     await fs.symlink(
       path.join(outsideDir, "precious-dir"),
       symlinkedStateDir,
@@ -100,32 +100,34 @@ describe("cfg wipe safety & behavior", () => {
 
     const dangerousCases: Array<[string, string]> = [
       ["empty", ""],
-      ["relative", "telocity"],
+      ["relative", TEST_APP_NAME],
       ["filesystem root", fsRoot],
       ["home dir", os.homedir()],
       ["tmp dir", os.tmpdir()],
       ["cwd", process.cwd()],
       ["ancestor of cwd", path.dirname(process.cwd())],
       ["wrong basename", wrongName],
-      ["missing dir", path.join(root, "does-not-exist", "telocity")],
-      ["regular file", fileNamedTelocity],
+      ["missing dir", path.join(root, "does-not-exist", TEST_APP_NAME)],
+      ["regular file", fileNamedApp],
       ["symlinked state dir", symlinkedStateDir],
     ];
 
     for (const [label, candidate] of dangerousCases) {
       await expect(
-        assertSafeStateDirForWipe(candidate, { expectedBasename: "telocity" }),
+        assertSafeStateDirForWipe(candidate, {
+          expectedBasename: TEST_APP_NAME,
+        }),
         label,
       ).rejects.toMatchObject({ code: "UNSAFE_STATE_DIR" });
     }
 
-    // Also reject a directory whose basename happens to match `telocity` when it
-    // is an ancestor of cwd or home.
-    const fakeCwdInside = path.join(root, "telocity", "nested", "project");
+    // Also reject a directory whose basename happens to match the app name when
+    // it is an ancestor of cwd or home.
+    const fakeCwdInside = path.join(root, TEST_APP_NAME, "nested", "project");
     await fs.mkdir(fakeCwdInside, { recursive: true });
     await expect(
-      assertSafeStateDirForWipe(path.join(root, "telocity"), {
-        expectedBasename: "telocity",
+      assertSafeStateDirForWipe(path.join(root, TEST_APP_NAME), {
+        expectedBasename: TEST_APP_NAME,
         cwd: fakeCwdInside,
       }),
     ).rejects.toMatchObject({ code: "UNSAFE_STATE_DIR" });
@@ -138,7 +140,7 @@ describe("cfg wipe safety & behavior", () => {
     await expect(
       executeWipeFlow({
         stateDir,
-        expectedBasename: "telocity",
+        expectedBasename: TEST_APP_NAME,
         isInteractive: false,
         isTty: true,
         prompt: promptSpy,
@@ -148,7 +150,7 @@ describe("cfg wipe safety & behavior", () => {
     await expect(
       executeWipeFlow({
         stateDir,
-        expectedBasename: "telocity",
+        expectedBasename: TEST_APP_NAME,
         isInteractive: true,
         isTty: false,
         prompt: promptSpy,
@@ -172,7 +174,7 @@ describe("cfg wipe safety & behavior", () => {
     ]) {
       const res = await executeWipeFlow({
         stateDir,
-        expectedBasename: "telocity",
+        expectedBasename: TEST_APP_NAME,
         isInteractive: true,
         isTty: true,
         prompt: () => Promise.resolve(wrongAnswer),
@@ -182,8 +184,8 @@ describe("cfg wipe safety & behavior", () => {
 
     const entries = await fs.readdir(stateDir);
     expect(entries).toContain("config.json");
-    expect(entries).toContain("models");
-    expect(entries).toContain("openrouter");
+    expect(entries).toContain("cache");
+    expect(entries).toContain("nested");
   });
 
   test("deletes all children on exact phrase, preserves STATE_DIR itself, and never follows symlinks outside", async () => {
@@ -204,7 +206,7 @@ describe("cfg wipe safety & behavior", () => {
 
     const result = await executeWipeFlow({
       stateDir,
-      expectedBasename: "telocity",
+      expectedBasename: TEST_APP_NAME,
       isInteractive: true,
       isTty: true,
       prompt: promptSpy,
@@ -228,7 +230,7 @@ describe("cfg wipe safety & behavior", () => {
     const secondPrompt = vi.fn();
     const emptyRes = await executeWipeFlow({
       stateDir,
-      expectedBasename: "telocity",
+      expectedBasename: TEST_APP_NAME,
       isInteractive: true,
       isTty: true,
       prompt: secondPrompt,

@@ -39,6 +39,7 @@ import {
 } from "../../src/libs/core/index.ts";
 import * as llmNetwork from "../../src/libs/LLM/LLMNetwork.ts";
 import { TerminalStreamer } from "../../src/libs/LLM/LLMOutputStreamer.ts";
+import { llmRuntimeFlags } from "../../src/libs/LLM/runtimeFlags.ts";
 import {
   initTest,
   setupLlmFetchMock,
@@ -545,7 +546,7 @@ describe("Chat subsystem unit tests", () => {
     const origIsTTY = process.stdout.isTTY;
     const origColumns = process.stdout.columns;
     const origReasoningEnv = process.env["REASONING_CONTENT"];
-    const origNoStream = x.a.NO_STREAM;
+    const origNoStream = llmRuntimeFlags.NO_STREAM;
 
     const processedChunks: string[] = [];
     const processSpy = vi
@@ -570,7 +571,7 @@ describe("Chat subsystem unit tests", () => {
         configurable: true,
       });
       process.env["REASONING_CONTENT"] = "1";
-      x.a.NO_STREAM = false;
+      llmRuntimeFlags.NO_STREAM = false;
 
       const ui = new ChatTerminalUI({
         getFormatting: () => ({ stripEmpty: true, markdownBrainRot: false }),
@@ -607,14 +608,14 @@ describe("Chat subsystem unit tests", () => {
       } else {
         process.env["REASONING_CONTENT"] = origReasoningEnv;
       }
-      x.a.NO_STREAM = origNoStream;
+      llmRuntimeFlags.NO_STREAM = origNoStream;
     }
   });
 
   test("/history replays messages via a single static TerminalStreamer respecting oneshot options", async () => {
     const origIsTTY = process.stdout.isTTY;
     const origReasoningEnv = process.env["REASONING_CONTENT"];
-    const origNoStream = x.a.NO_STREAM;
+    const origNoStream = llmRuntimeFlags.NO_STREAM;
 
     const processedChunks: string[] = [];
     const processSpy = vi
@@ -639,7 +640,7 @@ describe("Chat subsystem unit tests", () => {
         configurable: true,
       });
       process.env["REASONING_CONTENT"] = "1";
-      x.a.NO_STREAM = false;
+      llmRuntimeFlags.NO_STREAM = false;
 
       const ui = new ChatTerminalUI({
         getFormatting: () => {
@@ -711,7 +712,7 @@ describe("Chat subsystem unit tests", () => {
       } else {
         process.env["REASONING_CONTENT"] = origReasoningEnv;
       }
-      x.a.NO_STREAM = origNoStream;
+      llmRuntimeFlags.NO_STREAM = origNoStream;
       await controllerShutdownSafe(ctrl);
     }
   });

@@ -5,3 +5,4 @@ export * from "./utils.ts";
 export * from "./validators.ts";
 export * from "./launch.ts";
 export * from "./completions.ts";
+export * from "./wipe.ts";

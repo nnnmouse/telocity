@@ -33,6 +33,7 @@ import {
 } from "../core/index.ts";
 import {
   handleInteractiveEffortCommand,
+  llmRuntimeFlags,
   resolveFileContent,
   TerminalStreamer,
 } from "../LLM/index.ts";
@@ -89,7 +90,7 @@ export class ChatTerminalUI extends TerminalAgentUI {
       async (chunk) => {
         await writeToStream(process.stdout, chunk);
       },
-      !a.NO_MARKDOWN,
+      !llmRuntimeFlags.NO_MARKDOWN,
       {
         stripEmpty: formatting?.stripEmpty,
         markdownBrainRot: formatting?.markdownBrainRot,
@@ -101,7 +102,7 @@ export class ChatTerminalUI extends TerminalAgentUI {
       process: async (chunk: string, isReasoning?: boolean) => {
         if (isReasoning) {
           if (process.env["REASONING_CONTENT"]) {
-            if (!process.stdout.isTTY || a.NO_STREAM) {
+            if (!process.stdout.isTTY || llmRuntimeFlags.NO_STREAM) {
               await writeToStream(process.stderr, chunk);
               return;
             }
@@ -118,7 +119,7 @@ export class ChatTerminalUI extends TerminalAgentUI {
   }
 
   public override createAssistantStreamer(): AssistantStreamer {
-    return this.buildStreamer(!x.a.NO_STREAM);
+    return this.buildStreamer(!llmRuntimeFlags.NO_STREAM);
   }
 
   /**
@@ -373,7 +374,7 @@ export class InteractiveChat implements CancellableJob {
     const status = this.controller.getStatus();
     const emitsSeparator =
       !status.stripEmpty &&
-      (!a.NO_MARKDOWN || Boolean(status.markdownBrainRot));
+      (!llmRuntimeFlags.NO_MARKDOWN || Boolean(status.markdownBrainRot));
 
     for (let i = 0; i < this.messages.length; i++) {
       const msg = this.messages[i]!;

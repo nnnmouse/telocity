@@ -49,6 +49,7 @@ import {
 import { TerminalStreamer } from "./LLMOutputStreamer.ts";
 import { ReasoningTracker, resolveStrategy } from "./LLMutils.ts";
 import { CompletionsStrategy, ResponsesStrategy } from "./OpenAIStrategy.ts";
+import { llmRuntimeFlags } from "./runtimeFlags.ts";
 import { stripGarbageNewLines } from "./TextUtils.ts";
 
 /**
@@ -843,7 +844,7 @@ export class LLM implements CancellableJob {
                 else process.stdout.once("drain", resolve);
               });
             },
-            !this.appState.NO_MARKDOWN,
+            !llmRuntimeFlags.NO_MARKDOWN,
             {
               stripEmpty: activeStripEmpty,
               markdownBrainRot: outMarkdownBrainRot,

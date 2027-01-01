@@ -21,18 +21,19 @@ const IGNORE_DIRS = ["node_modules", "dist", "build", ".git", "tp"];
 
 /**
  * Subtrees exempted wholesale because they are consumed as objects rather than
- * by dotted key: `help.generic` goes through `generateHelpText`, `m.c.rd` is
- * handed to the reader page as `pageData`, and `languages` is walked as data
- * by `resolveLanguageName`. Add a subtree only if the whole object is used.
+ * by dotted key. Add a subtree only if the whole object is used.
  */
-const WHOLESALE_SUBTREES = ["m.c.rd", "help.generic", "languages"];
+const CORE_WHOLESALE_SUBTREES: string[] = ["help.generic"];
+const PROJECT_WHOLESALE_SUBTREES: string[] = ["m.c.rd", "languages"];
+const WHOLESALE_SUBTREES = [
+  ...CORE_WHOLESALE_SUBTREES,
+  ...PROJECT_WHOLESALE_SUBTREES,
+];
 
 /**
- * Keys built at runtime from preset metadata: `helptext_key` values such as
- * `models.instruct` are resolved as `m.c.models.*` by `getPresetHelpText`, so
- * the individual strings never appear literally in `src/`.
+ * Project-specific key prefixes built dynamically at runtime.
  */
-const DYNAMIC_PREFIXES = ["m.c.models."];
+const PROJECT_DYNAMIC_PREFIXES: string[] = ["m.c.models."];
 
 /**
  * Extracts the registered aliases from a `commandMap` source literal. Only
@@ -118,7 +119,7 @@ function flatten(obj: unknown, prefix = ""): string[] {
 }
 
 function run(): void {
-  console.log("Starting Telocity comprehensive i18n scan...");
+  console.log("Starting comprehensive i18n scan...");
 
   if (!fs.existsSync(JSON_PATH)) {
     console.error(`Missing translation file: ${JSON_PATH}`);
@@ -141,7 +142,7 @@ function run(): void {
 
   for (const key of allKeys) {
     if (WHOLESALE_SUBTREES.some((p) => key.startsWith(p))) continue;
-    if (DYNAMIC_PREFIXES.some((p) => key.startsWith(p))) continue;
+    if (PROJECT_DYNAMIC_PREFIXES.some((p) => key.startsWith(p))) continue;
     if (key.startsWith("help.commands.")) {
       const alias = key.split(".")[2];
       // A registered alias owns every leaf of its help entry.

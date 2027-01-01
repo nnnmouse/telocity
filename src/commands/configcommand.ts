@@ -1,4 +1,4 @@
-import type { Command } from "../libs/types/index.ts";
+import type { Command, CommandLoader } from "../libs/types/index.ts";
 
 import {
   createError,
@@ -8,23 +8,30 @@ import {
   simpleTemplate,
   x,
 } from "../libs/core/index.ts";
+import { projectConfigSubcommands } from "./config/project.ts";
 
-const SUBCOMMAND_NAMES = [
-  "edit",
-  "lang",
-  "models",
-  "openrouter",
-  "reset",
-  "wipe",
-] as const;
+const CORE_CONFIG_SUBCOMMANDS: Record<string, CommandLoader> = {
+  edit: () => import("./config/editcommand.ts").then((m) => m.default),
+  lang: () => import("./config/langcommand.ts").then((m) => m.default),
+  reset: () => import("./config/resetcommand.ts").then((m) => m.default),
+  wipe: () => import("./config/wipecommand.ts").then((m) => m.default),
+};
+
+const CONFIG_SUBCOMMANDS: Record<string, CommandLoader> = {
+  ...CORE_CONFIG_SUBCOMMANDS,
+  ...projectConfigSubcommands,
+};
+
+const SUBCOMMAND_NAMES = Object.keys(CONFIG_SUBCOMMANDS).sort();
 
 /**
  * Configuration and state-directory multitool root command.
  *
- * Registered subcommands (`edit`, `lang`, `models`, `openrouter`, `reset`,
- * `wipe`) are dispatched lazily by `applyCommand`. Bare `telocity config` (or
- * `-h`/`--help`) prints the multitool overview help; any unrecognized
- * positional fails with `UNKNOWN_SUBCOMMAND`.
+ * Merges core subcommands (`edit`, `lang`, `reset`, `wipe`) with any
+ * application-specific entries exported from `./config/project.ts`, dispatching
+ * them lazily via `applyCommand`. Bare `config` (or `-h`/`--help`) prints the
+ * multitool overview help; any unrecognized positional fails with
+ * `UNKNOWN_SUBCOMMAND`.
  */
 export default class ConfigCommand implements Command {
   static get allowPositionals() {
@@ -34,15 +41,7 @@ export default class ConfigCommand implements Command {
     return "none" as const;
   }
   static get subcommands() {
-    return {
-      edit: () => import("./config/editcommand.ts").then((m) => m.default),
-      lang: () => import("./config/langcommand.ts").then((m) => m.default),
-      models: () => import("./config/modelscommand.ts").then((m) => m.default),
-      openrouter: () =>
-        import("./config/openroutercommand.ts").then((m) => m.default),
-      reset: () => import("./config/resetcommand.ts").then((m) => m.default),
-      wipe: () => import("./config/wipecommand.ts").then((m) => m.default),
-    };
+    return CONFIG_SUBCOMMANDS;
   }
   static get options() {
     return {

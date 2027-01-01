@@ -29,6 +29,7 @@ import {
   getDefaultModelForCommand,
   getPresetHelpText,
   LLM,
+  llmRuntimeFlags,
   parseReasoningEffortArg,
   REASONING_EFFORT_CLI_OPTION,
   resolveApiKey,
@@ -388,11 +389,11 @@ export default class OneShotCommand implements Command {
             else process.stdout.once("drain", resolve);
           });
         },
-        !a.NO_MARKDOWN,
+        !llmRuntimeFlags.NO_MARKDOWN,
         {
           stripEmpty: modelConfig.metadata?.stripEmpty,
           markdownBrainRot: modelConfig.metadata?.markdownBrainRot,
-          streaming: !a.NO_STREAM,
+          streaming: !llmRuntimeFlags.NO_STREAM,
         },
       );
 
@@ -401,7 +402,7 @@ export default class OneShotCommand implements Command {
           if (isReasoning) {
             if (process.env["REASONING_CONTENT"]) {
               // Safeguard stdout redirection pipe or stream deactivation by routing reasoning to stderr
-              if (!process.stdout.isTTY || a.NO_STREAM) {
+              if (!process.stdout.isTTY || llmRuntimeFlags.NO_STREAM) {
                 await new Promise<void>((resolve) => {
                   if (process.stderr.write(chunk)) resolve();
                   else process.stderr.once("drain", resolve);

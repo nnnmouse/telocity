@@ -2,7 +2,8 @@ import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 import templateConfigData from "../../../data/config/template.config.json" with { type: "json" };
-import { type AppConfig } from "../types/index.ts";
+import { prepareDefaultConfig } from "../../cmap.ts";
+import { type AppConfig, type BaseAppConfig } from "../types/index.ts";
 import { simpleTemplate } from "./CLI.ts";
 import { AppStateSingleton, createError, isEnoentError } from "./context.ts";
 import { atomicWriteFile } from "./utils.ts";
@@ -27,7 +28,7 @@ function normalizeConfigString(str: string): string {
  * verbatim (unsubstituted and un-normalized) so later reloads still see them,
  * and every visited string is normalized to LF line endings.
  */
-function processConfigTemplates(configObject: AppConfig): void {
+function processConfigTemplates(configObject: BaseAppConfig): void {
   const templates = configObject.TEMPLATES;
   const lookupMap = (templates || {}) as Record<string, unknown>;
   configObject.TEMPLATES = {};
@@ -97,15 +98,7 @@ async function loadConfigFromDisk(a: AppStateSingleton): Promise<AppConfig> {
           templateConfigData,
         ) as unknown as AppConfig;
 
-        // Omit developer-only presets if TDEVELOPER is not set
-        if (!a.TDEVELOPER && defaultConfig.PARAM_CONFIGS) {
-          for (const key of [
-            "internaltranslationonline",
-            "internaltranslationlocal",
-          ]) {
-            delete defaultConfig.PARAM_CONFIGS[key];
-          }
-        }
+        prepareDefaultConfig(defaultConfig, a);
 
         await atomicWriteFile(
           USER_CONFIG_PATH,

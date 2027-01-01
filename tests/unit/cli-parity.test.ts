@@ -16,11 +16,11 @@ import type {
 import { enUS, getCommand } from "../../src/cmap.ts";
 import { configInit } from "../../src/libs/core/index.ts";
 import {
-  initTest,
+  initCoreTest,
   setupTestEnvironment,
   teardownTestEnvironment,
   type TestEnvironment,
-} from "../testutils.ts";
+} from "../coretestutils.ts";
 
 async function verifyCommandParity(
   pathLabel: string,
@@ -70,7 +70,7 @@ describe("CLI registry and en-US help parity", () => {
   let testEnv: TestEnvironment;
 
   beforeAll(async () => {
-    await initTest();
+    await initCoreTest();
     testEnv = await setupTestEnvironment();
     await configInit(false);
   });

@@ -59,15 +59,23 @@ export default class ScriptsCompletionsCommand implements Command {
     }
 
     const commandMap = await getCommand(true);
+    const presets = Object.keys(appConfig.PARAM_CONFIGS ?? {}).sort();
+    const templates = Object.keys(appConfig.TEMPLATES ?? {}).sort();
+    const tokenizers = Object.keys(TcCommand.MODELS_TO_DOWNLOAD).sort();
+    const locales = Object.keys(getLocaleInfoMap()).sort();
+    const presetOrTokenizer = Array.from(
+      new Set([...presets, ...tokenizers]),
+    ).sort();
 
     const tree = await buildCompletionTree({
       programName: a.P_NAME,
       commandMap,
       sources: {
-        presets: Object.keys(appConfig.PARAM_CONFIGS ?? {}).sort(),
-        templates: Object.keys(appConfig.TEMPLATES ?? {}).sort(),
-        tokenizers: Object.keys(TcCommand.MODELS_TO_DOWNLOAD).sort(),
-        locales: Object.keys(getLocaleInfoMap()).sort(),
+        preset: presets,
+        template: templates,
+        tokenizer: tokenizers,
+        presetOrTokenizer,
+        locale: locales,
       },
       onLoadError: (alias, err) => {
         errlog({ level: "error" }, `Failed to load command "${alias}":`, err);

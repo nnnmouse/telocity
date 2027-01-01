@@ -16,7 +16,12 @@ import * as https from "node:https";
 import { Readable } from "node:stream";
 import * as tls from "node:tls";
 
-import { createError, errlog, isNodeError } from "../core/index.ts";
+import {
+  createError,
+  errlog,
+  isNodeError,
+  registerShutdownHook,
+} from "../core/index.ts";
 import { type BackendStrategy, type INetworkContext } from "../types/index.ts";
 
 export function isConnectionResetError(err: unknown): boolean {
@@ -324,6 +329,7 @@ let globalFallbackContext: NetworkContext | null = null;
 export function getGlobalFallbackContext(): NetworkContext {
   if (!globalFallbackContext) {
     globalFallbackContext = new NetworkContext();
+    registerShutdownHook(destroyFallbackGlobalContext);
   }
   return globalFallbackContext;
 }

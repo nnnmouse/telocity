@@ -63,6 +63,7 @@ import {
   isModerationBlock,
   resolveStrategy,
 } from "./LLMutils.ts";
+import { llmRuntimeFlags } from "./runtimeFlags.ts";
 import { stripGarbageNewLines } from "./TextUtils.ts";
 
 let _ARG_CONFIG: ConfigMap<
@@ -1175,7 +1176,7 @@ export class LLMJSONLBatcher extends LLM {
   public async execute(): Promise<void> {
     const delay = 500;
     let timeoutId: ReturnType<typeof setTimeout> | null = null;
-    const isStreaming = this.batchSize === 1 && !this.appState.NO_STREAM;
+    const isStreaming = this.batchSize === 1 && !llmRuntimeFlags.NO_STREAM;
 
     const streamer = new TerminalStreamer(
       this.appState.TERMINAL_WIDTH,
@@ -1185,7 +1186,7 @@ export class LLMJSONLBatcher extends LLM {
           else process.stdout.once("drain", resolve);
         });
       },
-      !this.appState.NO_MARKDOWN,
+      !llmRuntimeFlags.NO_MARKDOWN,
       {
         stripEmpty: this.stripEmpty,
         markdownBrainRot: this.markdownBrainRot,

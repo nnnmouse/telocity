@@ -3,16 +3,14 @@ import readline from "node:readline/promises";
 import type { Command } from "../../libs/types/index.ts";
 
 import {
-  executeWipeFlow,
-  WIPE_CONFIRMATION_PHRASE,
-} from "../../libs/cfg/index.ts";
-import {
   bold,
+  executeWipeFlow,
   generateHelpText,
   log,
   customParseArgs as parseArgs,
   red,
   simpleTemplate,
+  WIPE_CONFIRMATION_PHRASE,
   x,
   yellowBright,
 } from "../../libs/core/index.ts";

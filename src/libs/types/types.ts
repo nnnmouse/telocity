@@ -1,25 +1,14 @@
-import type { Agent as HttpAgent } from "node:http";
-import type { ClientHttp2Session } from "node:http2";
-import type { Agent as HttpsAgent } from "node:https";
-import type { TLSSocket } from "node:tls";
-
 import type { EnUsStrings } from "../../cmap.ts";
-
-export interface IMiniResponseHeaders {
-  get(name: string): string | null;
-}
 
 /**
  * Public surface of the app-state singleton, filled in by
  * `AppStateSingleton.init` and reached through `x.a`.
  *
- * Most members are read-only. `NO_STREAM` and `hasActiveProgressLine` are
- * writable because the running command toggles them (`br` sets `NO_STREAM`
- * from its `--stream` flag). Env-derived flags are captured once at init, so
- * changing `NO_COLOR`/`TNOSTREAM` later has no effect. Tests cannot assign
+ * Most members are read-only. `hasActiveProgressLine` is writable so live
+ * progress output can be cleared before normal logs. Tests cannot assign
  * `STATE_DIR` or `isInteractive`; they shadow `STATE_DIR` and the private
  * `_isInteractive` field with `Object.defineProperty` and must restore them
- * (`tests/testutils.ts`).
+ * (`tests/coretestutils.ts`).
  */
 export interface AppState {
   readonly P_NAME: string;
@@ -31,12 +20,9 @@ export interface AppState {
   readonly LIST_INDENT_WIDTH: number;
   readonly TERMINAL_WIDTH: number;
   readonly SEPARATOR: string;
-  readonly TDEVELOPER: boolean;
   readonly supportedLocaleSet: Set<string>;
   readonly languageToLocaleMap: Map<string, string>;
   readonly s: LanguageStrings;
-  readonly NO_MARKDOWN: boolean;
-  NO_STREAM: boolean;
   readonly segmenter: Intl.Segmenter;
   readonly wordSegmenter: Intl.Segmenter;
   readonly collator: Intl.Collator;
@@ -51,6 +37,15 @@ export interface AppState {
     localeString: string | undefined | null,
   ): string | null;
   getLocale(): Promise<string>;
+}
+
+/**
+ * Minimum configuration contract supported by the core config loader.
+ * Application-specific `AppConfig` interfaces extend this shape.
+ */
+export interface BaseAppConfig {
+  TEMPLATES?: Record<string, string>;
+  VERSION?: number;
 }
 
 export type ErrOpts = {
@@ -133,15 +128,14 @@ export interface Command {
   execute(argv: string[]): Promise<number | void>;
 }
 
-export type ValueCompletionKind =
-  | "file"
-  | "directory"
-  | "preset"
-  | "template"
-  | "tokenizer"
-  | "presetOrTokenizer"
-  | "locale"
-  | "none";
+export type BuiltinCompletionKind = "file" | "directory" | "none";
+
+/**
+ * Completion kind for an option value or positional argument. Built-in kinds
+ * (`"file"`, `"directory"`, `"none"`) are handled natively; any other string
+ * names a dynamic word list supplied in `DynamicCompletionSources`.
+ */
+export type ValueCompletionKind = BuiltinCompletionKind | (string & {});
 
 export type PositionalCompletion = ValueCompletionKind;
 
@@ -247,42 +241,6 @@ export type AnsiStyle = (text: string) => string;
 export interface RunConcurOpts {
   concurrency?: number;
   allSettled?: boolean;
-}
-
-export interface CancellableJob {
-  cancel: () => void;
-}
-
-/**
- * Transport resources owned by one job: pooled HTTP agents, the HTTP/2
- * sessions and sockets that may stay alive, and the per-authority protocol
- * decision.
- *
- * The job (LLM instance, chat session, agent session) creates one context and
- * reuses it for all of its requests, so one probe pins HTTP/2 versus HTTP/1.1
- * per authority until `evictHost` drops it; stray calls that pass no context
- * fall back to a shared process-wide one. The maps are engine bookkeeping,
- * not a caller API. `shutdown` drains gracefully (GOAWAY/FIN, bounded wait)
- * then destroys, while `destroy` is immediate and terminal: afterwards
- * `llmFetch` rejects with `TypeError("fetch failed")`, which is the path
- * `LLM.cancel` takes.
- */
-export interface INetworkContext {
-  readonly httpAgent: HttpAgent;
-  readonly httpsAgent: HttpsAgent;
-  readonly h2Sessions: Map<string, ClientHttp2Session>;
-  readonly h2IdleTimers: Map<string, ReturnType<typeof setTimeout>>;
-  readonly h2ActiveRequests: Map<string, number>;
-  readonly protocolCache: Map<string, "h2" | "http/1.1">;
-  readonly pendingProbes: Map<string, Promise<"h2" | "http/1.1">>;
-  readonly activeProbeSockets: Set<TLSSocket>;
-  readonly probeSafetyTimers: Set<ReturnType<typeof setTimeout>>;
-  readonly establishedSockets: Map<string, TLSSocket>;
-
-  destroy(): void;
-  shutdown(): Promise<void>;
-  isDestroyed(): boolean;
-  evictHost(authority: string): void;
 }
 
 export type LanguageStrings = EnUsStrings;

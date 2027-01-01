@@ -51,6 +51,7 @@ import {
   detectReasoningEffortTargets,
   isValidReasoningEffort,
   LLM,
+  llmRuntimeFlags,
   NetworkContext,
   ReasoningTracker,
   resolveApiKey,
@@ -709,7 +710,6 @@ export class ChatPresetController {
   private buildRuntimeState(
     modelConfig: ModelConfig | undefined,
   ): ResolvedChatBuildState {
-    const { a } = x;
     const usingSnapshotFallback = !modelConfig;
 
     let effectiveReasoning = this.useReasoning;
@@ -815,7 +815,7 @@ export class ChatPresetController {
     const modelName =
       this.cliModel ||
       (llmModelParams.model?.[0] ? llmModelParams.model[1] : this.paramsKey);
-    const streaming = !a.NO_STREAM || Boolean(forceStream);
+    const streaming = !llmRuntimeFlags.NO_STREAM || Boolean(forceStream);
 
     // Follow preset metadata.preserveReasoning strictly when a live preset is active;
     // fall back to stored snapshot metadata only when the preset no longer exists.

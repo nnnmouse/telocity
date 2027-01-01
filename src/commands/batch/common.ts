@@ -15,6 +15,7 @@ import {
 } from "../../libs/core/index.ts";
 import {
   LLMJSONLBatcher,
+  llmRuntimeFlags,
   parseReasoningEffortArg,
   REASONING_EFFORT_CLI_OPTION,
   resolveApiKey,
@@ -100,7 +101,7 @@ export async function executeBatchRun(params: {
   const { a } = x;
   const { argValues, sourcePath, targetPath, retryFailedFrom } = params;
 
-  a.NO_STREAM = !argValues.stream;
+  llmRuntimeFlags.NO_STREAM = !argValues.stream;
 
   const effortOverride = parseReasoningEffortArg(argValues.effort);
 

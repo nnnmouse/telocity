@@ -15,12 +15,23 @@ import { execFileSync, execSync } from "node:child_process";
 import { existsSync, writeFileSync } from "node:fs";
 import { platform } from "node:os";
 
+import packageJson from "../package.json" with { type: "json" };
 import { getLocaleInfoMap, loadLocaleData } from "../src/cmap.ts";
 
 const isWindows = platform() === "win32";
 const isMac = platform() === "darwin";
 
-const outputBinary = isWindows ? "dist/telocity.exe" : "dist/telocity";
+const appName = packageJson.name;
+const outputBinary = isWindows ? `dist/${appName}.exe` : `dist/${appName}`;
+
+/**
+ * Extra project-specific runtime assets embedded into the SEA binary alongside
+ * locale files.
+ */
+const EXTRA_SEA_ASSETS: Record<string, string> = {
+  "tokenworker.js": "dist/worker/tokenworker.js",
+  "readerClient.js": "dist/readerClient.js",
+};
 
 const localeAssets: Record<string, string> = {};
 for (const locale of Object.keys(getLocaleInfoMap())) {
@@ -52,8 +63,7 @@ const seaConfig = {
   useSnapshot: false,
   useCodeCache: true,
   assets: {
-    "tokenworker.js": "dist/worker/tokenworker.js",
-    "readerClient.js": "dist/readerClient.js",
+    ...EXTRA_SEA_ASSETS,
     ...localeAssets,
   },
 };

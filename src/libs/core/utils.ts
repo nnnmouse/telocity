@@ -8,8 +8,8 @@ import {
 } from "node:fs/promises";
 import path from "node:path";
 
-import { createError, x } from "../core/index.ts";
 import { type RunConcurOpts } from "../types/index.ts";
+import { createError, x } from "./context.ts";
 
 type TaskFn<R = unknown> = () => Promise<R>;
 type ResultOf<T> = T extends () => Promise<infer R> ? R : never;

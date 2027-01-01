@@ -1,5 +1,5 @@
 /**
- * Guarded wipe implementation for `telocity cfg wipe`.
+ * Guarded wipe implementation for `config wipe`.
  *
  * Layered defenses prevent catastrophic deletion even under a misconfigured
  * environment or symlinked state path:
@@ -15,7 +15,8 @@ import { lstat, readdir, realpath, rm, unlink } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 
-import { createError, simpleTemplate, x } from "../core/index.ts";
+import { simpleTemplate } from "./CLI.ts";
+import { createError, x } from "./context.ts";
 
 export const WIPE_CONFIRMATION_PHRASE = "I_KNOW_WHAT_I_AM_DOING" as const;
 
@@ -56,7 +57,7 @@ function isSameOrAncestor(candidate: string, protectedPath: string): boolean {
 }
 
 /**
- * Validates that `stateDir` is a safe, real Telocity state directory before
+ * Validates that `stateDir` is a safe, real application state directory before
  * listing or removing anything inside it.
  *
  * @throws `UNSAFE_STATE_DIR` if any path, symlink, ancestor, or basename

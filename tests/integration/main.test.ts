@@ -2,12 +2,13 @@ import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
 import { main } from "../../src/main.ts";
 import {
-  initTest,
+  appState,
+  initCoreTest,
   setupTestEnvironment,
   teardownTestEnvironment,
   withCapturedConsole,
   type TestEnvironment,
-} from "../testutils.ts";
+} from "../coretestutils.ts";
 
 /**
  * Error reporting from the top level entry point. The command used here fails
@@ -19,10 +20,10 @@ import {
  */
 describe("main error reporting", () => {
   let testEnv: TestEnvironment;
-  const failingArgs = ["txt", "split", "source.txt", "out", "-s", "0"];
+  const failingArgs = ["config", "does-not-exist"];
 
   beforeAll(async () => {
-    await initTest();
+    await initCoreTest();
     testEnv = await setupTestEnvironment();
   });
 
@@ -83,14 +84,32 @@ describe("main error reporting", () => {
     expect(sub.output).toContain("Unknown config subcommand");
   });
 
-  test("supports `telocity help <command> [subcommand]` routing", async () => {
+  test("supports `--version` and bare default help", async () => {
+    const version = await run(["--version"]);
+    expect(version.code).toBe(0);
+    expect(version.output).toContain(
+      `${appState.P_NAME}: ${appState.P_VERSION}`,
+    );
+
+    const bare = await run([]);
+    expect(bare.code).toBe(0);
+    expect(bare.output).toContain("Commands:");
+    expect(bare.output).toContain("config");
+    expect(bare.output).toContain("help");
+  });
+
+  test("supports `help <command> [subcommand]` routing", async () => {
     const root = await run(["help", "config"]);
     expect(root.code).toBe(0);
-    expect(root.output).toContain("Usage: telocity config <subcommand>");
+    expect(root.output).toContain(
+      `Usage: ${appState.P_NAME} config <subcommand>`,
+    );
 
     const nested = await run(["help", "config", "lang"]);
     expect(nested.code).toBe(0);
-    expect(nested.output).toContain("Usage: telocity config lang <locale>");
+    expect(nested.output).toContain(
+      `Usage: ${appState.P_NAME} config lang <locale>`,
+    );
 
     const bad = await run(["help", "config", "nope"]);
     expect(bad.code).toBe(1);

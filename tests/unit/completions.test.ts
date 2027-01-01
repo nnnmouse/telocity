@@ -63,7 +63,7 @@ describe("bash completions generator", () => {
       positionalCompletion: "none",
       positionalCompletions: ["file", "directory"],
       options: {
-        params: { type: "string", short: "p", valueCompletion: "preset" },
+        profile: { type: "string", short: "p", valueCompletion: "profile" },
         cwd: { type: "string", short: "d", valueCompletion: "directory" },
         count: { type: "string", short: "n" },
         mode: { type: "string", short: "M", completions: ["fast", "safe"] },
@@ -92,16 +92,16 @@ describe("bash completions generator", () => {
       positionalCompletion: "none",
       positionalCompletions: ["locale"],
       options: {
-        tok: {
+        target: {
           type: "string",
           short: "t",
-          valueCompletion: "presetOrTokenizer",
+          valueCompletion: "target",
         },
       },
     });
 
     const tree = await buildCompletionTree({
-      programName: "telocity",
+      programName: "mycli",
       commandMap: {
         root: () => Promise.resolve(RootMulti),
         lang: () => Promise.resolve(LangCmd),
@@ -109,10 +109,9 @@ describe("bash completions generator", () => {
         help: () => Promise.resolve(HelpCmd),
       },
       sources: {
-        presets: ["qwen", "mini'qwen"],
-        templates: ["synth"],
-        tokenizers: ["deepseek", "qwen"],
-        locales: ["en-US", "fr-FR"],
+        profile: ["alpha", "dev'box"],
+        target: ["beta", "dev'box", "gamma"],
+        locale: ["en-US", "fr-FR"],
       },
     });
 
@@ -129,33 +128,33 @@ describe("bash completions generator", () => {
     expect(script).toContain('case "${words[2]}" in');
     expect(script).toContain("if [[ $cword -eq 3 ]]; then");
     expect(script).toContain('case "${words[3]}" in');
-    expect(script).toContain("_telocity_scan_args 4");
+    expect(script).toContain("_mycli_scan_args 4");
 
     // Recursive `help` completion descends through nested subcommands
     expect(script).toContain("compgen -W 'lang root'");
     expect(script).toContain("compgen -W 'mid'");
     expect(script).toContain("compgen -W 'deep'");
 
-    // Shell-escaped preset list and presetOrTokenizer union
-    expect(script).toContain("'qwen mini'\\''qwen'");
-    expect(script).toContain("'deepseek mini'\\''qwen qwen'");
+    // Shell-escaped dynamic word lists
+    expect(script).toContain("'alpha dev'\\''box'");
+    expect(script).toContain("'beta dev'\\''box gamma'");
 
     // Per-slot positionals (slot 0 file, slot 1 directory, slot 2 none)
-    expect(script).toContain('0) _telocity_complete_file "" "${cur}" ;;');
-    expect(script).toContain('1) _telocity_complete_dir "" "${cur}" ;;');
+    expect(script).toContain('0) _mycli_complete_file "" "${cur}" ;;');
+    expect(script).toContain('1) _mycli_complete_dir "" "${cur}" ;;');
     expect(script).toContain("*) COMPREPLY=() ;;");
 
     // Locale positional slot on `lang`
     expect(script).toContain(
-      '0) _telocity_complete_words \'en-US fr-FR\' "" "${cur}" ;;',
+      '0) _mycli_complete_words \'en-US fr-FR\' "" "${cur}" ;;',
     );
 
     // `--opt=value` completion and `--cwd` directory value completion
     expect(script).toContain('if [[ "${cur}" == --*=* ]]; then');
     expect(script).toContain(
-      '--cwd) _telocity_complete_dir "${_opt}=" "${_val}" ;;',
+      '--cwd) _mycli_complete_dir "${_opt}=" "${_val}" ;;',
     );
-    expect(script).toContain('--cwd|-d) _telocity_complete_dir "" "${cur}" ;;');
+    expect(script).toContain('--cwd|-d) _mycli_complete_dir "" "${cur}" ;;');
 
     // Free-text value option (`--count`/`-n`) falls into `*) COMPREPLY=() ;;`, NOT file completion
     expect(script).not.toContain("--count|-n)");
@@ -167,12 +166,12 @@ describe("bash completions generator", () => {
   test("records command load errors as comments without aborting generation", async () => {
     const errors: string[] = [];
     const tree = await buildCompletionTree({
-      programName: "telocity",
+      programName: "mycli",
       commandMap: {
         broken: () => Promise.reject(new Error("boom\nmultiline")),
         ok: () => Promise.resolve(makeCmd({})),
       },
-      sources: { presets: [], templates: [], tokenizers: [], locales: [] },
+      sources: {},
       onLoadError: (alias) => errors.push(alias),
     });
 

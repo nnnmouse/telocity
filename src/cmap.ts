@@ -6,6 +6,8 @@
 import { isSea } from "node:sea";
 
 import type {
+  AppConfig,
+  AppState,
   CommandConstructor,
   LanguageStrings,
 } from "./libs/types/index.ts";
@@ -19,6 +21,26 @@ type DeepPartial<T> = {
 
 export type EnUsStrings = typeof enUsData;
 export const enUS = enUsData as EnUsStrings;
+
+/**
+ * Hook called before a brand-new default `config.json` is written to disk.
+ * Omits developer-only translation presets unless `TDEVELOPER` is enabled.
+ */
+export function prepareDefaultConfig(
+  defaultConfig: AppConfig,
+  _appState: AppState,
+): void {
+  const tdev = process.env["TDEVELOPER"];
+  const isDeveloper = !!tdev && tdev !== "false" && tdev !== "0";
+  if (!isDeveloper && defaultConfig.PARAM_CONFIGS) {
+    for (const key of [
+      "internaltranslationonline",
+      "internaltranslationlocal",
+    ]) {
+      delete defaultConfig.PARAM_CONFIGS[key];
+    }
+  }
+}
 
 /**
  * Locale metadata keyed by BCP-47 tag: display name for `cfg --lang` and

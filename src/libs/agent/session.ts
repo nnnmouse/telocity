@@ -22,6 +22,7 @@ import {
   buildInteractiveSessionId,
   createEffortParamNotFoundError,
   LLM,
+  llmRuntimeFlags,
   NetworkContext,
   resolveApiKey,
   resolveEffortVariantForPreset,
@@ -270,7 +271,8 @@ export class SwePresetController implements AgentRuntimeController {
     const modelName =
       this.cliModel ||
       (llmModelParams.model?.[0] ? llmModelParams.model[1] : this.paramsKey);
-    const streaming = !a.NO_STREAM || !!modelConfig.metadata?.forceStream;
+    const streaming =
+      !llmRuntimeFlags.NO_STREAM || !!modelConfig.metadata?.forceStream;
     const preserveReasoning =
       effectiveReasoning && Boolean(modelConfig.metadata?.preserveReasoning);
     const contextWindow =
