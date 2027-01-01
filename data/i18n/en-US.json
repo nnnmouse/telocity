@@ -1,0 +1,1508 @@
+{
+  "e": {
+    "c": {
+      "cfg": {
+        "binRequired": "A model name or the --all flag is required when using --bin.",
+        "editorNotFound": "No suitable text editor could be launched automatically. Please set your $EDITOR environment variable to a preferred text editor.",
+        "failedToWriteLocale": "Failed to write the locale file: {{ .ErrorMessage }}",
+        "invalidLocale": "Invalid locale: '{{ .Lang }}'.",
+        "modelRequired": "A model name or the --all flag is required when using --model.",
+        "unsafeStateDir": "Refusing to wipe unsafe state directory '{{ .Path }}': {{ .Reason }}.",
+        "wipeRequiresInteractiveTty": "Wiping Telocity data requires an interactive terminal (TTY) and cannot be run programmatically."
+      },
+      "chat": {
+        "imageLoadFailed": "Failed to load image '{{ .Source }}': {{ .Error }}",
+        "imageNotSupportedCompletions": "Images are not supported on the legacy 'completions' endpoint.",
+        "invalidLogFile": "Invalid chat log JSONL '{{ .Path }}': {{ .Error }}",
+        "invalidLogPath": "Invalid chat log path '{{ .Path }}': path is a directory.",
+        "logPathRequired": "A chat log JSONL file path is required."
+      },
+      "cm": {
+        "diffLineCount": "The input files contain a different number of non-blank lines.",
+        "diffLineCount1": " - Input 1 ({{ .File1 }}): {{ .Lines1 }} lines.",
+        "diffLineCount2": " - Input 2 ({{ .File2 }}): {{ .Lines2 }} lines.",
+        "invalidWidth": "Invalid column width: '{{ .Width }}'. Expected a positive integer or <left>:<right> pair (e.g., 40 or 35:55).",
+        "missingArgs": "Missing required arguments. Expected: <file1> <file2> <target>"
+      },
+      "co": {
+        "coError": "Could not load module for command '{{ .Command }}'. Skipping completion generation."
+      },
+      "jd": {
+        "emptyJson": "The target JSON contains no elements to split.",
+        "invalidJson": "Failed to parse JSON from '{{ .FilePath }}'.",
+        "invalidSplitSize": "Invalid split size parameter: '{{ .Size }}'. Must be a positive integer."
+      },
+      "mg": {
+        "extensionRequired": "A file extension is required. Provide it using the -e or --extension flag."
+      },
+      "or": {
+        "apiKeyRequired": "An OpenRouter API key is required. Provide it via --apikey, the TELOCITYKEY environment variable, or a preset configuration using --params.",
+        "batchApiFailed": "OpenRouter batch {{ .Operation }} request failed (Status: {{ .Status }}): {{ .Error }}",
+        "batchDuplicateCustomId": "Duplicate custom_id '{{ .CustomId }}' found. Every request in an OpenRouter batch must have a unique custom_id.",
+        "batchEmbeddingsNoProvider": "OpenRouter embeddings batches (/v1/embeddings) do not accept a provider configuration.",
+        "batchEmptyProviderList": "The --provider option must contain at least one provider slug.",
+        "batchEmptyRequests": "The batch file must contain a non-empty 'requests' array.",
+        "batchExpectedRequestObject": "Expected a JSONL batch request object containing 'custom_id' and 'body' (not a response line).",
+        "batchExpectedRootObject": "Expected a JSON object at the root of the batch file.",
+        "batchInvalidApiResponse": "OpenRouter returned an unexpected or incomplete batch response.",
+        "batchInvalidCallbackUrl": "Invalid callback URL '{{ .Url }}'. Must be a public https:// URL without embedded credentials.",
+        "batchInvalidFile": "Invalid OpenRouter batch JSON file: {{ .Reason }}",
+        "batchInvalidInterval": "Invalid poll interval '{{ .Value }}'. Must be a positive number of seconds.",
+        "batchInvalidJsonlLine": "Invalid JSONL request at line {{ .Line }}: {{ .Error }}",
+        "batchInvalidLimit": "Invalid limit '{{ .Limit }}'. Must be an integer between 1 and 100.",
+        "batchInvalidStatusFilter": "Invalid batch status filter '{{ .Status }}'. Accepted values: {{ .Valid }}.",
+        "batchKeyOrderViolation": "Invalid OpenRouter batch JSON key order: '{{ .Key }}' must appear before 'requests' for streaming submission.",
+        "batchMixedEndpoints": "Cannot combine multiple endpoints ('{{ .First }}' and '{{ .Second }}') in one OpenRouter batch. Pass --endpoint only when requests share a compatible shape.",
+        "batchMixedModels": "Cannot combine multiple models ('{{ .First }}' and '{{ .Second }}') in one OpenRouter batch. Pass --model to override.",
+        "batchMixedProviders": "Conflicting provider settings found across JSONL lines. Pass --provider / --nofallbacks (or -p preset) to set one top-level provider.",
+        "batchModelRequired": "A model slug is required for an OpenRouter batch. Include 'model' in the JSONL requests, configure metadata.orBatch.model on a preset, or pass --model.",
+        "batchNotSubmitted": "No recorded OpenRouter batch submission found for '{{ .FilePath }}'. Submit it first with `telocity openrouter run` or pass a batch ID directly.",
+        "batchPayloadTooLarge": "Batch payload size ({{ .SizeMB }} MB) exceeds OpenRouter's 200 MB limit. Split the batch and try again.",
+        "batchPollTimedOut": "Polling timed out while waiting for batch '{{ .BatchId }}' to finish.",
+        "batchResubmitRequiresFile": "Cannot use --resubmit with a batch ID. Pass a local batch .json file instead.",
+        "batchUnsupportedEndpoint": "Unsupported OpenRouter batch endpoint '{{ .Endpoint }}'. Supported endpoints: {{ .Supported }}.",
+        "batchUnsupportedFeature": "Request '{{ .CustomId }}' uses '{{ .Feature }}', which is not supported by the OpenRouter Batch API.",
+        "batchUnsupportedModel": "Model '{{ .Model }}' uses a variant or preset/router reference rejected by the OpenRouter Batch API.",
+        "contentFilterTriggered": "Response blocked by content filter (finish_reason: content_filter)",
+        "fetchFailed": "Failed to fetch OpenRouter key info. Status: {{ .Status }}. Response: {{ .Error }}",
+        "invalidResponse": "Failed to retrieve key status. Verify that the loaded configuration contains a valid OpenRouter API key.",
+        "jsonParseFailed": "Failed to parse JSON line: {{ .Error }}",
+        "maxTokensReached": "Maximum tokens limit reached (finish_reason: length)",
+        "missingResponseField": "The response field is missing or null.",
+        "requestTimedOut": "The request timed out after {{ .Seconds }} seconds.",
+        "responseExecutionFailedOrCancelled": "Response execution was {{ .Reason }} (status: incomplete)",
+        "schemaEnforcementFailed": "Structured output schema enforcement failed (stop_reason: schema_enforcement_failed)"
+      },
+      "rd": {
+        "invalidPort": "Invalid port '{{ .Port }}': expected an integer between 0 and 65535.",
+        "noPortAvailable": "Could not find an available port after 4 attempts.",
+        "unkServError": "A server runtime error occurred: {{ .Unk }}"
+      },
+      "sp": {
+        "invalidSplitSize": "Invalid split size: '{{ .Size }}'. Size must be a positive number."
+      },
+      "st": {
+        "delimiterPairRequired": "Both start and end delimiters are required.",
+        "unsupportedCommentLanguage": "Unsupported language for comment stripping: '{{ .Language }}'. Supported languages: {{ .Supported }}."
+      },
+      "swe": {
+        "conflictingMode": "Cannot combine --yolo with a conflicting --mode value.",
+        "contextWindowRequired": "A context window size is required for truncate or compact context mode. Set metadata.contextWindow on your preset, SWE.contextWindow in config.json, or pass --contextwindow.",
+        "invalidContextMode": "Invalid context mode: '{{ .Value }}'. Valid values: full, truncate, compact.",
+        "invalidContextWindow": "Invalid context window size: '{{ .Value }}'. Must be a positive integer.",
+        "invalidCostLimit": "Invalid cost limit: '{{ .Value }}'. Must be a non-negative number.",
+        "invalidCwd": "Invalid working directory: '{{ .Path }}'. Directory does not exist.",
+        "invalidEffort": "Invalid reasoning effort: '{{ .Value }}'. Valid values: {{ .ValidValues }}.",
+        "invalidMode": "Invalid agent mode: '{{ .Value }}'. Valid values: confirm, yolo, human.",
+        "invalidStepLimit": "Invalid step limit: '{{ .Value }}'. Must be a non-negative integer.",
+        "invalidTimeLimit": "Invalid wall-clock time limit: '{{ .Value }}'. Must be a non-negative integer (seconds).",
+        "invalidTimeout": "Invalid command timeout: '{{ .Value }}'. Must be a positive number (seconds).",
+        "noEffortParamFound": "No compatible reasoning effort parameter was detected in preset '{{ .Preset }}'.",
+        "unsupportedEndpoint": "The 'swe' command requires an endpoint that supports native tool calling; '{{ .Endpoint }}' is not supported."
+      },
+      "tc": {
+        "failedToDownload": "Failed to download '{{ .ModelUrl }}': {{ .Status }} {{ .StatusText }}",
+        "invalidChunkSize": "Invalid chunk size: '{{ .ChunkSize }}'. Chunk size must be a positive integer.",
+        "modelDownloadError": "An error occurred during model download: {{ .ErrorMessage }}",
+        "modelNotFoundForDownload": "The model '{{ .ModelName }}' could not be found.",
+        "poolShuttingDown": "Worker pool is shutting down.",
+        "tokenizerDoesNotExist": "A tokenizer for the preset '{{ .PresetName }}' does not exist.",
+        "tokenizerFilesNotFound": "Failed to load tokenizer files for '{{ .TokenizerName }}'.",
+        "workerCrashedCode": "Worker crashed with code {{ .Code }}."
+      }
+    },
+    "lcli": {
+      "booleanWithValue": "Option '{{ .Option }}' does not take an argument.",
+      "causePrefix": "Cause:",
+      "cfgCouldNotBeLoaded": "The configuration file could not be loaded from '{{ .UserConfigPath }}'.",
+      "commandNotImplemented": "Command not implemented: '{{ .CommandAlias }}'.",
+      "missingValue": "The argument for option '{{ .Option }}' is missing.",
+      "notInteractive": "Interactive confirmation is not supported in unattended mode.",
+      "processingAborted": "Processing aborted.",
+      "unexpectedPositional": "Unexpected positional argument: '{{ .Argument }}'.",
+      "unknownErrorOccurred": "An unknown error occurred.",
+      "unknownOption": "Unknown option: '{{ .Option }}'.",
+      "unknownSubcommand": "Unknown {{ .Command }} subcommand '{{ .Subcommand }}'. Available subcommands: {{ .Available }}."
+    },
+    "lllm": {
+      "accountWideError": "[FATAL] Account-wide error {{ .Status }} encountered. Cancelling batch run immediately.",
+      "audioNotSupportedModality": "Audio modality is not supported in the Responses or Completions APIs.",
+      "availableLanguagesList": "Available options for this model: {{ .List }}",
+      "contentFilterTriggered": "Generation stopped because the output triggered the backend's content safety filters.",
+      "emptyFile": "The file is empty or contains only whitespace.",
+      "endpointRequired": "Configuration error: Explicit 'endpoint' parameter is missing. All model configurations and execution presets must explicitly declare a target endpoint.",
+      "failedLock": "Failed to acquire the lock file.",
+      "failedToParseStreamChunk": "Failed to parse stream chunk: {{ .Error }}",
+      "failedToSaveProgress": "Failed to save batch progress.",
+      "failureMeansDeathStopped": "Failure encountered and failureMeansDeath is active. Stopping batch processing.",
+      "fileNotFound": "File not found: '{{ .FilePath }}'.",
+      "hardTimeOut": "Hard timeout exceeded. The request took too long to complete.",
+      "idleTimeOut": "Idle timeout exceeded. No data received from the server.",
+      "initializingBatch": "An error occurred while initializing batch processing.",
+      "invalidEndpoint": "The configured endpoint '{{ .Endpoint }}' is invalid. Available endpoints: {{ .Available }}.",
+      "invalidFileSize": "File size exceeds the maximum limit of {{ .MAX_SIZE_MB }} MB.",
+      "invalidLanguageInput": "The language '{{ .Input }}' could not be resolved. Did you mean '{{ .Closest }}'?",
+      "invalidLanguageInputNoSuggestion": "The language '{{ .Input }}' could not be resolved.",
+      "invalidReasoningType": "Invalid reasoning type '{{ .Type }}' for model preset '{{ .Model }}'.",
+      "invalidRegex": "Invalid regular expression pattern '{{ .Pattern }}': {{ .Error }}",
+      "jsonlContentFilter": "[ERROR: Response blocked by content filter (finish_reason: content_filter)]",
+      "jsonlContentFilterIncomplete": "[ERROR: Response blocked by content filter (status: incomplete, reason: content_filter)]",
+      "jsonlError": "[ERROR: {{ .Message }}]",
+      "jsonlExecutionIncomplete": "[ERROR: Response execution {{ .Reason }} (status: incomplete, reason: {{ .Reason }})]",
+      "jsonlGenError": "An error occurred during JSONL file generation.",
+      "jsonlMalformedLine": "[MALFORMED LINE]",
+      "jsonlMaxTokensIncomplete": "[ERROR: Maximum tokens limit reached (status: incomplete, reason: {{ .Reason }})]",
+      "jsonlMaxTokensLength": "[ERROR: Maximum tokens limit reached (finish_reason: length)]",
+      "jsonlStatusError": "[ERROR (Status {{ .Status }}): {{ .Message }}]",
+      "jsonlStreamTerminatedError": "[ERROR: Stream terminated with finish_reason error]",
+      "jsonlUnrecognizedFormat": "[ERROR: Unrecognized or unknown response format for {{ .CustomId }}]",
+      "llmAPICall": "Error during API call: ",
+      "maxFailReached": "Batch processing aborted. The maximum allowed raw failed attempt threshold of {{ .MaxFail }} has been reached.",
+      "maxTokensLimitReached": "Generation truncated because the maximum output token limit was reached.",
+      "mediaNotSupportedCompletions": "Media (audio/images) is not supported in the Completions API.",
+      "networkErrorOpenAI": "A network error occurred while calling '{{ .URL }}'.",
+      "networkErrorReason": " Reason: {{ .Code }}",
+      "noFilesFound": "No files found matching the criteria (extension: .{{ .Extension }}, filters applied).",
+      "openaiApiError": "API call failed with status {{ .Status }}: {{ .Message }}",
+      "partFileCollision": "Part file collision",
+      "promptBlockedWarning": "[WARNING] Prompt blocked by possible safety/guardrails (HTTP 403). Bypassing retries.",
+      "promptMissing": "No prompts were provided via the CLI or configuration file. Aborting.",
+      "responseNull": "The API response body is null.",
+      "sourceAndTargetMustBeDifferent": "Source and target paths must be different.",
+      "sourceRequired": "Source path is required.",
+      "sourceTargetRequired": "Source and target paths are required.",
+      "streamEndedPrematurely": "Stream ended prematurely without [DONE] signal.",
+      "streamInterrupted": "Stream interrupted with error: {{ .ErrorContent }}",
+      "streamTerminatedError": "Stream terminated due to error (finish_reason: error)",
+      "targetFileExists": "The target path already exists: '{{ .TargetPath }}'.",
+      "tExceeded": "Idle timeout exceeded",
+      "undefinedParam": "The requested parameter preset '{{ .ParamKey }}' is undefined.",
+      "undefinedPromptPreset": "The requested prompt preset '{{ .PresetKey }}' was not found or is empty in the configuration templates.",
+      "unknownOpenAIError": "An unknown error occurred while communicating with the API.",
+      "unknownStatusCodeError": "Unknown status code error"
+    },
+    "v": {
+      "audioNotFound": "Audio file not found: '{{ .Audio }}'.",
+      "imageNotFound": "Warning: Image file not found, skipping '{{ .Image }}'.",
+      "invalidAllowH2": "The HTTP/2 option must be a boolean value (true or false), received: {{ .Value }}.",
+      "invalidAPIKey": "Invalid API key provided: {{ .APIKey }}",
+      "invalidArgArray": "Invalid argument array provided: {{ .OptionValue }}",
+      "invalidAudioOption": "Invalid audio object.",
+      "invalidBatchSize": "Invalid batch size. Must be an integer between 1 and 1000. Provided: {{ .BatchSize }}",
+      "invalidChunkSize": "Invalid chunk size. Must be an integer between 1 and 500000. Provided: {{ .ChunkSize }}",
+      "invalidDataURI": "Invalid image format. Expected a data URI string starting with 'data:', but received: {{ .Value }}",
+      "invalidDelayValue": "Delay or RetryDelay must be a non-negative number.",
+      "invalidExtraBodyType": "The 'extra_body' parameter must be a valid JSON object structure, but received: {{ .Value }}",
+      "invalidImageArray": "Invalid image input. Expected an array of data URIs, but received: {{ .Value }}",
+      "invalidIndex": "Invalid starting index. Must be a non-negative integer. Provided: {{ .Index }}",
+      "invalidMaxTokensRange": "The max_tokens parameter must be a positive integer greater than or equal to 1.",
+      "invalidModel": "Invalid model name provided: {{ .Model }}",
+      "invalidOption": "Invalid option value: {{ .Value }}.",
+      "invalidParallelSize": "Invalid concurrency limit. Must be an integer between 1 and 128. Provided: {{ .Parallel }}",
+      "invalidPenaltyRange": "Frequency/Presence penalty must be a number between -2.0 and 2.0.",
+      "invalidPrompt": "Invalid prompt provided. Must be a non-empty string.",
+      "invalidSessionId": "Invalid session_id.",
+      "invalidTemperatureRange": "Temperature must be a number between 0.0 and 2.0.",
+      "invalidTempValueRange": "Temperature value {{ .Value }} must be a number between 0.0 and 2.0.",
+      "invalidTempValues": "Option 'tempValues' must be an array of numbers, received {{ .Value }}.",
+      "invalidTopKRange": "Top_k must be a positive integer.",
+      "invalidTopPRange": "Top_p must be a number between 0.0 and 1.0.",
+      "invalidURL": "Invalid URL provided: {{ .URL }}",
+      "invalidURLScheme": "Invalid URL scheme. Must start with http:// or https://. Provided: {{ .URL }}",
+      "mutuallyExclusiveMedia": "Cannot use both audio and images at the same time.",
+      "mutuallyExclusivePrompts": "Multiple prompt sources provided. Please supply at most one prompt source (CLI positional argument, --pselector, or --partial).",
+      "seedMustBePositiveInteger": "Seed must be a positive integer.",
+      "unsupportedAudioType": "Unsupported audio type '{{ .Ext }}' for file '{{ .Audio }}'. Supported: mp3, mp4, mpeg, mpga, m4a, wav, webm.",
+      "unsupportedImageType": "Warning: The image glob pattern '{{ .Args }}' did not match any supported files.",
+      "unsupportedImageType2": "Skipping unsupported image type '{{ .Ext }}' for file: '{{ .Image }}'."
+    }
+  },
+  "help": {
+    "commands": {
+      "batch": {
+        "description": "Compiles, runs, inspects, retries, merges, and exports JSONL batch workflows. Run with no arguments to display this help.",
+        "flags": { "help": "Display help information for this command." },
+        "footer": "Run `telocity batch <subcommand> --help` for subcommand options.",
+        "subcommandHelp": {
+          "export": {
+            "description": "Exports successful response text from a completed JSONL results file to a plain-text file (fail-on-exists; auto-derives <stem>.txt when target is omitted).",
+            "flags": {
+              "help": "Display help information for this subcommand."
+            },
+            "usage": "Usage: telocity batch export <results.jsonl> [target.txt] [options]"
+          },
+          "merge": {
+            "description": "Merges successful retry entries from a retry results JSONL back into the original results JSONL by custom_id. Overwrites the original file in-place if no output path is given.",
+            "flags": {
+              "help": "Display help information for this subcommand.",
+              "params": "Optional parameter preset used to resolve the target strategy and JSONL codec."
+            },
+            "usage": "Usage: telocity batch merge <original.jsonl> <retry.jsonl> [output.jsonl] [options]"
+          },
+          "prompt": {
+            "description": "Compiles a structured JSONL request batch for general text transformations. If the source file is omitted or '-', reads from standard input (stdin).",
+            "flags": {
+              "chunksize": "Number of lines per chunk/request. (default: {{ .ChunkSize }})",
+              "dryrun": "Preview chunk counts, line statistics, and opening lines without writing the output JSONL.",
+              "effort": "Override the detected reasoning effort parameter in the active preset (none, minimal, low, medium, high, xhigh, max).",
+              "help": "Display help information for this subcommand.",
+              "model": "Overrides the model specified in the parameter set.",
+              "params": "Parameter set to use for prompt and model configuration. (default: {{ .DefaultModel }})",
+              "prompt": "The prompt (or file path containing the prompt) to prepend to each chunk. `batch prompt` ignores the preset's prepend prompt; pass -i or -S.",
+              "pselector": "Lookup and use a prompt preset from the configuration templates as the instruction.",
+              "reason": "Toggle reasoning mode for presets that support it (inverts the default setting).",
+              "regex": "Regular expression pattern used to segment the source file into chunks instead of line-based chunk size.",
+              "sysprompt": "System prompt or file path containing the system prompt to use. Overrides the preset's system prompt."
+            },
+            "footer": "\nAvailable Parameter Sets:\n{{ .ModelParamList }}\n\nAvailable JSONL Formats:\n{{ .FormatsList }}",
+            "usage": "Usage: telocity batch prompt [source_file] <target_jsonl_file> [options]"
+          },
+          "retry": {
+            "description": "Re-executes only the failed requests recorded in a previous results JSONL and writes rerun results to [retry_out.jsonl] (default <stem>_retry.jsonl) for `telocity batch merge`.",
+            "flags": {
+              "apikey": "API key override.",
+              "batchsize": "Override JSONL batch size (default: {{ .BatchSize }}).",
+              "effort": "Override the detected reasoning effort parameter in the active preset (none, minimal, low, medium, high, xhigh, max).",
+              "force": "Take over an existing batch lock instead of refusing to start; use only when the other run is abandoned or stale.",
+              "help": "Display help information for this subcommand.",
+              "model": "Model override.",
+              "parallel": "Override JSONL concurrent requests limit (default: {{ .Parallel }}).",
+              "params": "Model preset to pull settings from (default: {{ .DefaultModel }}).",
+              "reason": "Toggle reasoning mode for presets that support it (inverts the default setting).",
+              "stream": "Enables real-time streaming to the terminal if batch size is 1. (Note: Streaming bypasses backend metadata preservation).",
+              "url": "API endpoint URL override."
+            },
+            "footer": "Available Presets:\n{{ .ModelParamList }}",
+            "usage": "Usage: telocity batch retry <source.jsonl> <results.jsonl> [retry_out.jsonl] [options]"
+          },
+          "run": {
+            "description": "Executes or resumes a JSONL batch natively, managing retries, pacing, and structured outputs. Auto-derives <stem>_results.jsonl when target is omitted.",
+            "flags": {
+              "apikey": "API key override.",
+              "batchsize": "Override JSONL batch size (default: {{ .BatchSize }}).",
+              "effort": "Override the detected reasoning effort parameter in the active preset (none, minimal, low, medium, high, xhigh, max).",
+              "force": "Take over an existing batch lock instead of refusing to start; use only when the other run is abandoned or stale.",
+              "help": "Display help information for this subcommand.",
+              "model": "Model override.",
+              "parallel": "Override JSONL concurrent requests limit (default: {{ .Parallel }}).",
+              "params": "Model preset to pull settings from (default: {{ .DefaultModel }}).",
+              "reason": "Toggle reasoning mode for presets that support it (inverts the default setting).",
+              "stream": "Enables real-time streaming to the terminal if batch size is 1. (Note: Streaming bypasses backend metadata preservation).",
+              "url": "API endpoint URL override."
+            },
+            "footer": "Available Presets:\n{{ .ModelParamList }}",
+            "usage": "Usage: telocity batch run <source.jsonl> [target.jsonl] [options]"
+          },
+          "status": {
+            "description": "Inspects batch progress offline (total, succeeded, failed, pending, malformed counts, and failure reasons). Accepts a request+results pair or a standalone results JSONL.",
+            "flags": {
+              "help": "Display help information for this subcommand."
+            },
+            "usage": "Usage: telocity batch status <source.jsonl> [results.jsonl] [options]"
+          },
+          "translate": {
+            "description": "Compiles a structured JSONL request batch from a source text file for translation tasks.",
+            "flags": {
+              "chunksize": "Number of lines per chunk/request. (default: {{ .ChunkSize }})",
+              "context": "Additional context or file path containing context to include in the prompt for each chunk.",
+              "dryrun": "Preview chunk counts, line statistics, and opening lines without writing the output JSONL.",
+              "effort": "Override the detected reasoning effort parameter in the active preset (none, minimal, low, medium, high, xhigh, max).",
+              "help": "Display help information for this subcommand.",
+              "model": "Overrides the model specified in the parameter set.",
+              "params": "Parameter set to use for prompt and model configuration. (default: {{ .DefaultModel }})",
+              "reason": "Toggle reasoning mode for presets that support it (inverts the default setting).",
+              "regex": "Regular expression pattern used to segment the source file into chunks instead of line-based chunk size.",
+              "source": "Source language for translation prompts.",
+              "target": "Target language for translation prompts."
+            },
+            "footer": "\nAvailable Parameter Sets:\n{{ .ModelParamList }}\n\nAvailable JSONL Formats:\n{{ .FormatsList }}",
+            "usage": "Usage: telocity batch translate <source_file> <target_jsonl_file> [options]"
+          }
+        },
+        "subcommands": {
+          "export": "Export successful responses from a completed results JSONL to plain text.",
+          "merge": "Merge successful retry JSONL entries back into the original results JSONL.",
+          "prompt": "Compile a generic prompt JSONL request batch from text or stdin.",
+          "retry": "Retry only failed requests from a previous batch results JSONL.",
+          "run": "Execute or resume a JSONL batch natively.",
+          "status": "Inspect batch progress and failure reasons offline.",
+          "translate": "Compile a translation JSONL request batch from a source text file."
+        },
+        "subcommandsHeader": "Subcommands:",
+        "usage": "Usage: telocity batch <subcommand> [options]"
+      },
+      "chat": {
+        "description": "Starts or resumes an interactive chat session backed by an append-only JSONL chat log. Each line carries reasoning output and preset settings (`telocity` metadata); resuming reads metadata from the last line that includes it while respecting each preset's `preserveReasoning` setting.",
+        "flags": {
+          "apikey": "Provide an API key for the request.",
+          "effort": "Override the detected reasoning effort parameter in the active preset (none, minimal, low, medium, high, xhigh, max).",
+          "export": "Export the chat log JSONL to Markdown (stdout or optional output file; combine with --reason to include reasoning blocks).",
+          "help": "Display help information for this command.",
+          "model": "Override the model name specified in the preset.",
+          "outfile": "Output file path when exporting a chat log with --export.",
+          "params": "Select a model parameter preset (default: {{ .DefaultModel }}; when resuming an existing log, defaults to the saved preset).",
+          "reason": "Toggle reasoning mode for presets that support it (inverts the default/saved setting).",
+          "sysprompt": "Set or replace the system prompt (inline text or file path).",
+          "url": "Override the API endpoint URL."
+        },
+        "footer": "Available Presets:\n{{ .ModelParamList }}",
+        "usage": "Usage: telocity chat <chat_log.jsonl> [options]"
+      },
+      "config": {
+        "description": "Manages Telocity configuration, active locale, downloaded tokenizer models, local OpenRouter batch records, and state-directory cleanup. Run with no arguments to display this help.",
+        "flags": { "help": "Display help information for this command." },
+        "footer": "Run `telocity config <subcommand> --help` for subcommand options.",
+        "subcommandHelp": {
+          "edit": {
+            "description": "Prints the path to config.json and opens it in $EDITOR or the first available editor.",
+            "flags": {
+              "help": "Display help information for this subcommand."
+            },
+            "usage": "Usage: telocity config edit [options]"
+          },
+          "lang": {
+            "description": "Sets the persisted application locale in locale.json (takes effect on the next launch).",
+            "flags": {
+              "help": "Display help information for this subcommand."
+            },
+            "footer": "Supported locales:\n{{ .LocaleList }}",
+            "usage": "Usage: telocity config lang <locale> [options]"
+          },
+          "models": {
+            "description": "Lists or removes downloaded tokenizer model configurations and compiled binaries from the local state directory.",
+            "flags": {
+              "all": "Remove all targeted models or binaries.",
+              "bin": "Target model compiled binary files (.bin).",
+              "force": "Force deletion without confirmation (required when non-interactive).",
+              "help": "Display help information for this subcommand.",
+              "list": "List cached tokenizer files currently stored on disk.",
+              "model": "Target model configuration files (.json and _config.json)."
+            },
+            "usage": "Usage: telocity config models [model_name] [options]"
+          },
+          "openrouter": {
+            "description": "Lists or removes local OpenRouter batch tracking records stored in the state directory (does not affect remote batches on OpenRouter).",
+            "flags": {
+              "all": "Remove all local OpenRouter batch tracking records.",
+              "force": "Force deletion without confirmation (required when non-interactive).",
+              "help": "Display help information for this subcommand.",
+              "list": "List all locally tracked OpenRouter batch submissions."
+            },
+            "usage": "Usage: telocity config openrouter [batch.json|batch_id] [options]"
+          },
+          "reset": {
+            "description": "Deletes config.json and locale.json so fresh defaults regenerate on the next run.",
+            "flags": {
+              "force": "Force deletion without confirmation (required when non-interactive).",
+              "help": "Display help information for this subcommand."
+            },
+            "usage": "Usage: telocity config reset [options]"
+          },
+          "wipe": {
+            "description": "Permanently deletes ALL files and folders inside Telocity's state directory while keeping the directory itself intact. Interactive TTY only; requires typing '{{ .Phrase }}' at the prompt.",
+            "flags": {
+              "help": "Display help information for this subcommand."
+            },
+            "usage": "Usage: telocity config wipe [options]"
+          }
+        },
+        "subcommands": {
+          "edit": "Open config.json in your configured text editor.",
+          "lang": "Set the persisted application UI locale.",
+          "models": "List or delete downloaded tokenizer model/binary files.",
+          "openrouter": "List or delete local OpenRouter batch tracking data.",
+          "reset": "Delete config.json and locale.json to restore defaults.",
+          "wipe": "Delete all contents of the Telocity state directory (interactive TTY only)."
+        },
+        "subcommandsHeader": "Subcommands:",
+        "usage": "Usage: telocity config <subcommand> [options]"
+      },
+      "json": {
+        "description": "Structured JSON translation-tree multitool for finding missing keys, merging translations in-place, and splitting hierarchical JSON by size. Run with no arguments to display this help.",
+        "flags": { "help": "Display help information for this command." },
+        "footer": "Run `telocity json <subcommand> --help` for subcommand options.",
+        "subcommandHelp": {
+          "diff": {
+            "description": "Finds keys present in <source.json> that are missing from <target.json> and writes the pruned tree to [output.json] (default: missing_strings.json).",
+            "flags": {
+              "help": "Display help information for this subcommand."
+            },
+            "usage": "Usage: telocity json diff <source.json> <target.json> [output.json] [options]"
+          },
+          "merge": {
+            "description": "Deep-merges localized values from <translations.json> into <target.json> and rewrites <target.json> atomically in-place.",
+            "flags": {
+              "help": "Display help information for this subcommand."
+            },
+            "usage": "Usage: telocity json merge <target.json> <translations.json> [options]"
+          },
+          "split": {
+            "description": "Splits a hierarchical JSON file into size-bounded parts inside <output_dir> while preserving nested object paths.",
+            "flags": {
+              "help": "Display help information for this subcommand.",
+              "size": "Maximum size in KB of each split file (default: 20)."
+            },
+            "usage": "Usage: telocity json split <source.json> <output_dir> [options]"
+          }
+        },
+        "subcommands": {
+          "diff": "Extract keys present in source JSON but missing from target JSON.",
+          "merge": "Deep-merge a translations JSON file into a target JSON file in-place.",
+          "split": "Split a hierarchical JSON file into size-bounded parts preserving paths."
+        },
+        "subcommandsHeader": "Subcommands:",
+        "usage": "Usage: telocity json <subcommand> [options]"
+      },
+      "oneshot": {
+        "description": "Executes a single, one-shot prompt against an LLM. The prompt can be literal text or a file path. Supports context from standard input (stdin), text files, images, and audio.",
+        "flags": {
+          "apikey": "Provide an API key for the request.",
+          "audio": "Path to an audio file for audio context. Supported formats: mp3, mp4, mpeg, mpga, m4a, wav, webm.",
+          "chunksize": "The chunk size used to truncate the input text.",
+          "effort": "Override the detected reasoning effort parameter in the active preset (none, minimal, low, medium, high, xhigh, max).",
+          "file": "Path to a text file to be appended to the prompt as context.",
+          "help": "Display help information for this command.",
+          "image": "Path to image(s) for visual context. Supports glob patterns and colon-separated lists (e.g., \"img1.jpg:*.png\"). Supported formats: png, jpg/jpeg, gif, webp.",
+          "model": "Override the model name specified in the preset.",
+          "outfile": "Path to save the LLM's output, offering an alternative to the positional [output_file] argument.",
+          "params": "Select a model parameter preset (default: {{ .DefaultModel }}).",
+          "partial": "Lookup a prompt preset and truncate the input text to the first chunk of lines.",
+          "pselector": "Lookup and use a prompt preset from the configuration templates as the instruction.",
+          "reason": "Toggle reasoning mode for presets that support it (inverts the default setting).",
+          "sysprompt": "System prompt or a file path containing the system prompt to use. Overrides the preset's system prompt.",
+          "url": "Override the API endpoint URL."
+        },
+        "footer": "Available Presets:\n{{ .ModelParamList }}",
+        "usage": "Usage: telocity oneshot \"<prompt>\" [output_file] [options]"
+      },
+      "openrouter": {
+        "description": "OpenRouter multitool for API key status, OpenRouter Batch API workflows, and local result statistics. Run with no arguments to display this help.",
+        "flags": { "help": "Display help information for this command." },
+        "footer": "Run `telocity openrouter <subcommand> --help` for subcommand options.",
+        "subcommandHelp": {
+          "cancel": {
+            "description": "Requests cancellation of a running OpenRouter batch (supported on OpenAI and Google Vertex batch jobs for enabled organizations).",
+            "flags": {
+              "apikey": "The OpenRouter API key to use. Overrides all other key configurations.",
+              "help": "Display help information for this subcommand.",
+              "params": "Preset configuration key used to look up the API key fallback."
+            },
+            "usage": "Usage: telocity openrouter cancel <batch.json|batch_id> [options]"
+          },
+          "key": {
+            "description": "Fetches and displays OpenRouter API key limits, daily/weekly/monthly usage, and remaining credits.",
+            "flags": {
+              "apikey": "The OpenRouter API key to query. Overrides all other key configurations.",
+              "help": "Display help information for this subcommand.",
+              "params": "Preset configuration key used to look up the API key fallback."
+            },
+            "usage": "Usage: telocity openrouter key [options]"
+          },
+          "list": {
+            "description": "Lists OpenRouter batches newest-first along with status, provider, request counts, and correlated local filenames.",
+            "flags": {
+              "after": "Cursor batch ID (last_id from a previous page) for forward pagination.",
+              "all": "Automatically paginate through all matching batches.",
+              "apikey": "The OpenRouter API key to use. Overrides all other key configurations.",
+              "help": "Display help information for this subcommand.",
+              "limit": "Maximum number of batches per page (1-100, default: 20).",
+              "params": "Preset configuration key used to look up the API key fallback.",
+              "status": "Comma-separated status filter (validating, in_progress, completed, failed, expired, cancelled)."
+            },
+            "usage": "Usage: telocity openrouter list [options]"
+          },
+          "prep": {
+            "description": "Converts an existing Telocity request JSONL file (compiled with `batch translate` or `batch prompt`) into an OpenRouter Batch API JSON file with streaming-safe key order (`requests` last) and local validation.",
+            "flags": {
+              "callback": "Public HTTPS webhook URL to notify when the batch reaches a final status.",
+              "endpoint": "Override the batch endpoint (inferred from JSONL by default).",
+              "force": "Overwrite the target JSON file if it already exists.",
+              "help": "Display help information for this subcommand.",
+              "model": "Override the top-level batch model slug (inferred from JSONL by default).",
+              "nofallbacks": "Set provider.allow_fallbacks to false to keep the batch pinned to the chosen provider.",
+              "params": "Optional preset key used to load default metadata.orBatch settings.",
+              "provider": "Comma-separated OpenRouter provider slugs for provider.only (e.g., \"anthropic\" or \"google-vertex,google-ai-studio\")."
+            },
+            "footer": "Available Presets:\n{{ .ModelParamList }}",
+            "usage": "Usage: telocity openrouter prep <source.jsonl> [target.json] [options]"
+          },
+          "remove": {
+            "description": "Deletes a finished batch and its stored artifacts from OpenRouter and cleans up its local tracking record.",
+            "flags": {
+              "apikey": "The OpenRouter API key to use. Overrides all other key configurations.",
+              "force": "Delete without confirmation prompt (required when non-interactive).",
+              "help": "Display help information for this subcommand.",
+              "params": "Preset configuration key used to look up the API key fallback."
+            },
+            "usage": "Usage: telocity openrouter remove <batch.json|batch_id> [options]"
+          },
+          "run": {
+            "description": "Submits an OpenRouter Batch JSON file if not yet sent, or checks status and retrieves paginated results as Telocity-compatible JSONL (reordered to input custom_id order) if already sent or given a batch ID.",
+            "flags": {
+              "apikey": "The OpenRouter API key to use. Overrides all other key configurations.",
+              "force": "Overwrite the target results JSONL file if it already exists.",
+              "help": "Display help information for this subcommand.",
+              "interval": "Polling interval in seconds when --wait is active (default: 60).",
+              "params": "Preset configuration key used to look up the API key fallback.",
+              "resubmit": "Force submitting a new batch even if this file already has a recorded submission.",
+              "wait": "Poll until the batch reaches a final status and automatically download results."
+            },
+            "usage": "Usage: telocity openrouter run <batch.json|batch_id> [target.jsonl] [options]"
+          },
+          "stats": {
+            "description": "Analyzes a local OpenRouter batch results JSONL file offline and summarizes requests, costs, token breakdowns, models, providers, and failures.",
+            "flags": {
+              "help": "Display help information for this subcommand."
+            },
+            "usage": "Usage: telocity openrouter stats <results.jsonl> [options]"
+          }
+        },
+        "subcommands": {
+          "cancel": "Request cancellation of a running OpenRouter batch.",
+          "key": "Display OpenRouter API key limits, usage, and remaining credits.",
+          "list": "List OpenRouter batches and their statuses.",
+          "prep": "Convert a Telocity JSONL file into an OpenRouter Batch API JSON file.",
+          "remove": "Delete a finished OpenRouter batch and its local state.",
+          "run": "Submit an OpenRouter Batch JSON file or retrieve results if already sent.",
+          "stats": "Summarize a local OpenRouter batch results JSONL file."
+        },
+        "subcommandsHeader": "Subcommands:",
+        "usage": "Usage: telocity openrouter <subcommand> [options]"
+      },
+      "reader": {
+        "description": "Launches a local HTTP web server to read plain-text books in a paginated, distraction-free browser reader (or opens Library Mode when no source file is given).",
+        "flags": {
+          "help": "Display help information for this command.",
+          "port": "TCP port to bind the local HTTP reader server (default: 33636)."
+        },
+        "usage": "Usage: telocity reader [source_path] [options]"
+      },
+      "scripts": {
+        "description": "Prints self-contained standalone artifacts to stdout for shell setup, offline reading, or AI agent integration. Redirect stdout to save or source each script's output.",
+        "flags": { "help": "Display help information for this command." },
+        "footer": "Run `telocity scripts <subcommand> --help` for details on each output.",
+        "subcommandHelp": {
+          "completions": {
+            "description": "Generates and prints a Bash completion script to stdout covering every command, nested subcommand, flag, locale, tokenizer, and your current config's presets and templates. Redirect to a file and source it from your shell profile.",
+            "flags": {
+              "help": "Display help information for this subcommand."
+            },
+            "usage": "Usage: telocity scripts completions [options]"
+          },
+          "reader": {
+            "description": "Prints a self-contained offline HTML document for the Telocity paginated book reader to stdout. Save the output as a .html file and open it directly via file:// with no server required.",
+            "flags": {
+              "help": "Display help information for this subcommand."
+            },
+            "usage": "Usage: telocity scripts reader [options]"
+          },
+          "skill": {
+            "description": "Prints a concise Markdown usage guide (AGENT_SKILL_MD) documenting Telocity's commands, flags, workflows, and gotchas for AI coding agents.",
+            "flags": {
+              "help": "Display help information for this subcommand."
+            },
+            "usage": "Usage: telocity scripts skill [options]"
+          }
+        },
+        "subcommands": {
+          "completions": "Print a Bash completion script for all commands, presets, templates, and locales.",
+          "reader": "Print a standalone offline HTML paginated reader page for file:// use.",
+          "skill": "Print a concise Markdown CLI usage guide for AI agents."
+        },
+        "subcommandsHeader": "Subcommands:",
+        "usage": "Usage: telocity scripts <subcommand> [options]"
+      },
+      "swe": {
+        "description": "Runs an autonomous SWE coding agent loop with native tool calling (`bash`, `read`, `edit`, `write`, `fetch`) and workspace-aware permission gating (`human`, `confirm`, and `yolo` modes).",
+        "flags": {
+          "apikey": "Provide an API key for the request.",
+          "context": "Context management strategy: full, truncate, or compact (default: {{ .ContextMode }}).",
+          "contextwindow": "Model context window in tokens (overrides preset metadata.contextWindow and SWE.contextWindow).",
+          "costlimit": "Maximum cost limit before stopping; 0 disables (default: {{ .CostLimit }}).",
+          "cwd": "Workspace and working directory for file gating and executed shell commands.",
+          "effort": "Override the detected reasoning effort parameter in the active preset (none, minimal, low, medium, high, xhigh, max).",
+          "exitimmediately": "Exit immediately when the agent submits instead of prompting for a follow-up task.",
+          "file": "Path to a text file to include as task context.",
+          "help": "Display help information for this command.",
+          "image": "Enable image support for this session (overrides unset or false preset metadata.imageSupport; fixed for the session across config reloads).",
+          "mode": "Agent interaction mode: human (auto-approve in-workspace read/edit/write and fetch; prompt on bash and out-of-workspace files), confirm (prompt on every tool), or yolo (no prompts) (default: {{ .DefaultMode }}).",
+          "model": "Override the model name specified in the preset.",
+          "outfile": "Path to save the agent trajectory JSON file.",
+          "params": "Select a model parameter preset (default: {{ .DefaultModel }}).",
+          "prompt": "Replace the built-in instance prompt template (inline text or file path; supports {{ .Task }}, {{ .Cwd }}, {{ .TempDir }}, {{ .TimeoutSec }}, etc.). Use SWE.extraInstructions / SWE.platformInstructions in config.json to append instead.",
+          "reason": "Toggle reasoning mode for presets that support it (inverts the default setting).",
+          "shell": "Shell executable to run commands (e.g., bash, sh, pwsh, powershell, cmd).",
+          "steplimit": "Maximum number of LLM steps; 0 disables (default: {{ .StepLimit }}).",
+          "sysprompt": "Replace the built-in system prompt template (inline text or file path; supports {{ .Task }}, {{ .Cwd }}, {{ .TempDir }}, {{ .TimeoutSec }}, etc.).",
+          "timelimit": "Maximum wall-clock time in seconds; 0 disables (default: {{ .TimeLimit }}).",
+          "timeout": "Per-command execution timeout in seconds (default: {{ .Timeout }}).",
+          "url": "Override the API endpoint URL.",
+          "yolo": "Shorthand for --mode yolo (execute commands without confirmation)."
+        },
+        "footer": "Available Presets:\n{{ .ModelParamList }}",
+        "usage": "Usage: telocity swe [task_or_file] [options]"
+      },
+      "tokens": {
+        "description": "Counts exact tokens in a JSONL batch (request or response) or plaintext file using a downloaded model tokenizer. Automatically detects JSONL vs plaintext.",
+        "flags": {
+          "chunksize": "Number of lines per chunk when counting plaintext input (overrides preset default).",
+          "help": "Display help information for this command.",
+          "params": "The model preset whose tokenizer (and default plaintext chunk size) to use (default: {{ .DefaultModel }}).",
+          "raw": "Bypass JSONL auto-detection and count input as raw line-bounded plaintext chunks."
+        },
+        "footer": "\nAvailable Tokenizers:\n{{ .TokenParamList }}",
+        "usage": "Usage: telocity tokens <file> [options]"
+      },
+      "txt": {
+        "description": "Plain-text and file utilities multitool for measuring line length, comparing texts, merging directories, splitting large files, and stripping/cleaning text. Run with no arguments to display this help.",
+        "flags": { "help": "Display help information for this command." },
+        "footer": "Run `telocity txt <subcommand> --help` for subcommand options.",
+        "subcommandHelp": {
+          "avg": {
+            "description": "Calculates the average number of characters (graphemes) and bytes per non-empty line in a file or piped stdin.",
+            "flags": {
+              "help": "Display help information for this subcommand."
+            },
+            "usage": "Usage: telocity txt avg [source_path] [options]"
+          },
+          "compare": {
+            "description": "Compares two plain-text or Telocity JSONL output files and writes a clean plain-text side-by-side (or interleaved) view. Strips JSONL envelopes, markdown formatting, and extra whitespace by default.",
+            "flags": {
+              "align": "Automatically align mismatched line counts (1:1, 1:2, 2:1, 1:0, 0:1) using Gale–Church length-ratio alignment.",
+              "cjkpad": "Pad the left column using full-width ideographic spaces when wide characters are present (for proportional fonts).",
+              "force": "Force the merge even if the two input files have a different number of lines.",
+              "gap": "Insert a blank line (or divider in interleaved mode) between paired segments.",
+              "help": "Display help information for this subcommand.",
+              "interleaved": "Stack source and translation blocks vertically instead of side-by-side columns.",
+              "keepmarkdown": "Preserve markdown formatting instead of stripping it to plain text.",
+              "numbers": "Prefix each paired segment with line numbers (or source:target ranges when aligned).",
+              "separator": "Column separator string for side-by-side layout. (default: '{{ .Separator }}')",
+              "width": "Column width in characters: <N> for symmetric or <left>:<right> for asymmetric columns. (default: {{ .Width }})"
+            },
+            "usage": "Usage: telocity txt compare <file1> <file2> <target> [options]"
+          },
+          "merge": {
+            "description": "Recursively finds and merges text files from a source directory. Supports glob filtering via flags or .mginclude/.mgignore files.",
+            "flags": {
+              "exclude": "Glob patterns to exclude (colon-separated, e.g., \"tests/**:node_modules/**\") or a path to a file containing patterns.",
+              "extension": "The file extension to look for (required).",
+              "help": "Display help information for this subcommand.",
+              "include": "Glob patterns to include (colon-separated, e.g., \"src/**:libs/**\") or a path to a file containing patterns.",
+              "noignore": "Do not read or apply rules from local .mgignore files.",
+              "stripcomments": "Strip code comments from recognized source files while merging."
+            },
+            "usage": "Usage: telocity txt merge <source_directory> [target_directory] [options]"
+          },
+          "split": {
+            "description": "Splits a large text file into smaller parts without breaking lines. If the target directory is omitted, a subfolder is automatically created.",
+            "flags": {
+              "help": "Display help information for this subcommand.",
+              "size": "The maximum size of each part in megabytes (default: {{ .Size }})."
+            },
+            "usage": "Usage: telocity txt split <source_path> [target_directory] [options]"
+          },
+          "strip": {
+            "description": "Strips or extracts content between specified delimiters, removes code comments or markdown, and normalizes newlines. Reads stdin with '-' and writes stdout when target is omitted.",
+            "flags": {
+              "brainrot": "Normalizes paragraph spacing to double newlines.",
+              "compress": "Compresses and removes consecutive empty lines in the output.",
+              "enddelimiter": "The ending delimiter.",
+              "extracttag": "Extract content between delimiters instead of removing it.",
+              "help": "Display help information for this subcommand.",
+              "lang": "Language or file extension hint for --stripcomments (required for stdin without a shebang).",
+              "params": "Use start/end delimiters from a preset.",
+              "startdelimiter": "The starting delimiter.",
+              "stripcomments": "Strip code comments from recognized source code (auto-detected from file extension or shebang, or specified via --lang).",
+              "unformat": "Removes basic markdown formatting (bold/italics)."
+            },
+            "footer": "Available Presets with Tags:\n{{ .ReasoningTagParamList }}",
+            "usage": "Usage: telocity txt strip [source_path] [target_path] [options]"
+          }
+        },
+        "subcommands": {
+          "avg": "Calculate average graphemes and bytes per non-empty line.",
+          "compare": "Compare two plain-text or JSONL files side-by-side or interleaved.",
+          "merge": "Recursively merge text files from a directory by extension.",
+          "split": "Split a large text file into line-aligned parts by size.",
+          "strip": "Strip/extract delimiters, comments, markdown, or extra blank lines."
+        },
+        "subcommandsHeader": "Subcommands:",
+        "usage": "Usage: telocity txt <subcommand> [options]"
+      }
+    },
+    "generic": {
+      "commandDescriptions": {
+        "batch": "Compiles, runs, inspects, retries, merges, and exports JSONL batch workflows.",
+        "chat": "Starts or resumes an interactive chat session with a JSONL log.",
+        "config": "Manages configuration, locale, tokenizer cache, OpenRouter state, and state directory.",
+        "help": "Displays general help or help for a specific command or subcommand.",
+        "json": "Diffs, merges, and splits structured JSON translation files.",
+        "oneshot": "Executes a single prompt with optional file, stdin, image, or audio context.",
+        "openrouter": "OpenRouter multitool: API key limits, Batch API workflows, and local result stats.",
+        "reader": "Launches a local web server for paginated book reading.",
+        "scripts": "Prints standalone outputs to stdout (bash completions, offline HTML reader, or AI agent guide).",
+        "swe": "Runs an autonomous SWE coding agent with native tools.",
+        "tokens": "Counts exact tokens in a JSONL batch or plaintext file (auto-detected).",
+        "txt": "Plain-text and file utilities (avg, compare, merge, split, strip)."
+      },
+      "commandHeader": "Commands:",
+      "flags": { "version": "Show application version." },
+      "footer": "For more information on any command, use `telocity <command> --help` or `telocity help <command> [subcommand]`.",
+      "globalOptionsHeader": "Global Options:",
+      "header": "telocity: A tool for batch processing text with LLMs.",
+      "usage": "Usage: telocity <command> [options]"
+    },
+    "optionsHeader": "Options"
+  },
+  "languages": {
+    "_LLM_INSTRUCTIONS_ALIASES": "RULES FOR GENERATING ALIASES:\nFor each language entry, expand the 'aliases' array with a comprehensive list of lowercase search terms a user speaking the target language might input. Include:\n1. CODES: Standard 2-letter and 3-letter ISO codes (e.g., 'ja', 'jpn', 'fr', 'fra').\n2. NAMES: The language name in English, in its native script (e.g., '日本語', 'Español'), and in the target translation language (e.g., 'フランス語').\n3. REGIONS: The base country or region name in the target translation language (e.g., 'フランス', '西班牙', 'spain').\n4. TYPING & SCRIPTS: For non-Latin scripts, include standard romanizations and keyboard IME input strings (e.g., pinyin 'xibanyayu', 'zhongwen'; hiragana/romaji 'にほんご', 'nihongo'). For Latin scripts, include accent-stripped variants (e.g., 'espanol', 'francais').\n5. ALTERNATES: Common alternate naming conventions or regional dialects (e.g., 'mandarin', 'castellano').\nEnsure all values are lowercase, unique, strictly relevant, and linguistically authentic to the target language context. Avoid cross-language contamination and phonetic translation errors (e.g., do not translate Tagalog as '他ガログ').",
+    "ARABIC": {
+      "aliases": [
+        "al-arabiyyah",
+        "ar",
+        "ara",
+        "arab",
+        "arabia",
+        "arabic",
+        "العربية"
+      ],
+      "name": "Arabic"
+    },
+    "BENGALI": {
+      "aliases": [
+        "bangla",
+        "bangladesh",
+        "ben",
+        "bengal",
+        "bengali",
+        "bn",
+        "বাংলা"
+      ],
+      "name": "Bengali"
+    },
+    "BURMESE": {
+      "aliases": [
+        "bur",
+        "burma",
+        "burmese",
+        "my",
+        "mya",
+        "myanmar",
+        "myanmasa",
+        "မြန်မာစာ"
+      ],
+      "name": "Burmese"
+    },
+    "CANTONESE": {
+      "aliases": [
+        "cantonese",
+        "guangdong",
+        "gwongdungwa",
+        "hk",
+        "hong kong",
+        "macau",
+        "yue",
+        "广东话",
+        "廣東話"
+      ],
+      "name": "Cantonese"
+    },
+    "CHINESE": {
+      "aliases": [
+        "chi",
+        "china",
+        "chinese",
+        "cn",
+        "mandarin",
+        "putonghua",
+        "zh",
+        "zho",
+        "zhongwen",
+        "中文",
+        "普通话",
+        "汉语",
+        "漢語"
+      ],
+      "name": "Chinese"
+    },
+    "CZECH": {
+      "aliases": [
+        "ces",
+        "cesky",
+        "cestina",
+        "čeština",
+        "cs",
+        "cz",
+        "cze",
+        "czech",
+        "czech republic",
+        "czechia"
+      ],
+      "name": "Czech"
+    },
+    "DETECTED": {
+      "aliases": [
+        "auto",
+        "auto detect",
+        "auto-detect",
+        "autodetect",
+        "detect",
+        "detected",
+        "lang",
+        "orig",
+        "original",
+        "source",
+        "sourcelang",
+        "src"
+      ],
+      "name": "source language"
+    },
+    "DUTCH": {
+      "aliases": [
+        "belgium",
+        "dut",
+        "dutch",
+        "holland",
+        "nederlands",
+        "netherlands",
+        "nl",
+        "nld"
+      ],
+      "name": "Dutch"
+    },
+    "ENGLISH": {
+      "aliases": [
+        "america",
+        "britain",
+        "en",
+        "eng",
+        "english",
+        "uk",
+        "united kingdom",
+        "united states",
+        "us",
+        "usa"
+      ],
+      "name": "English"
+    },
+    "FILIPINO": {
+      "aliases": [
+        "fil",
+        "filipino",
+        "ph",
+        "philippines",
+        "pilipino",
+        "tagalog",
+        "tgl",
+        "tl"
+      ],
+      "name": "Filipino"
+    },
+    "FRENCH": {
+      "aliases": [
+        "fr",
+        "fra",
+        "francais",
+        "français",
+        "france",
+        "fre",
+        "french"
+      ],
+      "name": "French"
+    },
+    "GERMAN": {
+      "aliases": [
+        "austria",
+        "de",
+        "deu",
+        "deutsch",
+        "deutschland",
+        "ger",
+        "german",
+        "germany",
+        "switzerland"
+      ],
+      "name": "German"
+    },
+    "GUJARATI": {
+      "aliases": ["gu", "guj", "gujarat", "gujarati", "india", "ગુજરાતી"],
+      "name": "Gujarati"
+    },
+    "HEBREW": {
+      "aliases": ["he", "heb", "hebrew", "israel", "ivrit", "iw", "עברית"],
+      "name": "Hebrew"
+    },
+    "HINDI": {
+      "aliases": ["hi", "hin", "hindi", "hindustani", "india", "हिंदी", "हिन्दी"],
+      "name": "Hindi"
+    },
+    "INDONESIAN": {
+      "aliases": [
+        "bahasa",
+        "bahasa indonesia",
+        "id",
+        "ind",
+        "indo",
+        "indonesia",
+        "indonesian"
+      ],
+      "name": "Indonesian"
+    },
+    "ITALIAN": {
+      "aliases": ["it", "ita", "italia", "italian", "italiano", "italy"],
+      "name": "Italian"
+    },
+    "JAPANESE": {
+      "aliases": [
+        "ja",
+        "japan",
+        "japanese",
+        "jp",
+        "jpn",
+        "nihongo",
+        "nippon",
+        "にほんご",
+        "日本語"
+      ],
+      "name": "Japanese"
+    },
+    "KAZAKH": {
+      "aliases": [
+        "kaz",
+        "kazakh",
+        "kazakhstan",
+        "kk",
+        "qazaq",
+        "қазақ",
+        "қазақша"
+      ],
+      "name": "Kazakh"
+    },
+    "KHMER": {
+      "aliases": ["cambodia", "cambodian", "khm", "khmer", "km", "ភាសាខ្មែរ"],
+      "name": "Khmer"
+    },
+    "KOREAN": {
+      "aliases": [
+        "hangugo",
+        "ko",
+        "kor",
+        "korea",
+        "korean",
+        "kr",
+        "north korea",
+        "south korea",
+        "조선말",
+        "한국어"
+      ],
+      "name": "Korean"
+    },
+    "MALAY": {
+      "aliases": [
+        "bahasa malaysia",
+        "bahasa melayu",
+        "brunei",
+        "malay",
+        "malaysia",
+        "may",
+        "ms",
+        "msa",
+        "singapore"
+      ],
+      "name": "Malay"
+    },
+    "MARATHI": {
+      "aliases": ["india", "maharashtra", "mar", "marathi", "mr", "मराठी"],
+      "name": "Marathi"
+    },
+    "MONGOLIAN": {
+      "aliases": ["mn", "mon", "mongol", "mongolia", "mongolian", "монгол"],
+      "name": "Mongolian"
+    },
+    "PERSIAN": {
+      "aliases": [
+        "afghanistan",
+        "dari",
+        "fa",
+        "farsi",
+        "fas",
+        "iran",
+        "per",
+        "persian",
+        "tajik",
+        "tajikistan",
+        "فارسی"
+      ],
+      "name": "Persian"
+    },
+    "POLISH": {
+      "aliases": ["pl", "pol", "poland", "polish", "polski", "polszczyzna"],
+      "name": "Polish"
+    },
+    "PORTUGUESE": {
+      "aliases": [
+        "brasil",
+        "brazil",
+        "por",
+        "port",
+        "portugal",
+        "portugues",
+        "português",
+        "portuguese",
+        "pt"
+      ],
+      "name": "Portuguese"
+    },
+    "RUSSIAN": {
+      "aliases": ["ru", "rus", "russia", "russian", "russkiy", "русский"],
+      "name": "Russian"
+    },
+    "SIMPLIFIED_CHINESE": {
+      "aliases": [
+        "china",
+        "hans",
+        "jiantizhongwen",
+        "sc",
+        "simplified chinese",
+        "singapore",
+        "zh-cn",
+        "zh-hans",
+        "简体",
+        "简体中文"
+      ],
+      "name": "Simplified Chinese"
+    },
+    "SPANISH": {
+      "aliases": [
+        "castellano",
+        "es",
+        "espana",
+        "españa",
+        "espanol",
+        "español",
+        "latam",
+        "mexico",
+        "spa",
+        "spain",
+        "spanish"
+      ],
+      "name": "Spanish"
+    },
+    "TAMIL": {
+      "aliases": [
+        "india",
+        "singapore",
+        "sri lanka",
+        "ta",
+        "tam",
+        "tamil",
+        "தமிழ்"
+      ],
+      "name": "Tamil"
+    },
+    "TELUGU": {
+      "aliases": [
+        "andhra pradesh",
+        "india",
+        "te",
+        "tel",
+        "telangana",
+        "telugu",
+        "తెలుగు"
+      ],
+      "name": "Telugu"
+    },
+    "THAI": {
+      "aliases": ["phasa thai", "th", "tha", "thai", "thailand", "ภาษาไทย"],
+      "name": "Thai"
+    },
+    "TIBETAN": {
+      "aliases": ["bo", "bod", "bod-skad", "tib", "tibet", "tibetan", "བོད་སྐད་"],
+      "name": "Tibetan"
+    },
+    "TRADITIONAL_CHINESE": {
+      "aliases": [
+        "fantizhongwen",
+        "hant",
+        "hong kong",
+        "taiwan",
+        "tc",
+        "traditional chinese",
+        "zh-hant",
+        "zh-hk",
+        "zh-tw",
+        "繁体中文",
+        "繁體",
+        "繁體中文"
+      ],
+      "name": "Traditional Chinese"
+    },
+    "TURKISH": {
+      "aliases": [
+        "tr",
+        "tur",
+        "turkce",
+        "türkçe",
+        "turkey",
+        "turkish",
+        "turkiye",
+        "türkiye"
+      ],
+      "name": "Turkish"
+    },
+    "UKRAINIAN": {
+      "aliases": [
+        "ua",
+        "uk",
+        "ukr",
+        "ukraine",
+        "ukrainian",
+        "ukrayinska",
+        "українська"
+      ],
+      "name": "Ukrainian"
+    },
+    "URDU": {
+      "aliases": ["india", "pakistan", "ur", "urd", "urdu", "اردو"],
+      "name": "Urdu"
+    },
+    "UYGHUR": {
+      "aliases": [
+        "ug",
+        "uig",
+        "uighur",
+        "uyghur",
+        "xinjiang",
+        "ئۇيغۇر",
+        "ئۇيغۇرچە"
+      ],
+      "name": "Uyghur"
+    },
+    "VIETNAMESE": {
+      "aliases": [
+        "tieng viet",
+        "tiếng việt",
+        "vi",
+        "vie",
+        "vietnam",
+        "vietnamese",
+        "vn"
+      ],
+      "name": "Vietnamese"
+    }
+  },
+  "m": {
+    "c": {
+      "avg": {
+        "averageBytesPerLine": "Average bytes per non-empty line: {{ .AvgBytes }}",
+        "averageCharsPerLine": "Average characters (graphemes) per non-empty line: {{ .AvgChars }}"
+      },
+      "br": {
+        "exportedSuccessfully": "Successfully exported to '{{ .TargetPath }}'.",
+        "statusFailed": "Failed",
+        "statusFailuresSection": "Failed Requests",
+        "statusHeader": "=== Batch Status: {{ .FileName }} ===",
+        "statusMalformed": "Malformed",
+        "statusMoreFailures": "... and {{ .Count }} more failure(s).",
+        "statusPending": "Pending",
+        "statusSucceeded": "Succeeded",
+        "statusTotal": "Total Requests"
+      },
+      "cfg": {
+        "cachedModelsHeader": "Cached Tokenizer Files",
+        "cfgDeletedSuccessfully": "Configuration file(s) deleted successfully.",
+        "filesToDelete": "The following files will be deleted:",
+        "localeSuccessfullyChanged": "Locale successfully changed to {{ .Locale }}.",
+        "modelFilesDeletedSuccessfully": "All targeted files deleted successfully.",
+        "noFilesToDelete": "No files found to delete.",
+        "noModelsCached": "No cached tokenizer files found.",
+        "noOrBatchStateFound": "No local OpenRouter batch tracking files found.",
+        "orBatchStateDeleted": "Deleted {{ .Count }} local OpenRouter batch tracking record(s).",
+        "orBatchStateHeader": "Local OpenRouter Batch Tracking Records",
+        "wipeAlreadyEmpty": "Telocity state directory is already empty.",
+        "wipeConfirmPrompt": "Type '{{ .Phrase }}' exactly to permanently delete all contents listed above: ",
+        "wipeSuccess": "Wiped {{ .Count }} item(s) from '{{ .StateDir }}' (state directory preserved).",
+        "wipeWarningHeader": "WARNING: This will permanently delete ALL contents inside '{{ .StateDir }}':"
+      },
+      "chat": {
+        "currentSystemPromptLabel": "Current system prompt:",
+        "emptyHistory": "(No messages in chat log yet.)",
+        "exportedSuccessfully": "Exported chat log to '{{ .TargetPath }}'.",
+        "hasImageTag": "[images: {{ .Count }}]",
+        "hasReasoningTag": "[reasoning]",
+        "imageAttached": "Attached image '{{ .Source }}' ({{ .Mime }}, {{ .Size }}). {{ .Pending }} image(s) queued for your next message.",
+        "imagesCleared": "Cleared {{ .Count }} queued image(s).",
+        "imagesDisabledHint": "Note: active preset does not set metadata.imageSupport=true; sending images anyway when you submit your message.",
+        "imagesListHeader": "Queued image(s) for next message:",
+        "logFileInfo": "Chat log: {{ .Path }}",
+        "newChatBanner": "New chat started. Type a message (/sp for system prompt, /h for commands, /m for multiline, /q to quit)",
+        "noImagesQueued": "No images queued for the next message. Use /img <path|url> to attach one.",
+        "noneLabel": "none",
+        "resumedChatBanner": "Resumed chat ({{ .Count }} message(s), preset: {{ .Preset }}, system prompt: {{ .SystemPrompt }}). (/h for commands, /q to quit)",
+        "resumedFromSnapshotOnly": "Warning: Preset '{{ .Preset }}' is no longer in config.json; resuming from saved chat log settings.",
+        "runtimeStatus": "Preset: {{ .Preset }} ({{ .Variant }}, model: {{ .Model }})\nReasoning: {{ .Reasoning }} | Effort: {{ .Effort }} | Images: {{ .Images }}\nSystem prompt: {{ .SystemPrompt }} | Messages: {{ .Messages }} | Tokens: {{ .Tokens }} | Cost: ${{ .Cost }}\nLog: {{ .LogPath }}",
+        "savedLog": "Saved chat log to '{{ .LogPath }}'",
+        "sessionSummary": "Chat ended — turns: {{ .Turns }}, messages: {{ .Messages }}, tokens: {{ .Tokens }}, cost: ${{ .Cost }}",
+        "setLabel": "set",
+        "slashHelp": "Available chat commands:\n  /sp [text|file|clear] View, set, or clear the system prompt\n  /img [path|url|clear] Queue a local or remote image for your next message (list when omitted)\n  /m                    Enter multiline message input\n  /r [on|off]           Toggle reasoning on/off (switches preset variant & reloads config)\n  /e [level|reset]      View or set reasoning effort (none, minimal, low, medium, high, xhigh, max)\n  /reload               Reload config.json from disk into the active session\n  /status               Show active preset, reasoning, effort, and session stats\n  /history              Print messages stored in the chat log\n  /q                    Quit chat and save log\n  /h                    Show this help",
+        "systemPromptCleared": "System prompt cleared.",
+        "systemPromptEmpty": "No system prompt is currently set.",
+        "systemPromptPrompt": "Enter system prompt (Enter to keep/cancel, /m for multiline, 'clear' to remove):",
+        "systemPromptUnchanged": "System prompt unchanged.",
+        "systemPromptUpdated": "System prompt updated.",
+        "turnInterrupted": "Interrupted. Returning to prompt."
+      },
+      "cm": {
+        "success": "Successfully generated side-by-side text out of {{ .Lines }} line segments into -> {{ .Target }}"
+      },
+      "jd": {
+        "fullyAligned": "Both JSON structures are fully aligned. No missing keys found.",
+        "mergedSuccess": "Successfully merged translation keys from '{{ .TranslationFile }}' into '{{ .TargetFile }}'.",
+        "partCreated": "Created part {{ .PartNumber }}: {{ .PartPath }}",
+        "savedSuccess": "Successfully saved missing keys output to '{{ .OutputPath }}'.",
+        "splitSuccess": "Successfully split JSON file into {{ .Count }} parts."
+      },
+      "models": {
+        "completion": "Legacy v1/completions preset. Edit the configuration file to customize.",
+        "dual": "Hybrid Instruct/Reasoning preset (toggled via -r).",
+        "effort": "Reasoning preset with effort parameter support.",
+        "fallback": "A generic preset for any OpenAI-compatible API.",
+        "genericprep": "A generic preset that prepends the prompt to the user's text.",
+        "genericsys": "A generic preset that uses a system prompt.",
+        "instruct": "Standard instruct-based preset.",
+        "noHelp": "No help text available for this preset.",
+        "reasoning": "Dedicated reasoning preset."
+      },
+      "or": {
+        "audioCompletionTokens": "  - Audio (Completion)",
+        "audioPromptTokens": "  - Audio (Prompt)",
+        "batchBase64ImageWarning": "Warning: Inline base64 data-URI images detected. OpenRouter Batch API only allows inline base64 images for allowlisted accounts and supported providers.",
+        "batchCallbackUrl": "Callback URL",
+        "batchCancelAcceptedHeader": "OpenRouter Batch Cancellation Requested",
+        "batchCancelAsyncNote": "Note: Status stays 'in_progress' until the upstream provider confirms cancellation. Re-run `telocity openrouter run` to check the final status.",
+        "batchCreatedAt": "Created",
+        "batchDeleteConfirmPrompt": "Are you sure you want to permanently delete OpenRouter batch '{{ .BatchId }}' and its stored artifacts?",
+        "batchDeletedHeader": "OpenRouter Batch Deleted",
+        "batchDownloadingProgress": "Downloading OpenRouter batch results... {{ .Count }} row(s) fetched",
+        "batchDroppedProviderKeys": "Warning: Dropped sync-only provider routing key(s) unsupported by OpenRouter Batch API: {{ .Keys }}",
+        "batchEmbeddingsDroppedProvider": "Warning: Dropped hoisted provider configuration because /v1/embeddings batches do not accept 'provider'.",
+        "batchEndedNoResultsHeader": "OpenRouter Batch Ended Without Results",
+        "batchEndpoint": "Endpoint",
+        "batchError": "Error",
+        "batchExpiresAt": "Expires",
+        "batchId": "Batch ID",
+        "batchInProgressHeader": "OpenRouter Batch Status",
+        "batchListEmpty": "No OpenRouter batches found.",
+        "batchListHasMore": "More batches available. Pass `--after {{ .LastId }}` or `--all` to fetch additional pages.",
+        "batchListHeader": "OpenRouter Batches",
+        "batchMissingResultsWarning": "Warning: {{ .Count }} submitted request(s) had no result entry from OpenRouter. Synthetic error lines were written in-place so `telocity batch retry` can retry them.",
+        "batchModel": "Model",
+        "batchOpenRouterDeletion": "OpenRouter Artifacts",
+        "batchPollingStatus": "Batch {{ .BatchId }}: {{ .Status }}...",
+        "batchPollInterrupted": "Polling interrupted by user. The batch continues running on OpenRouter; re-run `telocity openrouter run` later to retrieve results.",
+        "batchPreparedHeader": "OpenRouter Batch File Ready",
+        "batchProvider": "Provider",
+        "batchRequests": "Requests",
+        "batchRetrievedHeader": "OpenRouter Batch Results Retrieved",
+        "batchRetrieveHint": "Batch stored on OpenRouter. Re-run `telocity openrouter run {{ .Source }}` later to check status or download results.",
+        "batchSize": "Payload Size",
+        "batchSourceFile": "Source File",
+        "batchStatsHeader": "=== OpenRouter Batch Stats: {{ .FileName }} ===",
+        "batchStatus": "Status",
+        "batchSubmittedHeader": "OpenRouter Batch Submitted",
+        "batchTargetFile": "Target File",
+        "batchUpstreamDeletion": "Upstream Provider",
+        "byokIncluded": "BYOK Included in Limit",
+        "byokUsageAllTime": "BYOK Usage (All-Time)",
+        "byokUsageDaily": "BYOK Usage (Daily)",
+        "byokUsageMonthly": "BYOK Usage (Monthly)",
+        "byokUsageWeekly": "BYOK Usage (Weekly)",
+        "cachedTokens": "  - Cached",
+        "cacheWriteTokens": "  - Cache Write",
+        "costsSection": "Estimated Costs",
+        "creditsSection": "Credits & Limits",
+        "failedRequests": "Failed/Malformed",
+        "failedSection": "Failed/Malformed Requests",
+        "generalSection": "General",
+        "header": "OpenRouter API Key Status & Limits",
+        "imageCompletionTokens": "  - Image (Completion)",
+        "isFreeTier": "Free Tier Status",
+        "label": "Key Label",
+        "limit": "Credit Limit",
+        "limitRemaining": "Remaining Balance",
+        "limitReset": "Reset Period",
+        "malformed": "Malformed",
+        "modelsSection": "Models",
+        "no": "No",
+        "notAvailable": "N/A",
+        "providersSection": "Providers",
+        "reasoningTokens": "  - Reasoning",
+        "streamTerminatedError": "Stream terminated with finish_reason: error",
+        "successfulRequests": "Successful",
+        "tokensSection": "Tokens",
+        "totalCompletionTokens": "Total Completion Tokens",
+        "totalCost": "Total Cost",
+        "totalPromptTokens": "Total Prompt Tokens",
+        "totalRequests": "Total Requests",
+        "totalTokens": "Total Tokens",
+        "unknownError": "Unknown Error",
+        "unlimited": "Unlimited",
+        "upstreamCompletionCost": "Upstream Completion Cost",
+        "upstreamInferenceCost": "Upstream Inference Cost",
+        "upstreamPromptCost": "Upstream Prompt Cost",
+        "usageAllTime": "Usage (All-Time)",
+        "usageDaily": "Usage (Daily)",
+        "usageMonthly": "Usage (Monthly)",
+        "usageSection": "API Usage Details",
+        "usageWeekly": "Usage (Weekly)",
+        "videoPromptTokens": "  - Video (Prompt)",
+        "yes": "Yes"
+      },
+      "rd": {
+        "closeBtn": "Close",
+        "confirmDelete": "Are you sure you want to delete this book from your local browser library?",
+        "contentLoadError": "Error: Could not load content.",
+        "deleteBtn": "Delete",
+        "ebookLoaded": "Loaded ebook.",
+        "emptyLibrary": "Your library is currently empty. Import a book to begin.",
+        "fontSizeLabel": "Font Size",
+        "importLabel": "Import Book (.txt, .jsonl)",
+        "instructions": "⇦ · h · ⇧+␣   │   ⇨ · l · ␣   (⇳ scroll)",
+        "libraryModeLoaded": "Reader started in Library Mode (no source file provided).",
+        "libraryTitle": "Stored Books",
+        "loadBtn": "Library",
+        "loadingMsg": "Loading...",
+        "nextBtn": "Next→",
+        "noActiveBook": "No book is open on the CLI server.",
+        "notFound": "404 Not Found",
+        "portInUse": "Port {{ .Port }} in use, trying alternative port {{ .NextPort }}...",
+        "previousBtn": "←Prev",
+        "readingFile": "Reading file: '{{ .sourcePath }}'",
+        "recalcProgressMsg": "Recalculating layout...",
+        "recalcTitle": "Recalculate pagination layout",
+        "reflowingMsg": "Reflowing...",
+        "savedLabel": "Saved",
+        "searchPlaceholder": "Search...",
+        "searchTitle": "Search book (/)",
+        "seekingPageMsg": "Seeking page ",
+        "serverRunningAt": "Ebook reader is running at {{ .url }}",
+        "sizeHXLarge": "HX-Large",
+        "sizeLarge": "Large",
+        "sizeMedium": "Medium",
+        "sizeMediumL": "Medium-L",
+        "sizeNormal": "Normal",
+        "sizeSmall": "Small",
+        "sizeTHXLarge": "THX-Large",
+        "sizeTXLarge": "TX-Large",
+        "sizeVSmall": "V-Small",
+        "sizeXLarge": "X-Large",
+        "staleBooksNotice": "Books not opened for 30 days are removed automatically.",
+        "storageUnavailable": "Storage unavailable.",
+        "syncBtn": "Sync",
+        "syncFailed": "Synchronization failed",
+        "syncingMsg": "Synchronizing current book...",
+        "syncLabel": "Sync with Desktop CLI",
+        "themeToggleTitle": "Toggle theme",
+        "title": "Telocity Reader"
+      },
+      "sp": {
+        "fileSplitSuccess": "Successfully split file: '{{ .SourcePath }}'",
+        "partCreated": "  - Part {{ .PartNumber }} created: {{ .PartPath }}"
+      },
+      "st": {
+        "blockDeleted": "Content between delimiters deleted.",
+        "blockExtracted": "Content between delimiters extracted.",
+        "commentsSkippedUnknownLanguage": "Skipped comment stripping (unrecognized language; pass --lang to specify one).",
+        "commentsStripped": "Code comments stripped ({{ .Language }}).",
+        "compressed": "Empty lines compressed.",
+        "newlinesNormalized": "File content normalized and saved.",
+        "unformatted": "Markdown bold/italics stripped."
+      },
+      "swe": {
+        "alreadyInMode": "Already in {{ .Mode }} mode.",
+        "compactionEmptyWarning": "Context compaction returned an empty summary; further compaction is disabled for this run.",
+        "configReloaded": "Configuration reloaded from disk.",
+        "configReloadFailed": "Failed to reload configuration: {{ .Error }}",
+        "confirmActionPrompt": "Execute {{ .Count }} action(s)? Press Enter to confirm, type a comment to reject, or /h for commands.",
+        "confirmExitPrompt": "Agent wants to finish. Type a new task, press Enter to quit, or /h for commands.",
+        "currentEffortInfo": "Current reasoning effort: {{ .Effort }} (paths: {{ .Paths }})\nValid values: {{ .ValidValues }} (or 'reset')",
+        "disabledLabel": "off",
+        "effortReset": "Reasoning effort reset to preset default ({{ .Effort }}).",
+        "effortSwitched": "Reasoning effort set to {{ .Effort }} ({{ .Paths }}).",
+        "effortSwitchedWithReasoning": "Switched to reasoning variant and set effort to {{ .Effort }} ({{ .Paths }}).",
+        "enabledLabel": "on",
+        "exitedByUser": "Exited by user.",
+        "interruptedExiting": "Interrupted by user. Exiting.",
+        "interruptedPrompt": "Interrupted. Type a comment/command (/h for available commands, /q to quit).",
+        "invalidReasonArg": "Invalid /reason argument '{{ .Value }}'. Use '/reason' to toggle, '/reason on', or '/reason off'.",
+        "limitsExceededPrompt": "Limits exceeded (limit: {{ .StepLimit }} steps, ${{ .CostLimit }} | current: {{ .Steps }} steps, ${{ .Cost }}).",
+        "multilineHint": "(Multiline input: enter a single '.' on its own line to finish)",
+        "newCostLimitPrompt": "New cost limit (Enter to keep current, 0 for unlimited):",
+        "newStepLimitPrompt": "New step limit (Enter to keep current, 0 for unlimited):",
+        "noneDetected": "none detected",
+        "outsideWorkspaceWarning": "Warning: {{ .Tool }} targets a path outside the workspace ({{ .Workspace }}): {{ .Path }}",
+        "reasoningSwitched": "Reasoning {{ .State }} (variant: {{ .Variant }}{{ .Effort }}).",
+        "reasoningToggleUnsupported": "Preset '{{ .Preset }}' ({{ .Type }}) does not define separate instruct/reasoning variants.",
+        "runSummary": "Run finished [{{ .Status }}] — steps: {{ .Steps }}, cost: ${{ .Cost }}, tokens: {{ .Tokens }}",
+        "runtimeControlUnavailable": "Interactive preset switching is not available in this session.",
+        "runtimeStatus": "Mode: {{ .Mode }} | Preset: {{ .Preset }} ({{ .Variant }}, model: {{ .Model }})\nReasoning: {{ .Reasoning }} | Effort: {{ .Effort }} | Images: {{ .Images }}\nContext: {{ .ContextMode }} (window: {{ .ContextWindow }}) | Steps: {{ .Steps }} | Tokens: {{ .Tokens }} | Cost: ${{ .Cost }}",
+        "savedTrajectory": "Saved trajectory to '{{ .OutputPath }}'",
+        "slashHelp": "Current mode: {{ .Mode }}\n  /u               Switch to human mode (auto-approve in-workspace read/edit/write & fetch; prompt on bash & outside workspace)\n  /c               Switch to confirm mode (confirm every tool call before execution)\n  /y               Switch to yolo mode (execute all tools without confirmation)\n  /r [on|off]      Toggle reasoning on/off (switches inner preset variant & reloads config)\n  /e [level|reset] View or set reasoning effort (none, minimal, low, medium, high, xhigh, max)\n  /reload          Reload config.json from disk into the active session\n  /status          Show active preset, reasoning, effort, and session stats\n  /m               Enter multiline comment/input\n  /q               Quit agent and save trajectory\n  /h               Show this help",
+        "switchedMode": "Switched to {{ .Mode }} mode.",
+        "unsetLabel": "unset",
+        "whatDoYouWantToDo": "What do you want to do? (/h for commands, /m for multiline, /q to quit)"
+      },
+      "tc": {
+        "aboveTripleHeader": "Above Triple Median Tokens Anomaly (> 3x Median):",
+        "anomalyRow": "  Line {{ .Line }} {{ .CustomId }}: {{ .Tokens }} tokens",
+        "availableModelsForDownload": "Available models for download: {{ .AvailableModels }}",
+        "avgTc": "Average token count per request:",
+        "chunkAboveTripleHeader": "Critical outlier chunks containing over 300% of the median chunk size:",
+        "chunkAnomalyRow": "  Chunk {{ .Line }} {{ .CustomId }} -> {{ .Tokens }} tokens",
+        "chunkAvgTc": "Average tokens per chunk:",
+        "chunkDoubleToTripleHeader": "Outlier chunks containing over 200% of the median chunk size:",
+        "chunkMedianTc": "Median tokens per chunk:",
+        "chunkSizeIgnoredForJsonl": "Note: --chunksize is ignored for auto-detected JSONL input (pass --raw to force raw plaintext chunking).",
+        "doubleToTripleHeader": "Double to Triple Median Tokens Anomaly (2x - 3x Median):",
+        "downloadingModelFiles": "Downloading model files for '{{ .ModelName }}'...",
+        "downloadSuccess": "Successfully downloaded files for '{{ .ModelName }}':",
+        "medianTc": "Median token count per request:",
+        "tc": "Total token count:",
+        "workerOomRetry": "[TokenWorkerPool] Worker crashed/OOM. Adjusting memory limits and retrying chunk... ({{ .Retries }} retries left)",
+        "writingFilesTo": "Writing files to {{ .StateDir }}..."
+      }
+    },
+    "lcli": {
+      "deletionAborted": "Deletion aborted.",
+      "deletionConfirm": "This action is irreversible. Are you sure you want to delete? (y/N): ",
+      "redacted": "[REDACTED]",
+      "yN": "y"
+    },
+    "lllm": {
+      "anotherInstanceIsProcessing": "Another instance is already processing this file. Wait for it to finish, or pass -F/--force to take over the lock if you are sure that run is abandoned.",
+      "apiDebugTemplate": "DEBUG [API Response Status]: {{ .Status }}\nDEBUG [API Raw Error Body]: {{ .Body }}",
+      "batchProgress": "Processing batch: {{ .Completed }}/{{ .Total }}...",
+      "closingTag": "Closing tag",
+      "ctrlCPressed": "\nCtrl+C pressed. Finishing the current batch and saving progress. Press Ctrl+C again after it stops to force quit.\n",
+      "ctrlCPressed2": "\nStill finishing the current batch. Force quit becomes available after it stops.\n",
+      "dryRunHeader": "Dry-run preview: {{ .Count }} chunk(s) (mode: {{ .Mode }})",
+      "dryRunMoreChunks": "  ... ({{ .Count }} more chunk(s) omitted)",
+      "dryRunPreviewLine": "  #{{ .Index }} ({{ .Lines }} lines, {{ .Chars }} chars): {{ .Preview }}",
+      "dryRunStats": "Lines per chunk — min: {{ .Min }}, median: {{ .Median }}, avg: {{ .Avg }}, max: {{ .Max }}",
+      "filesMerged": "Files successfully merged into: '{{ .MergedFileName }}'.",
+      "generatingRequests": "Generating {{ .Count }} requests for batch processing...",
+      "lockTakenOver": "Took over the batch lock with --force.",
+      "openingTag": "Opening tag",
+      "processedChunkOf": "Processed chunk {{ .Processed }} of {{ .Total }}",
+      "processingComplete": "Processing for this file is already complete.",
+      "progressSavedTerminating": "Progress saved. Terminating.",
+      "quittingWithoutSaving": "\nForce quitting. The current batch is recorded as failed; requests in later batches are skipped.\n",
+      "retrying": "[Attempt {{ .Attempt }}] Chunk failed. Retrying...",
+      "retryWithTemp": "[Attempt {{ .Attempt }}] Chunk failed. Retrying with temperature {{ .Temp }}...",
+      "sourceEmpty": "Source file is empty or contains only whitespace. No output generated.",
+      "staleLockRecovered": "Removed a stale batch lock left by an interrupted run.",
+      "terminatedForcefully": "\nTerminated forcefully. Partial progress and the current batch's failures have been saved.\n",
+      "wroteEntries": "Successfully wrote {{ .Count }} entries to '{{ .TargetPath }}'"
+    }
+  }
+}

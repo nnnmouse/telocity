@@ -1,0 +1,1957 @@
+{
+  "e": {
+    "c": {
+      "cfg": {
+        "binRequired": "使用 --bin 时必须提供模型名称或 --all 标志。",
+        "editorNotFound": "无法自动启动合适的文本编辑器。请将 $EDITOR 环境变量设置为首选文本编辑器。",
+        "failedToWriteLocale": "写入区域设置文件失败：{{ .ErrorMessage }}",
+        "invalidLocale": "无效的区域设置：'{{ .Lang }}'。",
+        "modelRequired": "使用 --model 时必须提供模型名称或 --all 标志。",
+        "unsafeStateDir": "拒绝清除不安全的狀態目录 '{{ .Path }}'：{{ .Reason }}。",
+        "wipeRequiresInteractiveTty": "清除 Telocity 数据需要交互式终端 (TTY)，无法以程序方式运行。"
+      },
+      "chat": {
+        "imageLoadFailed": "加载图像 '{{ .Source }}' 失败：{{ .Error }}",
+        "imageNotSupportedCompletions": "旧版 'completions' 端点不支持图像。",
+        "invalidLogFile": "无效的聊天日志 JSONL '{{ .Path }}'：{{ .Error }}",
+        "invalidLogPath": "无效的聊天日志路径 '{{ .Path }}'：路径是一个目录。",
+        "logPathRequired": "需要聊天日志 JSONL 文件路径。"
+      },
+      "cm": {
+        "diffLineCount": "输入文件包含不同数量的非空行。",
+        "diffLineCount1": " - 输入 1 ({{ .File1 }})：{{ .Lines1 }} 行。",
+        "diffLineCount2": " - 输入 2 ({{ .File2 }})：{{ .Lines2 }} 行。",
+        "invalidWidth": "无效的列宽：'{{ .Width }}'。预期为正整数或 <left>:<right> 对（例如 40 或 35:55）。",
+        "missingArgs": "缺少必需参数。预期：<file1> <file2> <target>"
+      },
+      "co": {
+        "coError": "无法加载命令 '{{ .Command }}' 的模块。跳过补全生成。"
+      },
+      "jd": {
+        "emptyJson": "目标 JSON 不包含可拆分的元素。",
+        "invalidJson": "无法从 '{{ .FilePath }}' 解析 JSON。",
+        "invalidSplitSize": "无效的拆分大小参数：'{{ .Size }}'。必须为正整数。"
+      },
+      "mg": {
+        "extensionRequired": "需要文件扩展名。请使用 -e 或 --extension 标志提供。"
+      },
+      "or": {
+        "apiKeyRequired": "需要 OpenRouter API 密钥。请通过 --apikey、TELOCITYKEY 环境变量或使用 --params 的预设配置提供。",
+        "batchApiFailed": "OpenRouter 批次 {{ .Operation }} 请求失败（状态：{{ .Status }}）：{{ .Error }}",
+        "batchDuplicateCustomId": "发现重复的 custom_id '{{ .CustomId }}'。OpenRouter 批次中的每个请求都必须具有唯一的 custom_id。",
+        "batchEmbeddingsNoProvider": "OpenRouter 嵌入批次 (/v1/embeddings) 不接受 provider 配置。",
+        "batchEmptyProviderList": "--provider 选项必须至少包含一个 provider slug。",
+        "batchEmptyRequests": "批次文件必须包含非空的 'requests' 数组。",
+        "batchExpectedRequestObject": "应为包含 'custom_id' 和 'body' 的 JSONL 批次请求对象（不是响应行）。",
+        "batchExpectedRootObject": "批次文件根处应为 JSON 对象。",
+        "batchInvalidApiResponse": "OpenRouter 返回了意外或不完整的批次响应。",
+        "batchInvalidCallbackUrl": "无效的回调 URL '{{ .Url }}'。必须是公开的 https:// URL，且不包含嵌入式凭据。",
+        "batchInvalidFile": "无效的 OpenRouter 批次 JSON 文件：{{ .Reason }}",
+        "batchInvalidInterval": "无效的轮询间隔 '{{ .Value }}'。必须是正数秒数。",
+        "batchInvalidJsonlLine": "第 {{ .Line }} 行的 JSONL 请求无效：{{ .Error }}",
+        "batchInvalidLimit": "无效的限制 '{{ .Limit }}'。必须是 1 到 100 之间的整数。",
+        "batchInvalidStatusFilter": "无效的批次状态过滤器 '{{ .Status }}'。接受的值：{{ .Valid }}。",
+        "batchKeyOrderViolation": "无效的 OpenRouter 批次 JSON 键顺序：对于流式提交，'{{ .Key }}' 必须出现在 'requests' 之前。",
+        "batchMixedEndpoints": "不能在一个 OpenRouter 批次中组合多个端点（'{{ .First }}' 和 '{{ .Second }}'）。仅当请求具有兼容结构时才传递 --endpoint。",
+        "batchMixedModels": "不能在一个 OpenRouter 批次中组合多个模型（'{{ .First }}' 和 '{{ .Second }}'）。传递 --model 进行覆盖。",
+        "batchMixedProviders": "JSONL 行之间存在冲突的 provider 设置。传递 --provider / --nofallbacks（或 -p 预设）以设置一个顶层 provider。",
+        "batchModelRequired": "OpenRouter 批次需要模型 slug。在 JSONL 请求中包含 'model'，在预设上配置 metadata.orBatch.model，或传递 --model。",
+        "batchNotSubmitted": "未找到 '{{ .FilePath }}' 的记录中 OpenRouter 批次提交。请先使用 `telocity openrouter run` 提交，或直接传递批次 ID。",
+        "batchPayloadTooLarge": "批次负载大小（{{ .SizeMB }} MB）超过 OpenRouter 的 200 MB 限制。请拆分批次后重试。",
+        "batchPollTimedOut": "等待批次 '{{ .BatchId }}' 完成时轮询超时。",
+        "batchResubmitRequiresFile": "不能将 --resubmit 与批次 ID 一起使用。请改为传递本地批次 .json 文件。",
+        "batchUnsupportedEndpoint": "不支持的 OpenRouter 批次端点 '{{ .Endpoint }}'。支持的端点：{{ .Supported }}。",
+        "batchUnsupportedFeature": "请求 '{{ .CustomId }}' 使用了 '{{ .Feature }}'，OpenRouter Batch API 不支持该功能。",
+        "batchUnsupportedModel": "模型 '{{ .Model }}' 使用了 OpenRouter Batch API 拒绝的变体或预设/路由器引用。",
+        "contentFilterTriggered": "响应被内容过滤器阻止 (finish_reason: content_filter)",
+        "fetchFailed": "获取 OpenRouter 密钥信息失败。状态：{{ .Status }}。响应：{{ .Error }}",
+        "invalidResponse": "无法获取密钥状态。请验证加载的配置包含有效的 OpenRouter API 密钥。",
+        "jsonParseFailed": "解析 JSON 行失败：{{ .Error }}",
+        "maxTokensReached": "已达到最大 token 限制 (finish_reason: length)",
+        "missingResponseField": "response 字段缺失或为 null。",
+        "requestTimedOut": "请求在 {{ .Seconds }} 秒后超时。",
+        "responseExecutionFailedOrCancelled": "响应执行{{ .Reason }}（状态：incomplete）",
+        "schemaEnforcementFailed": "结构化输出模式强制执行失败 (stop_reason: schema_enforcement_failed)"
+      },
+      "rd": {
+        "invalidPort": "无效的端口 '{{ .Port }}'：预期为 0 到 65535 之间的整数。",
+        "noPortAvailable": "尝试 4 次后未找到可用端口。",
+        "unkServError": "发生服务器运行时错误：{{ .Unk }}"
+      },
+      "sp": {
+        "invalidSplitSize": "无效的拆分大小：'{{ .Size }}'。大小必须为正数。"
+      },
+      "st": {
+        "delimiterPairRequired": "起始和结束分隔符均为必需。",
+        "unsupportedCommentLanguage": "不支持用于注释剥离的语言：'{{ .Language }}'。支持的语言：{{ .Supported }}。"
+      },
+      "swe": {
+        "conflictingMode": "不能将 --yolo 与冲突的 --mode 值组合使用。",
+        "contextWindowRequired": "truncate 或 compact 上下文模式需要上下文窗口大小。请在预设上设置 metadata.contextWindow，在 config.json 中设置 SWE.contextWindow，或传递 --contextwindow。",
+        "invalidContextMode": "无效的上下文模式：'{{ .Value }}'。有效值：full、truncate、compact。",
+        "invalidContextWindow": "无效的上下文窗口大小：'{{ .Value }}'。必须为正整数。",
+        "invalidCostLimit": "无效的成本限制：'{{ .Value }}'。必须为非负数。",
+        "invalidCwd": "无效的工作目录：'{{ .Path }}'。目录不存在。",
+        "invalidEffort": "无效的推理强度：'{{ .Value }}'。有效值：{{ .ValidValues }}。",
+        "invalidMode": "无效的代理模式：'{{ .Value }}'。有效值：confirm、yolo、human。",
+        "invalidStepLimit": "无效的步骤限制：'{{ .Value }}'。必须为非负整数。",
+        "invalidTimeLimit": "无效的挂钟时间限制：'{{ .Value }}'。必须为非负整数（秒）。",
+        "invalidTimeout": "无效的命令超时：'{{ .Value }}'。必须为正数（秒）。",
+        "noEffortParamFound": "在预设 '{{ .Preset }}' 中未检测到兼容的推理强度参数。",
+        "unsupportedEndpoint": "'swe' 命令需要支持原生工具调用的端点；不支持 '{{ .Endpoint }}'。"
+      },
+      "tc": {
+        "failedToDownload": "下载 '{{ .ModelUrl }}' 失败：{{ .Status }} {{ .StatusText }}",
+        "invalidChunkSize": "无效的块大小：'{{ .ChunkSize }}'。块大小必须为正整数。",
+        "modelDownloadError": "模型下载期间发生错误：{{ .ErrorMessage }}",
+        "modelNotFoundForDownload": "找不到模型 '{{ .ModelName }}'。",
+        "poolShuttingDown": "工作池正在关闭。",
+        "tokenizerDoesNotExist": "预设 '{{ .PresetName }}' 的分词器不存在。",
+        "tokenizerFilesNotFound": "无法加载 '{{ .TokenizerName }}' 的分词器文件。",
+        "workerCrashedCode": "工作进程崩溃，代码 {{ .Code }}。"
+      }
+    },
+    "lcli": {
+      "booleanWithValue": "选项 '{{ .Option }}' 不接受参数。",
+      "causePrefix": "原因：",
+      "cfgCouldNotBeLoaded": "无法从 '{{ .UserConfigPath }}' 加载配置文件。",
+      "commandNotImplemented": "命令未实现：'{{ .CommandAlias }}'。",
+      "missingValue": "缺少选项 '{{ .Option }}' 的参数。",
+      "notInteractive": "无人值守模式不支持交互式确认。",
+      "processingAborted": "处理已中止。",
+      "unexpectedPositional": "意外的位置参数：'{{ .Argument }}'。",
+      "unknownErrorOccurred": "发生未知错误。",
+      "unknownOption": "未知选项：'{{ .Option }}'。",
+      "unknownSubcommand": "未知的 {{ .Command }} 子命令 '{{ .Subcommand }}'。可用子命令：{{ .Available }}。"
+    },
+    "lllm": {
+      "accountWideError": "[FATAL] 遇到账户级错误 {{ .Status }}。立即取消批次运行。",
+      "audioNotSupportedModality": "Responses 或 Completions API 不支持音频模态。",
+      "availableLanguagesList": "此模型的可用选项：{{ .List }}",
+      "contentFilterTriggered": "由于输出触发了后端内容安全过滤器，生成已停止。",
+      "emptyFile": "文件为空或仅包含空白字符。",
+      "endpointRequired": "配置错误：缺少显式的 'endpoint' 参数。所有模型配置和执行预设都必须显式声明目标端点。",
+      "failedLock": "获取锁文件失败。",
+      "failedToParseStreamChunk": "解析流块失败：{{ .Error }}",
+      "failedToSaveProgress": "保存批次进度失败。",
+      "failureMeansDeathStopped": "遇到失败且 failureMeansDeath 已启用。停止批处理。",
+      "fileNotFound": "找不到文件：'{{ .FilePath }}'。",
+      "hardTimeOut": "超过硬超时。请求完成时间过长。",
+      "idleTimeOut": "超过空闲超时。未从服务器收到数据。",
+      "initializingBatch": "初始化批处理时发生错误。",
+      "invalidEndpoint": "配置的端点 '{{ .Endpoint }}' 无效。可用端点：{{ .Available }}。",
+      "invalidFileSize": "文件大小超过最大限制 {{ .MAX_SIZE_MB }} MB。",
+      "invalidLanguageInput": "无法解析语言 '{{ .Input }}'。您是指 '{{ .Closest }}' 吗？",
+      "invalidLanguageInputNoSuggestion": "无法解析语言 '{{ .Input }}'。",
+      "invalidReasoningType": "模型预设 '{{ .Model }}' 的推理类型 '{{ .Type }}' 无效。",
+      "invalidRegex": "无效的正则表达式模式 '{{ .Pattern }}'：{{ .Error }}",
+      "jsonlContentFilter": "[ERROR: 响应被内容过滤器阻止 (finish_reason: content_filter)]",
+      "jsonlContentFilterIncomplete": "[ERROR: 响应被内容过滤器阻止 (status: incomplete, reason: content_filter)]",
+      "jsonlError": "[ERROR: {{ .Message }}]",
+      "jsonlExecutionIncomplete": "[ERROR: 响应执行{{ .Reason }} (status: incomplete, reason: {{ .Reason }})]",
+      "jsonlGenError": "生成 JSONL 文件时发生错误。",
+      "jsonlMalformedLine": "[格式错误行]",
+      "jsonlMaxTokensIncomplete": "[ERROR: 已达到最大 token 限制 (status: incomplete, reason: {{ .Reason }})]",
+      "jsonlMaxTokensLength": "[ERROR: 已达到最大 token 限制 (finish_reason: length)]",
+      "jsonlStatusError": "[ERROR (状态 {{ .Status }}): {{ .Message }}]",
+      "jsonlStreamTerminatedError": "[ERROR: 流因 finish_reason error 终止]",
+      "jsonlUnrecognizedFormat": "[ERROR: {{ .CustomId }} 的响应格式无法识别或未知]",
+      "llmAPICall": "API 调用时出错： ",
+      "maxFailReached": "批处理已中止。已达到允许的最大原始失败尝试阈值 {{ .MaxFail }}。",
+      "maxTokensLimitReached": "由于达到最大输出 token 限制，生成被截断。",
+      "mediaNotSupportedCompletions": "Completions API 不支持媒体（音频/图像）。",
+      "networkErrorOpenAI": "调用 '{{ .URL }}' 时发生网络错误。",
+      "networkErrorReason": " 原因：{{ .Code }}",
+      "noFilesFound": "未找到符合条件的文件（扩展名：.{{ .Extension }}，已应用过滤器）。",
+      "openaiApiError": "API 调用失败，状态 {{ .Status }}：{{ .Message }}",
+      "partFileCollision": "分片文件冲突",
+      "promptBlockedWarning": "[WARNING] 提示词可能因安全/防护规则被阻止 (HTTP 403)。正在跳过重试。",
+      "promptMissing": "未通过 CLI 或配置文件提供提示词。正在中止。",
+      "responseNull": "API 响应体为 null。",
+      "sourceAndTargetMustBeDifferent": "源路径和目标路径必须不同。",
+      "sourceRequired": "需要源路径。",
+      "sourceTargetRequired": "需要源路径和目标路径。",
+      "streamEndedPrematurely": "流在未收到 [DONE] 信号的情况下提前结束。",
+      "streamInterrupted": "流因错误中断：{{ .ErrorContent }}",
+      "streamTerminatedError": "流因错误终止 (finish_reason: error)",
+      "targetFileExists": "目标路径已存在：'{{ .TargetPath }}'。",
+      "tExceeded": "超过空闲超时",
+      "undefinedParam": "请求的参数预设 '{{ .ParamKey }}' 未定义。",
+      "undefinedPromptPreset": "在配置模板中找不到请求的提示词预设 '{{ .PresetKey }}' 或其内容为空。",
+      "unknownOpenAIError": "与 API 通信时发生未知错误。",
+      "unknownStatusCodeError": "未知状态码错误"
+    },
+    "v": {
+      "audioNotFound": "找不到音频文件：'{{ .Audio }}'。",
+      "imageNotFound": "警告：找不到图像文件，跳过 '{{ .Image }}'。",
+      "invalidAllowH2": "HTTP/2 选项必须是布尔值（true 或 false），收到：{{ .Value }}。",
+      "invalidAPIKey": "提供的 API 密钥无效：{{ .APIKey }}",
+      "invalidArgArray": "提供的参数数组无效：{{ .OptionValue }}",
+      "invalidAudioOption": "无效的音频对象。",
+      "invalidBatchSize": "无效的批大小。必须是 1 到 1000 之间的整数。提供值：{{ .BatchSize }}",
+      "invalidChunkSize": "无效的块大小。必须是 1 到 500000 之间的整数。提供值：{{ .ChunkSize }}",
+      "invalidDataURI": "无效的图像格式。预期为以 'data:' 开头的 data URI 字符串，但收到：{{ .Value }}",
+      "invalidDelayValue": "Delay 或 RetryDelay 必须为非负数。",
+      "invalidExtraBodyType": "'extra_body' 参数必须是有效的 JSON 对象结构，但收到：{{ .Value }}",
+      "invalidImageArray": "无效的图像输入。预期为 data URI 数组，但收到：{{ .Value }}",
+      "invalidIndex": "无效的起始索引。必须为非负整数。提供值：{{ .Index }}",
+      "invalidMaxTokensRange": "max_tokens 参数必须是大于或等于 1 的正整数。",
+      "invalidModel": "提供的模型名称无效：{{ .Model }}",
+      "invalidOption": "无效的选项值：{{ .Value }}。",
+      "invalidParallelSize": "无效的并发限制。必须是 1 到 128 之间的整数。提供值：{{ .Parallel }}",
+      "invalidPenaltyRange": "频率/存在惩罚必须为 -2.0 到 2.0 之间的数字。",
+      "invalidPrompt": "提供的提示词无效。必须为非空字符串。",
+      "invalidSessionId": "无效的 session_id。",
+      "invalidTemperatureRange": "温度必须为 0.0 到 2.0 之间的数字。",
+      "invalidTempValueRange": "温度值 {{ .Value }} 必须为 0.0 到 2.0 之间的数字。",
+      "invalidTempValues": "选项 'tempValues' 必须是数字数组，收到 {{ .Value }}。",
+      "invalidTopKRange": "Top_k 必须为正整数。",
+      "invalidTopPRange": "Top_p 必须为 0.0 到 1.0 之间的数字。",
+      "invalidURL": "提供的 URL 无效：{{ .URL }}",
+      "invalidURLScheme": "无效的 URL 协议。必须以 http:// 或 https:// 开头。提供值：{{ .URL }}",
+      "mutuallyExclusiveMedia": "不能同时使用音频和图像。",
+      "mutuallyExclusivePrompts": "提供了多个提示词来源。请最多提供一个提示词来源（CLI 位置参数、--pselector 或 --partial）。",
+      "seedMustBePositiveInteger": "Seed 必须为正整数。",
+      "unsupportedAudioType": "文件 '{{ .Audio }}' 的音频类型 '{{ .Ext }}' 不受支持。支持：mp3、mp4、mpeg、mpga、m4a、wav、webm。",
+      "unsupportedImageType": "警告：图像 glob 模式 '{{ .Args }}' 未匹配任何支持的文件。",
+      "unsupportedImageType2": "跳过文件 '{{ .Image }}' 的不受支持的图像类型 '{{ .Ext }}'。"
+    }
+  },
+  "help": {
+    "commands": {
+      "batch": {
+        "description": "编译、运行、检查、重试、合并和导出 JSONL 批处理工作流。不带参数运行以显示此帮助。",
+        "flags": { "help": "显示此命令的帮助信息。" },
+        "footer": "运行 `telocity batch <subcommand> --help` 查看子命令选项。",
+        "subcommandHelp": {
+          "export": {
+            "description": "将已完成的 JSONL 结果文件中的成功响应文本导出到纯文本文件（目标文件已存在时失败；省略目标时自动推导出 <stem>.txt）。",
+            "flags": { "help": "显示此子命令的帮助信息。" },
+            "usage": "用法：telocity batch export <results.jsonl> [target.txt] [options]"
+          },
+          "merge": {
+            "description": "按 custom_id 将重试结果 JSONL 中的成功重试条目合并回原始结果 JSONL。如果未提供输出路径，则原地覆盖原始文件。",
+            "flags": {
+              "help": "显示此子命令的帮助信息。",
+              "params": "可选参数预设，用于解析目标策略和 JSONL 编解码器。"
+            },
+            "usage": "用法：telocity batch merge <original.jsonl> <retry.jsonl> [output.jsonl] [options]"
+          },
+          "prompt": {
+            "description": "为通用文本转换编译结构化 JSONL 请求批次。如果省略源文件或使用 '-'，则从标准输入 (stdin) 读取。",
+            "flags": {
+              "chunksize": "每个块/请求的行数。（默认：{{ .ChunkSize }}）",
+              "dryrun": "预览块数量、行统计和开头行，而不写入输出 JSONL。",
+              "effort": "覆盖当前预设中检测到的推理强度参数（none、minimal、low、medium、high、xhigh、max）。",
+              "help": "显示此子命令的帮助信息。",
+              "model": "覆盖参数集中指定的模型。",
+              "params": "用于提示词和模型配置的参数集。（默认：{{ .DefaultModel }}）",
+              "prompt": "要前置到每个块的提示词（或包含提示词的文件路径）。`batch prompt` 会忽略预设的前置提示词；请传递 -i 或 -S。",
+              "pselector": "从配置模板中查找并使用提示词预设作为指令。",
+              "reason": "对支持该功能的预设切换推理模式（反转默认设置）。",
+              "regex": "用于将源文件分割成块的正则表达式模式，替代基于行数的分块大小。",
+              "sysprompt": "要使用的系统提示词或包含系统提示词的文件路径。覆盖预设的系统提示词。"
+            },
+            "footer": "\n可用参数集：\n{{ .ModelParamList }}\n\n可用 JSONL 格式：\n{{ .FormatsList }}",
+            "usage": "用法：telocity batch prompt [source_file] <target_jsonl_file> [options]"
+          },
+          "retry": {
+            "description": "仅重新执行先前结果 JSONL 中记录的失败请求，并将重跑结果写入 [retry_out.jsonl]（默认 <stem>_retry.jsonl），以供 `telocity batch merge` 使用。",
+            "flags": {
+              "apikey": "API 密钥覆盖。",
+              "batchsize": "覆盖 JSONL 批大小（默认：{{ .BatchSize }}）。",
+              "effort": "覆盖当前预设中检测到的推理强度参数（none、minimal、low、medium、high、xhigh、max）。",
+              "force": "接管现有批次锁，而不是拒绝启动；仅在另一个运行已放弃或过期时使用。",
+              "help": "显示此子命令的帮助信息。",
+              "model": "模型覆盖。",
+              "parallel": "覆盖 JSONL 并发请求限制（默认：{{ .Parallel }}）。",
+              "params": "模型预设，用于从中提取设置（默认：{{ .DefaultModel }}）。",
+              "reason": "对支持该功能的预设切换推理模式（反转默认设置）。",
+              "stream": "如果批大小为 1，则启用终端实时流式传输。（注意：流式传输会绕过后端元数据保留）。",
+              "url": "API 端点 URL 覆盖。"
+            },
+            "footer": "可用预设：\n{{ .ModelParamList }}",
+            "usage": "用法：telocity batch retry <source.jsonl> <results.jsonl> [retry_out.jsonl] [options]"
+          },
+          "run": {
+            "description": "原生执行或恢复 JSONL 批次，管理重试、节奏控制和结构化输出。省略目标时自动推导 <stem>_results.jsonl。",
+            "flags": {
+              "apikey": "API 密钥覆盖。",
+              "batchsize": "覆盖 JSONL 批大小（默认：{{ .BatchSize }}）。",
+              "effort": "覆盖当前预设中检测到的推理强度参数（none、minimal、low、medium、high、xhigh、max）。",
+              "force": "接管现有批次锁，而不是拒绝启动；仅在另一个运行已放弃或过期时使用。",
+              "help": "显示此子命令的帮助信息。",
+              "model": "模型覆盖。",
+              "parallel": "覆盖 JSONL 并发请求限制（默认：{{ .Parallel }}）。",
+              "params": "模型预设，用于从中提取设置（默认：{{ .DefaultModel }}）。",
+              "reason": "对支持该功能的预设切换推理模式（反转默认设置）。",
+              "stream": "如果批大小为 1，则启用终端实时流式传输。（注意：流式传输会绕过后端元数据保留）。",
+              "url": "API 端点 URL 覆盖。"
+            },
+            "footer": "可用预设：\n{{ .ModelParamList }}",
+            "usage": "用法：telocity batch run <source.jsonl> [target.jsonl] [options]"
+          },
+          "status": {
+            "description": "离线检查批次进度（总数、成功、失败、待处理、格式错误计数及失败原因）。接受请求+结果对或独立的结果 JSONL。",
+            "flags": { "help": "显示此子命令的帮助信息。" },
+            "usage": "用法：telocity batch status <source.jsonl> [results.jsonl] [options]"
+          },
+          "translate": {
+            "description": "从源文本文件为翻译任务编译结构化 JSONL 请求批次。",
+            "flags": {
+              "chunksize": "每个块/请求的行数。（默认：{{ .ChunkSize }}）",
+              "context": "额外上下文或包含上下文的文件路径，用于在每个块的提示词中包含上下文。",
+              "dryrun": "预览块数量、行统计和开头行，而不写入输出 JSONL。",
+              "effort": "覆盖当前预设中检测到的推理强度参数（none、minimal、low、medium、high、xhigh、max）。",
+              "help": "显示此子命令的帮助信息。",
+              "model": "覆盖参数集中指定的模型。",
+              "params": "用于提示词和模型配置的参数集。（默认：{{ .DefaultModel }}）",
+              "reason": "对支持该功能的预设切换推理模式（反转默认设置）。",
+              "regex": "用于将源文件分割成块的正则表达式模式，替代基于行数的分块大小。",
+              "source": "翻译提示词的源语言。",
+              "target": "翻译提示词的目标语言。"
+            },
+            "footer": "\n可用参数集：\n{{ .ModelParamList }}\n\n可用 JSONL 格式：\n{{ .FormatsList }}",
+            "usage": "用法：telocity batch translate <source_file> <target_jsonl_file> [options]"
+          }
+        },
+        "subcommands": {
+          "export": "将已完成结果 JSONL 中的成功响应导出为纯文本。",
+          "merge": "将成功的重试 JSONL 条目合并回原始结果 JSONL。",
+          "prompt": "从文本或 stdin 编译通用提示词 JSONL 请求批次。",
+          "retry": "仅重试先前批次结果 JSONL 中的失败请求。",
+          "run": "原生执行或恢复 JSONL 批次。",
+          "status": "离线检查批次进度和失败原因。",
+          "translate": "从源文本文件编译翻译 JSONL 请求批次。"
+        },
+        "subcommandsHeader": "子命令：",
+        "usage": "用法：telocity batch <subcommand> [options]"
+      },
+      "chat": {
+        "description": "启动或恢复由仅追加 JSONL 聊天日志支持的交互式聊天会话。每一行携带推理输出和预设设置（`telocity` 元数据）；恢复时从最后一条包含元数据的行读取元数据，同时遵循每个预设的 `preserveReasoning` 设置。",
+        "flags": {
+          "apikey": "为请求提供 API 密钥。",
+          "effort": "覆盖当前预设中检测到的推理强度参数（none、minimal、low、medium、high、xhigh、max）。",
+          "export": "将聊天日志 JSONL 导出为 Markdown（stdout 或可选输出文件；与 --reason 结合可包含推理块）。",
+          "help": "显示此命令的帮助信息。",
+          "model": "覆盖预设中指定的模型名称。",
+          "outfile": "使用 --export 导出聊天日志时的输出文件路径。",
+          "params": "选择模型参数预设（默认：{{ .DefaultModel }}；恢复现有日志时默认为保存的预设）。",
+          "reason": "对支持该功能的预设切换推理模式（反转默认/保存的设置）。",
+          "sysprompt": "设置或替换系统提示词（内联文本或文件路径）。",
+          "url": "覆盖 API 端点 URL。"
+        },
+        "footer": "可用预设：\n{{ .ModelParamList }}",
+        "usage": "用法：telocity chat <chat_log.jsonl> [options]"
+      },
+      "config": {
+        "description": "管理 Telocity 配置、活动区域设置、下载的分词器模型、本地 OpenRouter 批次记录和状态目录清理。不带参数运行以显示此帮助。",
+        "flags": { "help": "显示此命令的帮助信息。" },
+        "footer": "运行 `telocity config <subcommand> --help` 查看子命令选项。",
+        "subcommandHelp": {
+          "edit": {
+            "description": "打印 config.json 的路径，并在 $EDITOR 或第一个可用编辑器中打开它。",
+            "flags": { "help": "显示此子命令的帮助信息。" },
+            "usage": "用法：telocity config edit [options]"
+          },
+          "lang": {
+            "description": "在 locale.json 中设置持久化的应用程序区域设置（下次启动时生效）。",
+            "flags": { "help": "显示此子命令的帮助信息。" },
+            "footer": "支持的区域设置：\n{{ .LocaleList }}",
+            "usage": "用法：telocity config lang <locale> [options]"
+          },
+          "models": {
+            "description": "列出或移除本地状态目录中已下载的分词器模型配置和编译后的二进制文件。",
+            "flags": {
+              "all": "移除所有目标模型或二进制文件。",
+              "bin": "目标模型编译后的二进制文件 (.bin)。",
+              "force": "无需确认强制删除（非交互式时必需）。",
+              "help": "显示此子命令的帮助信息。",
+              "list": "列出当前存储在磁盘上的缓存分词器文件。",
+              "model": "目标模型配置文件 (.json 和 _config.json)。"
+            },
+            "usage": "用法：telocity config models [model_name] [options]"
+          },
+          "openrouter": {
+            "description": "列出或移除状态目录中存储的本地 OpenRouter 批次跟踪记录（不影响 OpenRouter 上的远程批次）。",
+            "flags": {
+              "all": "移除所有本地 OpenRouter 批次跟踪记录。",
+              "force": "无需确认强制删除（非交互式时必需）。",
+              "help": "显示此子命令的帮助信息。",
+              "list": "列出所有本地跟踪的 OpenRouter 批次提交。"
+            },
+            "usage": "用法：telocity config openrouter [batch.json|batch_id] [options]"
+          },
+          "reset": {
+            "description": "删除 config.json 和 locale.json，以便下次运行时重新生成全新默认值。",
+            "flags": {
+              "force": "无需确认强制删除（非交互式时必需）。",
+              "help": "显示此子命令的帮助信息。"
+            },
+            "usage": "用法：telocity config reset [options]"
+          },
+          "wipe": {
+            "description": "永久删除 Telocity 状态目录内的所有文件和文件夹，同时保留目录本身。仅限交互式 TTY；需要在提示符处输入 '{{ .Phrase }}'。",
+            "flags": { "help": "显示此子命令的帮助信息。" },
+            "usage": "用法：telocity config wipe [options]"
+          }
+        },
+        "subcommands": {
+          "edit": "在配置的文本编辑器中打开 config.json。",
+          "lang": "设置持久化的应用程序 UI 区域设置。",
+          "models": "列出或删除已下载的分词器模型/二进制文件。",
+          "openrouter": "列出或删除本地 OpenRouter 批次跟踪数据。",
+          "reset": "删除 config.json 和 locale.json 以恢复默认值。",
+          "wipe": "删除 Telocity 状态目录的所有内容（仅限交互式 TTY）。"
+        },
+        "subcommandsHeader": "子命令：",
+        "usage": "用法：telocity config <subcommand> [options]"
+      },
+      "json": {
+        "description": "结构化 JSON 翻译树多功能工具，用于查找缺失键、原地合并翻译，以及按大小拆分分层 JSON。不带参数运行以显示此帮助。",
+        "flags": { "help": "显示此命令的帮助信息。" },
+        "footer": "运行 `telocity json <subcommand> --help` 查看子命令选项。",
+        "subcommandHelp": {
+          "diff": {
+            "description": "查找存在于 <source.json> 但缺失于 <target.json> 的键，并将修剪后的树写入 [output.json]（默认：missing_strings.json）。",
+            "flags": { "help": "显示此子命令的帮助信息。" },
+            "usage": "用法：telocity json diff <source.json> <target.json> [output.json] [options]"
+          },
+          "merge": {
+            "description": "将 <translations.json> 中的本地化值深度合并到 <target.json>，并原子地原地重写 <target.json>。",
+            "flags": { "help": "显示此子命令的帮助信息。" },
+            "usage": "用法：telocity json merge <target.json> <translations.json> [options]"
+          },
+          "split": {
+            "description": "将分层 JSON 文件拆分为 <output_dir> 内大小受限的多个部分，同时保留嵌套对象路径。",
+            "flags": {
+              "help": "显示此子命令的帮助信息。",
+              "size": "每个拆分文件的最大大小（KB）（默认：20）。"
+            },
+            "usage": "用法：telocity json split <source.json> <output_dir> [options]"
+          }
+        },
+        "subcommands": {
+          "diff": "提取存在于源 JSON 但缺失于目标 JSON 的键。",
+          "merge": "将翻译 JSON 文件深度合并到目标 JSON 文件并原地保存。",
+          "split": "将分层 JSON 文件拆分为保留路径的大小受限部分。"
+        },
+        "subcommandsHeader": "子命令：",
+        "usage": "用法：telocity json <subcommand> [options]"
+      },
+      "oneshot": {
+        "description": "针对 LLM 执行单个一次性提示词。提示词可以是字面文本或文件路径。支持来自标准输入 (stdin)、文本文件、图像和音频的上下文。",
+        "flags": {
+          "apikey": "为请求提供 API 密钥。",
+          "audio": "用于音频上下文的音频文件路径。支持格式：mp3、mp4、mpeg、mpga、m4a、wav、webm。",
+          "chunksize": "用于截断输入文本的块大小。",
+          "effort": "覆盖当前预设中检测到的推理强度参数（none、minimal、low、medium、high、xhigh、max）。",
+          "file": "要作为上下文追加到提示词的文本文件路径。",
+          "help": "显示此命令的帮助信息。",
+          "image": "用于视觉上下文的图像路径。支持 glob 模式和冒号分隔的列表（例如，“img1.jpg:*.png”）。支持格式：png、jpg/jpeg、gif、webp。",
+          "model": "覆盖预设中指定的模型名称。",
+          "outfile": "保存 LLM 输出的路径，作为位置参数 [output_file] 的替代方式。",
+          "params": "选择模型参数预设（默认：{{ .DefaultModel }}）。",
+          "partial": "查找提示词预设并将输入文本截断到第一个行块。",
+          "pselector": "从配置模板中查找并使用提示词预设作为指令。",
+          "reason": "对支持该功能的预设切换推理模式（反转默认设置）。",
+          "sysprompt": "要使用的系统提示词或包含系统提示词的文件路径。覆盖预设的系统提示词。",
+          "url": "覆盖 API 端点 URL。"
+        },
+        "footer": "可用预设：\n{{ .ModelParamList }}",
+        "usage": "用法：telocity oneshot \"<prompt>\" [output_file] [options]"
+      },
+      "openrouter": {
+        "description": "OpenRouter 多功能工具，用于 API 密钥状态、OpenRouter Batch API 工作流和本地结果统计。不带参数运行以显示此帮助。",
+        "flags": { "help": "显示此命令的帮助信息。" },
+        "footer": "运行 `telocity openrouter <subcommand> --help` 查看子命令选项。",
+        "subcommandHelp": {
+          "cancel": {
+            "description": "请求取消正在运行的 OpenRouter 批次（已启用的组织支持 OpenAI 和 Google Vertex 批次作业）。",
+            "flags": {
+              "apikey": "要使用的 OpenRouter API 密钥。覆盖所有其他密钥配置。",
+              "help": "显示此子命令的帮助信息。",
+              "params": "用于查找 API 密钥回退项的预设配置键。"
+            },
+            "usage": "用法：telocity openrouter cancel <batch.json|batch_id> [options]"
+          },
+          "key": {
+            "description": "获取并显示 OpenRouter API 密钥限制、每日/每周/每月用量和剩余额度。",
+            "flags": {
+              "apikey": "要查询的 OpenRouter API 密钥。覆盖所有其他密钥配置。",
+              "help": "显示此子命令的帮助信息。",
+              "params": "用于查找 API 密钥回退项的预设配置键。"
+            },
+            "usage": "用法：telocity openrouter key [options]"
+          },
+          "list": {
+            "description": "按最新优先列出 OpenRouter 批次，并显示状态、provider、请求数和关联的本地文件名。",
+            "flags": {
+              "after": "游标批次 ID（上一页的 last_id），用于向前分页。",
+              "all": "自动分页遍历所有匹配的批次。",
+              "apikey": "要使用的 OpenRouter API 密钥。覆盖所有其他密钥配置。",
+              "help": "显示此子命令的帮助信息。",
+              "limit": "每页最大批次数（1-100，默认：20）。",
+              "params": "用于查找 API 密钥回退项的预设配置键。",
+              "status": "逗号分隔的状态过滤器（validating、in_progress、completed、failed、expired、cancelled）。"
+            },
+            "usage": "用法：telocity openrouter list [options]"
+          },
+          "prep": {
+            "description": "将现有 Telocity 请求 JSONL 文件（由 `batch translate` 或 `batch prompt` 编译）转换为 OpenRouter Batch API JSON 文件，具有流式安全键顺序（`requests` 在最后）和本地验证。",
+            "flags": {
+              "callback": "批次达到最终状态时通知的公开 HTTPS webhook URL。",
+              "endpoint": "覆盖批次端点（默认从 JSONL 推断）。",
+              "force": "如果目标 JSON 文件已存在，则覆盖它。",
+              "help": "显示此子命令的帮助信息。",
+              "model": "覆盖顶层批次模型 slug（默认从 JSONL 推断）。",
+              "nofallbacks": "将 provider.allow_fallbacks 设置为 false，使批次固定使用所选 provider。",
+              "params": "可选的预设键，用于加载默认 metadata.orBatch 设置。",
+              "provider": "用于 provider.only 的逗号分隔 OpenRouter provider slug（例如 “anthropic” 或 “google-vertex,google-ai-studio”）。"
+            },
+            "footer": "可用预设：\n{{ .ModelParamList }}",
+            "usage": "用法：telocity openrouter prep <source.jsonl> [target.json] [options]"
+          },
+          "remove": {
+            "description": "从 OpenRouter 删除已完成的批次及其存储的产物，并清理其本地跟踪记录。",
+            "flags": {
+              "apikey": "要使用的 OpenRouter API 密钥。覆盖所有其他密钥配置。",
+              "force": "无需确认提示直接删除（非交互式时必需）。",
+              "help": "显示此子命令的帮助信息。",
+              "params": "用于查找 API 密钥回退项的预设配置键。"
+            },
+            "usage": "用法：telocity openrouter remove <batch.json|batch_id> [options]"
+          },
+          "run": {
+            "description": "如果尚未发送，则提交 OpenRouter Batch JSON 文件；如果已经发送或给定批次 ID，则检查状态并检索分页结果，转换为 Telocity 兼容 JSONL（重新排序为输入 custom_id 顺序）。",
+            "flags": {
+              "apikey": "要使用的 OpenRouter API 密钥。覆盖所有其他密钥配置。",
+              "force": "如果目标结果 JSONL 文件已存在，则覆盖它。",
+              "help": "显示此子命令的帮助信息。",
+              "interval": "启用 --wait 时的轮询间隔（秒）（默认：60）。",
+              "params": "用于查找 API 密钥回退项的预设配置键。",
+              "resubmit": "即使此文件已有记录的提交，也强制提交新批次。",
+              "wait": "轮询直到批次达到最终状态，并自动下载结果。"
+            },
+            "usage": "用法：telocity openrouter run <batch.json|batch_id> [target.jsonl] [options]"
+          },
+          "stats": {
+            "description": "离线分析本地 OpenRouter 批次结果 JSONL 文件，并汇总请求、成本、token 明细、模型、provider 和失败情况。",
+            "flags": { "help": "显示此子命令的帮助信息。" },
+            "usage": "用法：telocity openrouter stats <results.jsonl> [options]"
+          }
+        },
+        "subcommands": {
+          "cancel": "请求取消正在运行的 OpenRouter 批次。",
+          "key": "显示 OpenRouter API 密钥限制、用量和剩余额度。",
+          "list": "列出 OpenRouter 批次及其状态。",
+          "prep": "将 Telocity JSONL 文件转换为 OpenRouter Batch API JSON 文件。",
+          "remove": "删除已完成的 OpenRouter 批次及其本地状态。",
+          "run": "提交 OpenRouter Batch JSON 文件，或如果已发送则检索结果。",
+          "stats": "汇总本地 OpenRouter 批次结果 JSONL 文件。"
+        },
+        "subcommandsHeader": "子命令：",
+        "usage": "用法：telocity openrouter <subcommand> [options]"
+      },
+      "reader": {
+        "description": "启动本地 HTTP Web 服务器，以分页、无干扰的浏览器阅读器阅读纯文本图书（未提供源文件时打开书库模式）。",
+        "flags": {
+          "help": "显示此命令的帮助信息。",
+          "port": "绑定本地 HTTP 阅读器服务器的 TCP 端口（默认：33636）。"
+        },
+        "usage": "用法：telocity reader [source_path] [options]"
+      },
+      "scripts": {
+        "description": "将自包含的独立产物打印到 stdout，用于 shell 设置、离线阅读或 AI 代理集成。重定向 stdout 以保存或 source 每个脚本的输出。",
+        "flags": { "help": "显示此命令的帮助信息。" },
+        "footer": "运行 `telocity scripts <subcommand> --help` 查看每个输出的详细信息。",
+        "subcommandHelp": {
+          "completions": {
+            "description": "生成并将 Bash 补全脚本打印到 stdout，涵盖每个命令、嵌套子命令、标志、区域设置、分词器以及当前配置的预设和模板。重定向到文件并从 shell 配置文件 source。",
+            "flags": { "help": "显示此子命令的帮助信息。" },
+            "usage": "用法：telocity scripts completions [options]"
+          },
+          "reader": {
+            "description": "将 Telocity 分页图书阅读器的自包含离线 HTML 文档打印到 stdout。将输出保存为 .html 文件并直接通过 file:// 打开，无需服务器。",
+            "flags": { "help": "显示此子命令的帮助信息。" },
+            "usage": "用法：telocity scripts reader [options]"
+          },
+          "skill": {
+            "description": "打印简明的 Markdown 使用指南 (AGENT_SKILL_MD)，记录 Telocity 的命令、标志、工作流和 AI 编码代理的注意事项。",
+            "flags": { "help": "显示此子命令的帮助信息。" },
+            "usage": "用法：telocity scripts skill [options]"
+          }
+        },
+        "subcommands": {
+          "completions": "打印所有命令、预设、模板和区域设置的 Bash 补全脚本。",
+          "reader": "打印用于 file:// 的独立离线 HTML 分页阅读器页面。",
+          "skill": "打印面向 AI 代理的简明 Markdown CLI 使用指南。"
+        },
+        "subcommandsHeader": "子命令：",
+        "usage": "用法：telocity scripts <subcommand> [options]"
+      },
+      "swe": {
+        "description": "运行自主 SWE 编码代理循环，支持原生工具调用（`bash`、`read`、`edit`、`write`、`fetch`）和工作区感知权限门控（`human`、`confirm` 和 `yolo` 模式）。",
+        "flags": {
+          "apikey": "为请求提供 API 密钥。",
+          "context": "上下文管理策略：full、truncate 或 compact（默认：{{ .ContextMode }}）。",
+          "contextwindow": "模型上下文窗口大小（token）（覆盖预设 metadata.contextWindow 和 SWE.contextWindow）。",
+          "costlimit": "停止前的最大成本限制；0 表示禁用（默认：{{ .CostLimit }}）。",
+          "cwd": "用于文件门控和执行 shell 命令的工作区及工作目录。",
+          "effort": "覆盖当前预设中检测到的推理强度参数（none、minimal、low、medium、high、xhigh、max）。",
+          "exitimmediately": "代理提交后立即退出，而不是提示后续任务。",
+          "file": "要作为任务上下文包含的文本文件路径。",
+          "help": "显示此命令的帮助信息。",
+          "image": "为此会话启用图像支持（覆盖未设置或为 false 的预设 metadata.imageSupport；在配置重新加载期间对本会话固定）。",
+          "mode": "代理交互模式：human（自动批准工作区内读取/编辑/写入和 fetch；bash 及工作区外文件会提示）、confirm（每个工具都提示）或 yolo（无提示）（默认：{{ .DefaultMode }}）。",
+          "model": "覆盖预设中指定的模型名称。",
+          "outfile": "保存代理轨迹 JSON 文件的路径。",
+          "params": "选择模型参数预设（默认：{{ .DefaultModel }}）。",
+          "prompt": "替换内置实例提示词模板（内联文本或文件路径；支持 {{ .Task }}、{{ .Cwd }}、{{ .TempDir }}、{{ .TimeoutSec }} 等）。使用 config.json 中的 SWE.extraInstructions / SWE.platformInstructions 进行追加。",
+          "reason": "对支持该功能的预设切换推理模式（反转默认设置）。",
+          "shell": "用于运行命令的 shell 可执行文件（例如 bash、sh、pwsh、powershell、cmd）。",
+          "steplimit": "最大 LLM 步骤数；0 表示禁用（默认：{{ .StepLimit }}）。",
+          "sysprompt": "替换内置系统提示词模板（内联文本或文件路径；支持 {{ .Task }}、{{ .Cwd }}、{{ .TempDir }}、{{ .TimeoutSec }} 等）。",
+          "timelimit": "最大挂钟时间（秒）；0 表示禁用（默认：{{ .TimeLimit }}）。",
+          "timeout": "每条命令的执行超时（秒）（默认：{{ .Timeout }}）。",
+          "url": "覆盖 API 端点 URL。",
+          "yolo": "--mode yolo 的简写（无需确认执行命令）。"
+        },
+        "footer": "可用预设：\n{{ .ModelParamList }}",
+        "usage": "用法：telocity swe [task_or_file] [options]"
+      },
+      "tokens": {
+        "description": "使用已下载的模型分词器，统计 JSONL 批次（请求或响应）或纯文本文件中的精确 token 数。自动检测 JSONL 与纯文本。",
+        "flags": {
+          "chunksize": "统计纯文本输入时每个块的行数（覆盖预设默认值）。",
+          "help": "显示此命令的帮助信息。",
+          "params": "要使用其分词器（及默认纯文本块大小）的模型预设（默认：{{ .DefaultModel }}）。",
+          "raw": "绕过 JSONL 自动检测，将输入作为按行边界的原始纯文本块进行计数。"
+        },
+        "footer": "\n可用分词器：\n{{ .TokenParamList }}",
+        "usage": "用法：telocity tokens <file> [options]"
+      },
+      "txt": {
+        "description": "纯文本和文件实用工具多功能集，用于测量行长、比较文本、合并目录、拆分大文件以及剥离/清理文本。不带参数运行以显示此帮助。",
+        "flags": { "help": "显示此命令的帮助信息。" },
+        "footer": "运行 `telocity txt <subcommand> --help` 查看子命令选项。",
+        "subcommandHelp": {
+          "avg": {
+            "description": "计算文件或管道 stdin 中每个非空行的平均字符数（字素）和字节数。",
+            "flags": { "help": "显示此子命令的帮助信息。" },
+            "usage": "用法：telocity txt avg [source_path] [options]"
+          },
+          "compare": {
+            "description": "比较两个纯文本或 Telocity JSONL 输出文件，并写入干净的纯文本并排（或交错）视图。默认剥离 JSONL 封装、Markdown 格式和多余空白。",
+            "flags": {
+              "align": "使用 Gale–Church 长度比对齐自动对齐不匹配的行数（1:1、1:2、2:1、1:0、0:1）。",
+              "cjkpad": "存在宽字符时使用全角表意空格填充左列（用于比例字体）。",
+              "force": "即使两个输入文件行数不同，也强制合并。",
+              "gap": "在配对段之间插入空行（或在交错模式下插入分隔线）。",
+              "help": "显示此子命令的帮助信息。",
+              "interleaved": "垂直堆叠源块和翻译块，而不是并排分栏。",
+              "keepmarkdown": "保留 Markdown 格式，而不是剥离为纯文本。",
+              "numbers": "为每个配对段添加行号前缀（对齐时显示源:目标范围）。",
+              "separator": "并排布局的列分隔符字符串。（默认：'{{ .Separator }}'）",
+              "width": "列宽（字符）：<N> 表示对称，<left>:<right> 表示非对称列。（默认：{{ .Width }}）"
+            },
+            "usage": "用法：telocity txt compare <file1> <file2> <target> [options]"
+          },
+          "merge": {
+            "description": "递归查找并合并源目录中的文本文件。支持通过标志或 .mginclude/.mgignore 文件进行 glob 过滤。",
+            "flags": {
+              "exclude": "要排除的 glob 模式（冒号分隔，例如 “tests/**:node_modules/**”）或包含模式的文件路径。",
+              "extension": "要查找的文件扩展名（必需）。",
+              "help": "显示此子命令的帮助信息。",
+              "include": "要包含的 glob 模式（冒号分隔，例如 “src/**:libs/**”）或包含模式的文件路径。",
+              "noignore": "不读取或应用本地 .mgignore 文件中的规则。",
+              "stripcomments": "合并时剥离已识别源文件中的代码注释。"
+            },
+            "usage": "用法：telocity txt merge <source_directory> [target_directory] [options]"
+          },
+          "split": {
+            "description": "将大文本文件拆分为较小的部分而不中断行。如果省略目标目录，则自动创建子文件夹。",
+            "flags": {
+              "help": "显示此子命令的帮助信息。",
+              "size": "每个部分的最大大小（兆字节）（默认：{{ .Size }}）。"
+            },
+            "usage": "用法：telocity txt split <source_path> [target_directory] [options]"
+          },
+          "strip": {
+            "description": "剥离或提取指定分隔符之间的内容，移除代码注释或 Markdown，并规范化换行符。使用 '-' 读取 stdin，省略目标时写入 stdout。",
+            "flags": {
+              "brainrot": "将段落间距规范化为双换行。",
+              "compress": "压缩并移除输出中的连续空行。",
+              "enddelimiter": "结束分隔符。",
+              "extracttag": "提取分隔符之间的内容，而不是将其移除。",
+              "help": "显示此子命令的帮助信息。",
+              "lang": "用于 --stripcomments 的语言或文件扩展名提示（无 shebang 的 stdin 必需）。",
+              "params": "使用预设中的起始/结束分隔符。",
+              "startdelimiter": "起始分隔符。",
+              "stripcomments": "从已识别的源代码中剥离代码注释（从文件扩展名或 shebang 自动检测，或通过 --lang 指定）。",
+              "unformat": "移除基本 Markdown 格式（粗体/斜体）。"
+            },
+            "footer": "带标签的可用预设：\n{{ .ReasoningTagParamList }}",
+            "usage": "用法：telocity txt strip [source_path] [target_path] [options]"
+          }
+        },
+        "subcommands": {
+          "avg": "计算每个非空行的平均字素数和字节数。",
+          "compare": "并排或交错比较两个纯文本或 JSONL 文件。",
+          "merge": "按扩展名递归合并目录中的文本文件。",
+          "split": "按大小将大文本文件拆分为行对齐的部分。",
+          "strip": "剥离/提取分隔符、注释、Markdown 或多余空行。"
+        },
+        "subcommandsHeader": "子命令：",
+        "usage": "用法：telocity txt <subcommand> [options]"
+      }
+    },
+    "generic": {
+      "commandDescriptions": {
+        "batch": "编译、运行、检查、重试、合并和导出 JSONL 批处理工作流。",
+        "chat": "启动或恢复带 JSONL 日志的交互式聊天会话。",
+        "config": "管理配置、区域设置、分词器缓存、OpenRouter 状态和状态目录。",
+        "help": "显示通用帮助，或特定命令/子命令的帮助。",
+        "json": "对比、合并和拆分结构化 JSON 翻译文件。",
+        "oneshot": "执行单个提示词，可选文件、stdin、图像或音频上下文。",
+        "openrouter": "OpenRouter 多功能工具：API 密钥限制、Batch API 工作流和本地结果统计。",
+        "reader": "启动本地 Web 服务器以分页阅读图书。",
+        "scripts": "将独立输出打印到 stdout（Bash 补全、离线 HTML 阅读器或 AI 代理指南）。",
+        "swe": "使用原生工具运行自主 SWE 编码代理。",
+        "tokens": "统计 JSONL 批次或纯文本文件中的精确 token 数（自动检测）。",
+        "txt": "纯文本和文件实用工具（avg、compare、merge、split、strip）。"
+      },
+      "commandHeader": "命令：",
+      "flags": { "version": "显示应用程序版本。" },
+      "footer": "有关任何命令的更多信息，请使用 `telocity <command> --help` 或 `telocity help <command> [subcommand]`。",
+      "globalOptionsHeader": "全局选项：",
+      "header": "telocity：用于使用 LLM 批量处理文本的工具。",
+      "usage": "用法：telocity <command> [options]"
+    },
+    "optionsHeader": "选项"
+  },
+  "languages": {
+    "_LLM_INSTRUCTIONS_ALIASES": "生成别名的规则：\n对于每个语言条目，扩展 'aliases' 数组，加入目标语言用户可能输入的全面小写搜索词列表。包括：\n1. 代码：标准 2 字母和 3 字母 ISO 代码（例如 'ja'、'jpn'、'fr'、'fra'）。\n2. 名称：英语、其原生文字（例如 '日本語'、'Español'）以及目标翻译语言中的语言名称（例如 '法语'）。\n3. 地区：目标翻译语言中的基础国家或地区名称（例如 '法国'、'西班牙'、'spain'）。\n4. 输入与文字：对于非拉丁文字，包括标准罗马化形式和键盘 IME 输入字符串（例如拼音 'xibanyayu'、'zhongwen'；平假名/罗马字 'にほんご'、'nihongo'）。对于拉丁文字，包括去重音变体（例如 'espanol'、'francais'）。\n5. 替代名称：常见替代命名约定或地区方言（例如 'mandarin'、'castellano'）。\n确保所有值均为小写、唯一、严格相关，并在目标语言语境中符合语言事实。避免跨语言污染和音译错误（例如不要把 Tagalog 翻译成“他ガログ”）。",
+    "ARABIC": {
+      "aliases": [
+        "al-arabiyyah",
+        "alabo",
+        "alabowen",
+        "alaboyu",
+        "ar",
+        "ara",
+        "arab",
+        "arabia",
+        "arabic",
+        "egypt",
+        "العربية",
+        "埃及",
+        "沙特",
+        "沙特阿拉伯",
+        "阿拉伯",
+        "阿拉伯文",
+        "阿拉伯语",
+        "阿语"
+      ],
+      "name": "阿拉伯语"
+    },
+    "BENGALI": {
+      "aliases": [
+        "bangla",
+        "bangladesh",
+        "bangladeshi",
+        "ben",
+        "bengal",
+        "bengali",
+        "bn",
+        "mengjiala",
+        "mengjialaguo",
+        "mengjialawen",
+        "mengjialayu",
+        "বাংলা",
+        "孟加拉",
+        "孟加拉国",
+        "孟加拉文",
+        "孟加拉语"
+      ],
+      "name": "孟加拉语"
+    },
+    "BURMESE": {
+      "aliases": [
+        "bamar",
+        "bur",
+        "burma",
+        "burmese",
+        "miandian",
+        "miandianwen",
+        "miandianyu",
+        "my",
+        "mya",
+        "myanmar",
+        "myanmasa",
+        "မြန်မာ",
+        "မြန်မာစာ",
+        "缅甸",
+        "缅甸文",
+        "缅甸语"
+      ],
+      "name": "缅甸语"
+    },
+    "CANTONESE": {
+      "aliases": [
+        "canton",
+        "cantonese",
+        "guangdong",
+        "guangdonghua",
+        "guangfuhua",
+        "guangzhou",
+        "gwongdungwa",
+        "yue",
+        "yueyu",
+        "yuèyǔ",
+        "zh-yue",
+        "广东",
+        "广东话",
+        "广州",
+        "广府话",
+        "廣州",
+        "廣東",
+        "廣東話",
+        "粤语",
+        "粵語"
+      ],
+      "name": "粤语"
+    },
+    "CHINESE": {
+      "aliases": [
+        "chi",
+        "china",
+        "chinese",
+        "cn",
+        "guoyu",
+        "hanyu",
+        "huayu",
+        "mandarin",
+        "mandarin chinese",
+        "putonghua",
+        "zh",
+        "zho",
+        "zhongguo",
+        "zhongguohua",
+        "zhongwen",
+        "中国",
+        "中國",
+        "中文",
+        "中文语言",
+        "华文",
+        "华语",
+        "普通話",
+        "普通话",
+        "汉语",
+        "漢語",
+        "華文",
+        "華語"
+      ],
+      "name": "中文"
+    },
+    "CZECH": {
+      "aliases": [
+        "ces",
+        "cesky",
+        "česky",
+        "cestina",
+        "čeština",
+        "cs",
+        "cz",
+        "cze",
+        "czech",
+        "czech republic",
+        "czechia",
+        "jieke",
+        "jieke gongheguo",
+        "jiekewen",
+        "jiekeyu",
+        "捷克",
+        "捷克共和国",
+        "捷克文",
+        "捷克语"
+      ],
+      "name": "捷克语"
+    },
+    "DETECTED": {
+      "aliases": [
+        "auto",
+        "auto detect",
+        "auto-detect",
+        "autodetect",
+        "detect",
+        "detected",
+        "jianse",
+        "lang",
+        "orig",
+        "original",
+        "source",
+        "sourcelang",
+        "src",
+        "yuanyuyan",
+        "zidong",
+        "zidongjiance",
+        "zidongshibie",
+        "原始",
+        "原文",
+        "检测",
+        "源语言",
+        "自动",
+        "自动检测",
+        "自动识别",
+        "输入语言"
+      ],
+      "name": "源语言"
+    },
+    "DUTCH": {
+      "aliases": [
+        "belgium",
+        "dut",
+        "dutch",
+        "flemish",
+        "helan",
+        "helanwen",
+        "helanyu",
+        "holland",
+        "nederlands",
+        "netherlands",
+        "nl",
+        "nld",
+        "vlaams",
+        "荷兰",
+        "荷兰文",
+        "荷兰语",
+        "荷语"
+      ],
+      "name": "荷兰语"
+    },
+    "ENGLISH": {
+      "aliases": [
+        "america",
+        "american english",
+        "britain",
+        "british english",
+        "en",
+        "eng",
+        "english",
+        "meiguo",
+        "uk",
+        "united kingdom",
+        "united states",
+        "us",
+        "usa",
+        "yingguo",
+        "yingwen",
+        "yingyu",
+        "美国",
+        "英国",
+        "英文",
+        "英语"
+      ],
+      "name": "英语"
+    },
+    "FILIPINO": {
+      "aliases": [
+        "feilvbin",
+        "feilvbinwen",
+        "feilvbinyu",
+        "fil",
+        "filipino",
+        "ph",
+        "philippines",
+        "pilipinas",
+        "pilipino",
+        "tagalog",
+        "tagaluyu",
+        "tgl",
+        "tl",
+        "他加禄语",
+        "菲律宾",
+        "菲律宾文",
+        "菲律宾语"
+      ],
+      "name": "菲律宾语"
+    },
+    "FRENCH": {
+      "aliases": [
+        "faguo",
+        "fawen",
+        "fayu",
+        "fr",
+        "fra",
+        "francais",
+        "français",
+        "france",
+        "francophone",
+        "fre",
+        "french",
+        "法国",
+        "法国语",
+        "法文",
+        "法语"
+      ],
+      "name": "法语"
+    },
+    "GERMAN": {
+      "aliases": [
+        "aodili",
+        "austria",
+        "de",
+        "deguo",
+        "deu",
+        "deutsch",
+        "deutschland",
+        "dewen",
+        "deyu",
+        "ger",
+        "german",
+        "germany",
+        "ruishi",
+        "switzerland",
+        "奥地利",
+        "奥地利德语",
+        "德国",
+        "德文",
+        "德语",
+        "瑞士",
+        "瑞士德语"
+      ],
+      "name": "德语"
+    },
+    "GUJARATI": {
+      "aliases": [
+        "gu",
+        "guj",
+        "gujarat",
+        "gujarati",
+        "gujilate",
+        "gujilatebang",
+        "gujilatewen",
+        "gujilateyu",
+        "ગુજરાતી",
+        "古吉拉特",
+        "古吉拉特文",
+        "古吉拉特语",
+        "古吉拉特邦"
+      ],
+      "name": "古吉拉特语"
+    },
+    "HEBREW": {
+      "aliases": [
+        "he",
+        "heb",
+        "hebrew",
+        "israel",
+        "ivrit",
+        "iw",
+        "xibola iwen",
+        "xibolai",
+        "xibolaiyu",
+        "yiselie",
+        "עברית",
+        "以色列",
+        "希伯来",
+        "希伯来文",
+        "希伯来语"
+      ],
+      "name": "希伯来语"
+    },
+    "HINDI": {
+      "aliases": [
+        "hi",
+        "hin",
+        "hindi",
+        "hindustani",
+        "yindi",
+        "yindiwen",
+        "yindiyu",
+        "yindusitanyu",
+        "हिंदी",
+        "हिन्दी",
+        "印地",
+        "印地文",
+        "印地语",
+        "印度斯坦语"
+      ],
+      "name": "印地语"
+    },
+    "INDONESIAN": {
+      "aliases": [
+        "bahasa indonesia",
+        "id",
+        "ind",
+        "indo",
+        "indonesia",
+        "indonesian",
+        "yindunixiya",
+        "yindunixiyayu",
+        "yinni",
+        "yinniyu",
+        "印尼",
+        "印尼文",
+        "印尼语",
+        "印度尼西亚",
+        "印度尼西亚语"
+      ],
+      "name": "印度尼西亚语"
+    },
+    "ITALIAN": {
+      "aliases": [
+        "it",
+        "ita",
+        "italia",
+        "italian",
+        "italiano",
+        "italy",
+        "yidali",
+        "yidaliwen",
+        "yidaliyu",
+        "yiyu",
+        "意大利",
+        "意大利文",
+        "意大利语",
+        "意语"
+      ],
+      "name": "意大利语"
+    },
+    "JAPANESE": {
+      "aliases": [
+        "ja",
+        "japan",
+        "japanese",
+        "jp",
+        "jpn",
+        "nihon",
+        "nihongo",
+        "nippon",
+        "riben",
+        "ribenyu",
+        "riwen",
+        "riyu",
+        "にっぽんご",
+        "にほんご",
+        "日文",
+        "日本",
+        "日本語",
+        "日本语",
+        "日语"
+      ],
+      "name": "日语"
+    },
+    "KAZAKH": {
+      "aliases": [
+        "hasake",
+        "hasakesitan",
+        "hasakewen",
+        "hasakeyu",
+        "kaz",
+        "kazakh",
+        "kazakhstan",
+        "kk",
+        "qazaq",
+        "qazaqsha",
+        "қазақ",
+        "қазақша",
+        "哈萨克",
+        "哈萨克文",
+        "哈萨克斯坦",
+        "哈萨克语"
+      ],
+      "name": "哈萨克语"
+    },
+    "KHMER": {
+      "aliases": [
+        "cambodia",
+        "cambodian",
+        "gaomian",
+        "gaomianyu",
+        "jianpuzhai",
+        "jianpuzhaiyu",
+        "jianyu",
+        "khm",
+        "khmer",
+        "km",
+        "ខ្មែរ",
+        "ភាសាខ្មែរ",
+        "柬埔寨",
+        "柬埔寨语",
+        "柬语",
+        "高棉",
+        "高棉文",
+        "高棉语"
+      ],
+      "name": "高棉语"
+    },
+    "KOREAN": {
+      "aliases": [
+        "chaoxian",
+        "chaoxianwen",
+        "chaoxianyu",
+        "hangugo",
+        "hangul",
+        "hanguo",
+        "hanguoyu",
+        "hanwen",
+        "ko",
+        "kor",
+        "korea",
+        "korean",
+        "kr",
+        "north korea",
+        "south korea",
+        "조선말",
+        "한국어",
+        "朝鲜",
+        "朝鲜文",
+        "朝鲜语",
+        "韩国",
+        "韩文",
+        "韩语"
+      ],
+      "name": "韩语"
+    },
+    "MALAY": {
+      "aliases": [
+        "bahasa malaysia",
+        "bahasa melayu",
+        "brunei",
+        "malai",
+        "malaiwen",
+        "malaixiya",
+        "malaiyu",
+        "malay",
+        "malaysia",
+        "may",
+        "ms",
+        "msa",
+        "wenlai",
+        "文莱",
+        "马来",
+        "马来亚",
+        "马来文",
+        "马来西亚",
+        "马来语"
+      ],
+      "name": "马来语"
+    },
+    "MARATHI": {
+      "aliases": [
+        "mahalashtela",
+        "maharashtra",
+        "maharashtra state",
+        "maladi",
+        "maladiwen",
+        "maladiyu",
+        "mar",
+        "marathi",
+        "mr",
+        "मराठी",
+        "马哈拉施特拉",
+        "马哈拉施特拉邦",
+        "马拉地",
+        "马拉地文",
+        "马拉地语"
+      ],
+      "name": "马拉地语"
+    },
+    "MONGOLIAN": {
+      "aliases": [
+        "menggu",
+        "mengguguo",
+        "mengguwen",
+        "mengguyu",
+        "mn",
+        "mon",
+        "mongol",
+        "mongolia",
+        "mongolian",
+        "монгол",
+        "монгол хэл",
+        "蒙古",
+        "蒙古国",
+        "蒙古文",
+        "蒙古语"
+      ],
+      "name": "蒙古语"
+    },
+    "PERSIAN": {
+      "aliases": [
+        "afghanistan",
+        "bosi",
+        "bosiwen",
+        "bosiyu",
+        "daliyu",
+        "dari",
+        "fa",
+        "faerxiyu",
+        "farsi",
+        "fas",
+        "iran",
+        "per",
+        "persia",
+        "persian",
+        "tajik",
+        "tajikeyu",
+        "tajikistan",
+        "yilang",
+        "فارسی",
+        "伊朗",
+        "塔吉克语",
+        "法尔西语",
+        "波斯",
+        "波斯文",
+        "波斯语",
+        "达里语"
+      ],
+      "name": "波斯语"
+    },
+    "POLISH": {
+      "aliases": [
+        "bolan",
+        "bolanwen",
+        "bolanyu",
+        "pl",
+        "pol",
+        "poland",
+        "polish",
+        "polski",
+        "polszczyzna",
+        "波兰",
+        "波兰文",
+        "波兰语"
+      ],
+      "name": "波兰语"
+    },
+    "PORTUGUESE": {
+      "aliases": [
+        "baxi",
+        "baxiputaoyayu",
+        "brasil",
+        "brazil",
+        "por",
+        "port",
+        "portugal",
+        "portugues",
+        "português",
+        "portuguese",
+        "pt",
+        "putaoya",
+        "putaoya wen",
+        "putaoyayu",
+        "puyu",
+        "巴西",
+        "巴西葡萄牙语",
+        "葡萄牙",
+        "葡萄牙文",
+        "葡萄牙语",
+        "葡语"
+      ],
+      "name": "葡萄牙语"
+    },
+    "RUSSIAN": {
+      "aliases": [
+        "eluosi",
+        "eluosiyu",
+        "ewen",
+        "eyu",
+        "ru",
+        "rus",
+        "russia",
+        "russian",
+        "russkiy",
+        "русский",
+        "русский язык",
+        "俄文",
+        "俄罗斯",
+        "俄罗斯语",
+        "俄语"
+      ],
+      "name": "俄语"
+    },
+    "SIMPLIFIED_CHINESE": {
+      "aliases": [
+        "dalu",
+        "hans",
+        "jianhuazi",
+        "jianti",
+        "jiantizhongwen",
+        "jiantizi",
+        "sc",
+        "simplified chinese",
+        "xinjiapo",
+        "zh-cn",
+        "zh-hans",
+        "zhongguodalu",
+        "中国大陆",
+        "大陆",
+        "大陆简体",
+        "新加坡简体",
+        "简体",
+        "简体中文",
+        "简体字",
+        "简化字"
+      ],
+      "name": "简体中文"
+    },
+    "SPANISH": {
+      "aliases": [
+        "castellano",
+        "es",
+        "espana",
+        "españa",
+        "espanol",
+        "español",
+        "lamei",
+        "latam",
+        "mexico",
+        "moxige",
+        "spa",
+        "spain",
+        "spanish",
+        "xibanya",
+        "xibanyawen",
+        "xibanyayu",
+        "xiyu",
+        "拉丁美洲",
+        "拉美",
+        "西班牙",
+        "西班牙文",
+        "西班牙语",
+        "西语",
+        "墨西哥"
+      ],
+      "name": "西班牙语"
+    },
+    "TAMIL": {
+      "aliases": [
+        "singapore tamil",
+        "sri lanka tamil",
+        "ta",
+        "taimeeryu",
+        "taimeier",
+        "taimeiernade",
+        "taimeierwen",
+        "tam",
+        "tamil",
+        "தமிழ்",
+        "斯里兰卡泰米尔语",
+        "新加坡泰米尔语",
+        "泰米尔",
+        "泰米尔文",
+        "泰米尔纳德",
+        "泰米尔纳德邦",
+        "泰米尔语"
+      ],
+      "name": "泰米尔语"
+    },
+    "TELUGU": {
+      "aliases": [
+        "andela",
+        "andhra",
+        "andhra pradesh",
+        "tailugu",
+        "tailuguwen",
+        "tailuguyu",
+        "te",
+        "tel",
+        "telangana",
+        "telugu",
+        "telungana",
+        "తెలుగు",
+        "安得拉",
+        "安得拉邦",
+        "泰卢固",
+        "泰卢固文",
+        "泰卢固语",
+        "特伦甘纳",
+        "特伦甘纳邦"
+      ],
+      "name": "泰卢固语"
+    },
+    "THAI": {
+      "aliases": [
+        "phasa thai",
+        "taiguo",
+        "taiwen",
+        "taiyu",
+        "th",
+        "tha",
+        "thai",
+        "thailand",
+        "ภาษาไทย",
+        "泰国",
+        "泰文",
+        "泰语"
+      ],
+      "name": "泰语"
+    },
+    "TIBETAN": {
+      "aliases": [
+        "bo",
+        "bod",
+        "bod-skad",
+        "tib",
+        "tibet",
+        "tibetan",
+        "xizang",
+        "zangwen",
+        "zangyu",
+        "བོད་སྐད་",
+        "藏文",
+        "藏语",
+        "西藏",
+        "西藏语"
+      ],
+      "name": "藏语"
+    },
+    "TRADITIONAL_CHINESE": {
+      "aliases": [
+        "fanti",
+        "fantizhongwen",
+        "fantizi",
+        "hant",
+        "hong kong",
+        "taiwan",
+        "taiwanese mandarin",
+        "tc",
+        "traditional chinese",
+        "zh-hant",
+        "zh-hk",
+        "zh-tw",
+        "zhengti",
+        "台湾",
+        "台灣",
+        "正体中文",
+        "正體中文",
+        "澳門",
+        "澳门",
+        "繁体",
+        "繁体中文",
+        "繁体字",
+        "繁體",
+        "繁體中文",
+        "繁體字",
+        "臺灣",
+        "香港"
+      ],
+      "name": "繁体中文"
+    },
+    "TURKISH": {
+      "aliases": [
+        "tr",
+        "tuerq iwen",
+        "tuerqi",
+        "tuerqiyu",
+        "tur",
+        "turkce",
+        "türkçe",
+        "turkey",
+        "turkish",
+        "turkiye",
+        "türkiye",
+        "土耳其",
+        "土耳其文",
+        "土耳其语"
+      ],
+      "name": "土耳其语"
+    },
+    "UKRAINIAN": {
+      "aliases": [
+        "ua",
+        "uk",
+        "ukr",
+        "ukraine",
+        "ukrainian",
+        "ukrayinska",
+        "wukelan",
+        "wukelanwen",
+        "wukelanyu",
+        "українська",
+        "українська мова",
+        "乌克兰",
+        "乌克兰文",
+        "乌克兰语"
+      ],
+      "name": "乌克兰语"
+    },
+    "URDU": {
+      "aliases": [
+        "bajisitan",
+        "indian urdu",
+        "pakistan",
+        "pakistani urdu",
+        "ur",
+        "urd",
+        "urdu",
+        "wuerdu",
+        "wuerduwen",
+        "wuerduyu",
+        "اردو",
+        "乌尔都",
+        "乌尔都文",
+        "乌尔都语",
+        "印度乌尔都语",
+        "巴基斯坦",
+        "巴基斯坦乌尔都语"
+      ],
+      "name": "乌尔都语"
+    },
+    "UYGHUR": {
+      "aliases": [
+        "ug",
+        "uig",
+        "uighur",
+        "uyghur",
+        "weiwuer",
+        "weiwuerwen",
+        "weiwueryu",
+        "xinjiang",
+        "ئۇيغۇر",
+        "ئۇيغۇرچە",
+        "新疆",
+        "新疆维吾尔",
+        "维吾尔",
+        "维吾尔文",
+        "维吾尔语"
+      ],
+      "name": "维吾尔语"
+    },
+    "VIETNAMESE": {
+      "aliases": [
+        "tieng viet",
+        "tiếng việt",
+        "vi",
+        "vie",
+        "vietnam",
+        "vietnamese",
+        "vn",
+        "yuenan",
+        "yuenanwen",
+        "yuenanyu",
+        "越南",
+        "越南文",
+        "越南语"
+      ],
+      "name": "越南语"
+    }
+  },
+  "m": {
+    "c": {
+      "avg": {
+        "averageBytesPerLine": "每个非空行的平均字节数：{{ .AvgBytes }}",
+        "averageCharsPerLine": "每个非空行的平均字符数（字素）：{{ .AvgChars }}"
+      },
+      "br": {
+        "exportedSuccessfully": "已成功导出到 '{{ .TargetPath }}'。",
+        "statusFailed": "失败",
+        "statusFailuresSection": "失败请求",
+        "statusHeader": "=== 批次状态：{{ .FileName }} ===",
+        "statusMalformed": "格式错误",
+        "statusMoreFailures": "……还有 {{ .Count }} 个失败。",
+        "statusPending": "待处理",
+        "statusSucceeded": "成功",
+        "statusTotal": "请求总数"
+      },
+      "cfg": {
+        "cachedModelsHeader": "缓存的分词器文件",
+        "cfgDeletedSuccessfully": "配置文件已成功删除。",
+        "filesToDelete": "将删除以下文件：",
+        "localeSuccessfullyChanged": "区域设置已成功更改为 {{ .Locale }}。",
+        "modelFilesDeletedSuccessfully": "所有目标文件已成功删除。",
+        "noFilesToDelete": "未找到要删除的文件。",
+        "noModelsCached": "未找到缓存的分词器文件。",
+        "noOrBatchStateFound": "未找到本地 OpenRouter 批次跟踪文件。",
+        "orBatchStateDeleted": "已删除 {{ .Count }} 条本地 OpenRouter 批次跟踪记录。",
+        "orBatchStateHeader": "本地 OpenRouter 批次跟踪记录",
+        "wipeAlreadyEmpty": "Telocity 状态目录已为空。",
+        "wipeConfirmPrompt": "请准确输入 '{{ .Phrase }}' 以永久删除上面列出的所有内容：",
+        "wipeSuccess": "已从 '{{ .StateDir }}' 清除 {{ .Count }} 个项目（状态目录已保留）。",
+        "wipeWarningHeader": "警告：这将永久删除 '{{ .StateDir }}' 内的所有内容："
+      },
+      "chat": {
+        "currentSystemPromptLabel": "当前系统提示词：",
+        "emptyHistory": "（聊天日志中还没有消息。）",
+        "exportedSuccessfully": "已将聊天日志导出到 '{{ .TargetPath }}'。",
+        "hasImageTag": "[图像：{{ .Count }}]",
+        "hasReasoningTag": "[推理]",
+        "imageAttached": "已附加图像 '{{ .Source }}'（{{ .Mime }}，{{ .Size }}）。已为下一条消息排队 {{ .Pending }} 张图像。",
+        "imagesCleared": "已清除 {{ .Count }} 张排队图像。",
+        "imagesDisabledHint": "注意：当前预设未设置 metadata.imageSupport=true；提交消息时仍会发送图像。",
+        "imagesListHeader": "下一条消息的排队图像：",
+        "logFileInfo": "聊天日志：{{ .Path }}",
+        "newChatBanner": "已开始新聊天。输入消息（/sp 设置系统提示词，/h 查看命令，/m 多行输入，/q 退出）",
+        "noImagesQueued": "下一条消息没有排队的图像。使用 /img <path|url> 附加图像。",
+        "noneLabel": "无",
+        "resumedChatBanner": "已恢复聊天（{{ .Count }} 条消息，预设：{{ .Preset }}，系统提示词：{{ .SystemPrompt }}）。（/h 查看命令，/q 退出）",
+        "resumedFromSnapshotOnly": "警告：预设 '{{ .Preset }}' 已不在 config.json 中；正在从保存的聊天日志设置恢复。",
+        "runtimeStatus": "预设：{{ .Preset }}（{{ .Variant }}，模型：{{ .Model }}）\n推理：{{ .Reasoning }} | 强度：{{ .Effort }} | 图像：{{ .Images }}\n系统提示词：{{ .SystemPrompt }} | 消息：{{ .Messages }} | Token：{{ .Tokens }} | 成本：${{ .Cost }}\n日志：{{ .LogPath }}",
+        "savedLog": "已将聊天日志保存到 '{{ .LogPath }}'",
+        "sessionSummary": "聊天结束 — 轮次：{{ .Turns }}，消息：{{ .Messages }}，Token：{{ .Tokens }}，成本：${{ .Cost }}",
+        "setLabel": "已设置",
+        "slashHelp": "可用聊天命令：\n  /sp [text|file|clear] 查看、设置或清除系统提示词\n  /img [path|url|clear] 为下一条消息排队本地或远程图像（省略时列出）\n  /m                    进入多行消息输入\n  /r [on|off]           切换推理开/关（切换预设变体并重新加载配置）\n  /e [level|reset]      查看或设置推理强度（none、minimal、low、medium、high、xhigh、max）\n  /reload               从磁盘重新加载 config.json 到活动会话\n  /status               显示当前预设、推理、强度和会话统计\n  /history              打印聊天日志中存储的消息\n  /q                    退出聊天并保存日志\n  /h                    显示此帮助",
+        "systemPromptCleared": "系统提示词已清除。",
+        "systemPromptEmpty": "当前未设置系统提示词。",
+        "systemPromptPrompt": "输入系统提示词（Enter 保留/取消，/m 多行输入，'clear' 移除）：",
+        "systemPromptUnchanged": "系统提示词未更改。",
+        "systemPromptUpdated": "系统提示词已更新。",
+        "turnInterrupted": "已中断。返回提示符。"
+      },
+      "cm": {
+        "success": "已成功将 {{ .Lines }} 个行段生成并排文本到 -> {{ .Target }}"
+      },
+      "jd": {
+        "fullyAligned": "两个 JSON 结构完全对齐。未发现缺失键。",
+        "mergedSuccess": "已成功将翻译键从 '{{ .TranslationFile }}' 合并到 '{{ .TargetFile }}'。",
+        "partCreated": "已创建第 {{ .PartNumber }} 部分：{{ .PartPath }}",
+        "savedSuccess": "已成功将缺失键输出保存到 '{{ .OutputPath }}'。",
+        "splitSuccess": "已成功将 JSON 文件拆分为 {{ .Count }} 个部分。"
+      },
+      "models": {
+        "completion": "旧版 v1/completions 预设。编辑配置文件以自定义。",
+        "dual": "混合 Instruct/推理预设（通过 -r 切换）。",
+        "effort": "支持 effort 参数的推理预设。",
+        "fallback": "适用于任何 OpenAI 兼容 API 的通用预设。",
+        "genericprep": "将提示词前置到用户文本的通用预设。",
+        "genericsys": "使用系统提示词的通用预设。",
+        "instruct": "基于 instruct 的标准预设。",
+        "noHelp": "此预设没有可用的帮助文本。",
+        "reasoning": "专用推理预设。"
+      },
+      "or": {
+        "audioCompletionTokens": "  - 音频（补全）",
+        "audioPromptTokens": "  - 音频（提示）",
+        "batchBase64ImageWarning": "警告：检测到内联 base64 data-URI 图像。OpenRouter Batch API 仅对白名单账户和受支持的 provider 允许内联 base64 图像。",
+        "batchCallbackUrl": "回调 URL",
+        "batchCancelAcceptedHeader": "已请求取消 OpenRouter 批次",
+        "batchCancelAsyncNote": "注意：在上游 provider 确认取消之前，状态保持为 'in_progress'。重新运行 `telocity openrouter run` 检查最终状态。",
+        "batchCreatedAt": "创建时间",
+        "batchDeleteConfirmPrompt": "确定要永久删除 OpenRouter 批次 '{{ .BatchId }}' 及其存储的产物吗？",
+        "batchDeletedHeader": "OpenRouter 批次已删除",
+        "batchDownloadingProgress": "正在下载 OpenRouter 批次结果……已获取 {{ .Count }} 行",
+        "batchDroppedProviderKeys": "警告：已丢弃 OpenRouter Batch API 不支持的仅同步 provider 路由键：{{ .Keys }}",
+        "batchEmbeddingsDroppedProvider": "警告：已丢弃提升的 provider 配置，因为 /v1/embeddings 批次不接受 'provider'。",
+        "batchEndedNoResultsHeader": "OpenRouter 批次结束但没有结果",
+        "batchEndpoint": "端点",
+        "batchError": "错误",
+        "batchExpiresAt": "过期时间",
+        "batchId": "批次 ID",
+        "batchInProgressHeader": "OpenRouter 批次状态",
+        "batchListEmpty": "未找到 OpenRouter 批次。",
+        "batchListHasMore": "还有更多批次。传递 `--after {{ .LastId }}` 或 `--all` 获取更多页面。",
+        "batchListHeader": "OpenRouter 批次",
+        "batchMissingResultsWarning": "警告：{{ .Count }} 个已提交请求没有来自 OpenRouter 的结果条目。已原地写入合成错误行，以便 `telocity batch retry` 可以重试它们。",
+        "batchModel": "模型",
+        "batchOpenRouterDeletion": "OpenRouter 产物",
+        "batchPollingStatus": "批次 {{ .BatchId }}：{{ .Status }}……",
+        "batchPollInterrupted": "轮询被用户中断。批次仍在 OpenRouter 上运行；稍后重新运行 `telocity openrouter run` 以检索结果。",
+        "batchPreparedHeader": "OpenRouter 批次文件已就绪",
+        "batchProvider": "Provider",
+        "batchRequests": "请求数",
+        "batchRetrievedHeader": "已检索 OpenRouter 批次结果",
+        "batchRetrieveHint": "批次已存储在 OpenRouter 上。稍后重新运行 `telocity openrouter run {{ .Source }}` 检查状态或下载结果。",
+        "batchSize": "负载大小",
+        "batchSourceFile": "源文件",
+        "batchStatsHeader": "=== OpenRouter 批次统计：{{ .FileName }} ===",
+        "batchStatus": "状态",
+        "batchSubmittedHeader": "OpenRouter 批次已提交",
+        "batchTargetFile": "目标文件",
+        "batchUpstreamDeletion": "上游 Provider",
+        "byokIncluded": "BYOK 计入限制",
+        "byokUsageAllTime": "BYOK 用量（全部时间）",
+        "byokUsageDaily": "BYOK 用量（每日）",
+        "byokUsageMonthly": "BYOK 用量（每月）",
+        "byokUsageWeekly": "BYOK 用量（每周）",
+        "cachedTokens": "  - 缓存",
+        "cacheWriteTokens": "  - 缓存写入",
+        "costsSection": "预估成本",
+        "creditsSection": "额度与限制",
+        "failedRequests": "失败/格式错误",
+        "failedSection": "失败/格式错误请求",
+        "generalSection": "常规",
+        "header": "OpenRouter API 密钥状态与限制",
+        "imageCompletionTokens": "  - 图像（补全）",
+        "isFreeTier": "免费层级状态",
+        "label": "密钥标签",
+        "limit": "额度限制",
+        "limitRemaining": "剩余余额",
+        "limitReset": "重置周期",
+        "malformed": "格式错误",
+        "modelsSection": "模型",
+        "no": "否",
+        "notAvailable": "不适用",
+        "providersSection": "Provider",
+        "reasoningTokens": "  - 推理",
+        "streamTerminatedError": "流因 finish_reason: error 终止",
+        "successfulRequests": "成功",
+        "tokensSection": "Token",
+        "totalCompletionTokens": "补全 Token 总数",
+        "totalCost": "总成本",
+        "totalPromptTokens": "提示 Token 总数",
+        "totalRequests": "请求总数",
+        "totalTokens": "Token 总数",
+        "unknownError": "未知错误",
+        "unlimited": "无限制",
+        "upstreamCompletionCost": "上游补全成本",
+        "upstreamInferenceCost": "上游推理成本",
+        "upstreamPromptCost": "上游提示成本",
+        "usageAllTime": "用量（全部时间）",
+        "usageDaily": "用量（每日）",
+        "usageMonthly": "用量（每月）",
+        "usageSection": "API 用量详情",
+        "usageWeekly": "用量（每周）",
+        "videoPromptTokens": "  - 视频（提示）",
+        "yes": "是"
+      },
+      "rd": {
+        "closeBtn": "关闭",
+        "confirmDelete": "确定要从本地浏览器书库中删除这本书吗？",
+        "contentLoadError": "错误：无法加载内容。",
+        "deleteBtn": "删除",
+        "ebookLoaded": "电子书已加载。",
+        "emptyLibrary": "您的书库当前为空。导入一本书以开始。",
+        "fontSizeLabel": "字体大小",
+        "importLabel": "导入图书（.txt、.jsonl）",
+        "instructions": "⇦ · h · ⇧+␣   │   ⇨ · l · ␣   （⇳ 滚动）",
+        "libraryModeLoaded": "阅读器已以书库模式启动（未提供源文件）。",
+        "libraryTitle": "已存储的图书",
+        "loadBtn": "书库",
+        "loadingMsg": "正在加载……",
+        "nextBtn": "下一页→",
+        "noActiveBook": "CLI 服务器上没有打开的图书。",
+        "notFound": "404 未找到",
+        "portInUse": "端口 {{ .Port }} 已被占用，尝试替代端口 {{ .NextPort }}……",
+        "previousBtn": "←上一页",
+        "readingFile": "正在读取文件：'{{ .sourcePath }}'",
+        "recalcProgressMsg": "正在重新计算布局……",
+        "recalcTitle": "重新计算分页布局",
+        "reflowingMsg": "正在重排……",
+        "savedLabel": "已保存",
+        "searchPlaceholder": "搜索……",
+        "searchTitle": "搜索图书 (/)",
+        "seekingPageMsg": "正在定位页面 ",
+        "serverRunningAt": "电子书阅读器正在 {{ .url }} 运行",
+        "sizeHXLarge": "HX-大",
+        "sizeLarge": "大",
+        "sizeMedium": "中",
+        "sizeMediumL": "中-小",
+        "sizeNormal": "正常",
+        "sizeSmall": "小",
+        "sizeTHXLarge": "THX-大",
+        "sizeTXLarge": "TX-大",
+        "sizeVSmall": "V-小",
+        "sizeXLarge": "X-大",
+        "staleBooksNotice": "超过 30 天未打开的图书将被自动移除。",
+        "storageUnavailable": "存储不可用。",
+        "syncBtn": "同步",
+        "syncFailed": "同步失败",
+        "syncingMsg": "正在同步当前图书……",
+        "syncLabel": "与桌面 CLI 同步",
+        "themeToggleTitle": "切换主题",
+        "title": "Telocity 阅读器"
+      },
+      "sp": {
+        "fileSplitSuccess": "已成功拆分文件：'{{ .SourcePath }}'",
+        "partCreated": "  - 已创建第 {{ .PartNumber }} 部分：{{ .PartPath }}"
+      },
+      "st": {
+        "blockDeleted": "分隔符之间的内容已删除。",
+        "blockExtracted": "分隔符之间的内容已提取。",
+        "commentsSkippedUnknownLanguage": "已跳过注释剥离（无法识别语言；请传递 --lang 指定语言）。",
+        "commentsStripped": "代码注释已剥离（{{ .Language }}）。",
+        "compressed": "空行已压缩。",
+        "newlinesNormalized": "文件内容已规范化并保存。",
+        "unformatted": "Markdown 粗体/斜体已剥离。"
+      },
+      "swe": {
+        "alreadyInMode": "已处于 {{ .Mode }} 模式。",
+        "compactionEmptyWarning": "上下文压缩返回了空摘要；本次运行已禁用进一步压缩。",
+        "configReloaded": "配置已从磁盘重新加载。",
+        "configReloadFailed": "重新加载配置失败：{{ .Error }}",
+        "confirmActionPrompt": "执行 {{ .Count }} 个操作？按 Enter 确认，输入注释以拒绝，或 /h 查看命令。",
+        "confirmExitPrompt": "代理想要结束。输入新任务，按 Enter 退出，或 /h 查看命令。",
+        "currentEffortInfo": "当前推理强度：{{ .Effort }}（路径：{{ .Paths }}）\n有效值：{{ .ValidValues }}（或 'reset'）",
+        "disabledLabel": "关",
+        "effortReset": "推理强度已重置为预设默认值（{{ .Effort }}）。",
+        "effortSwitched": "推理强度已设置为 {{ .Effort }}（{{ .Paths }}）。",
+        "effortSwitchedWithReasoning": "已切换到推理变体并将强度设置为 {{ .Effort }}（{{ .Paths }}）。",
+        "enabledLabel": "开",
+        "exitedByUser": "用户已退出。",
+        "interruptedExiting": "被用户中断。正在退出。",
+        "interruptedPrompt": "已中断。输入注释/命令（/h 查看可用命令，/q 退出）。",
+        "invalidReasonArg": "无效的 /reason 参数 '{{ .Value }}'。使用 '/reason' 切换，'/reason on' 或 '/reason off'。",
+        "limitsExceededPrompt": "超出限制（限制：{{ .StepLimit }} 步，${{ .CostLimit }} | 当前：{{ .Steps }} 步，${{ .Cost }}）。",
+        "multilineHint": "（多行输入：在单独一行输入单个 '.' 结束）",
+        "newCostLimitPrompt": "新成本限制（Enter 保留当前值，0 表示无限制）：",
+        "newStepLimitPrompt": "新步骤限制（Enter 保留当前值，0 表示无限制）：",
+        "noneDetected": "未检测到",
+        "outsideWorkspaceWarning": "警告：{{ .Tool }} 目标路径位于工作区（{{ .Workspace }}）之外：{{ .Path }}",
+        "reasoningSwitched": "推理已{{ .State }}（变体：{{ .Variant }}{{ .Effort }}）。",
+        "reasoningToggleUnsupported": "预设 '{{ .Preset }}'（{{ .Type }}）未定义单独的 instruct/reasoning 变体。",
+        "runSummary": "运行结束 [{{ .Status }}] — 步骤：{{ .Steps }}，成本：${{ .Cost }}，Token：{{ .Tokens }}",
+        "runtimeControlUnavailable": "此会话中无法进行交互式预设切换。",
+        "runtimeStatus": "模式：{{ .Mode }} | 预设：{{ .Preset }}（{{ .Variant }}，模型：{{ .Model }}）\n推理：{{ .Reasoning }} | 强度：{{ .Effort }} | 图像：{{ .Images }}\n上下文：{{ .ContextMode }}（窗口：{{ .ContextWindow }}） | 步骤：{{ .Steps }} | Token：{{ .Tokens }} | 成本：${{ .Cost }}",
+        "savedTrajectory": "已将轨迹保存到 '{{ .OutputPath }}'",
+        "slashHelp": "当前模式：{{ .Mode }}\n  /u               切换到 human 模式（自动批准工作区内读取/编辑/写入和 fetch；bash 及工作区外会提示）\n  /c               切换到 confirm 模式（每个工具调用执行前确认）\n  /y               切换到 yolo 模式（无需确认执行所有工具）\n  /r [on|off]      切换推理开/关（切换内部预设变体并重新加载配置）\n  /e [level|reset] 查看或设置推理强度（none、minimal、low、medium、high、xhigh、max）\n  /reload          从磁盘重新加载 config.json 到活动会话\n  /status          显示当前预设、推理、强度和会话统计\n  /m               进入多行注释/输入\n  /q               退出代理并保存轨迹\n  /h               显示此帮助",
+        "switchedMode": "已切换到 {{ .Mode }} 模式。",
+        "unsetLabel": "未设置",
+        "whatDoYouWantToDo": "您想做什么？（/h 查看命令，/m 多行输入，/q 退出）"
+      },
+      "tc": {
+        "aboveTripleHeader": "超过三倍中位数 Token 异常（> 3x 中位数）：",
+        "anomalyRow": "  第 {{ .Line }} 行 {{ .CustomId }}：{{ .Tokens }} 个 Token",
+        "availableModelsForDownload": "可下载模型：{{ .AvailableModels }}",
+        "avgTc": "每个请求的平均 Token 数：",
+        "chunkAboveTripleHeader": "超过中位数块大小 300% 的严重异常块：",
+        "chunkAnomalyRow": "  块 {{ .Line }} {{ .CustomId }} -> {{ .Tokens }} 个 Token",
+        "chunkAvgTc": "每个块的平均 Token 数：",
+        "chunkDoubleToTripleHeader": "超过中位数块大小 200% 的异常块：",
+        "chunkMedianTc": "每个块的中位数 Token 数：",
+        "chunkSizeIgnoredForJsonl": "注意：自动检测的 JSONL 输入会忽略 --chunksize（传递 --raw 强制使用原始纯文本分块）。",
+        "doubleToTripleHeader": "两倍到三倍中位数 Token 异常（2x - 3x 中位数）：",
+        "downloadingModelFiles": "正在下载 '{{ .ModelName }}' 的模型文件……",
+        "downloadSuccess": "已成功下载 '{{ .ModelName }}' 的文件：",
+        "medianTc": "每个请求的中位数 Token 数：",
+        "tc": "Token 总数：",
+        "workerOomRetry": "[TokenWorkerPool] 工作进程崩溃/OOM。正在调整内存限制并重试块……（剩余 {{ .Retries }} 次重试）",
+        "writingFilesTo": "正在将文件写入 {{ .StateDir }}……"
+      }
+    },
+    "lcli": {
+      "deletionAborted": "删除已中止。",
+      "deletionConfirm": "此操作不可逆。确定要删除吗？(y/N)：",
+      "redacted": "[已隐藏]",
+      "yN": "y"
+    },
+    "lllm": {
+      "anotherInstanceIsProcessing": "另一个实例正在处理此文件。请等待其完成，或如果您确定该运行已放弃，则传递 -F/--force 接管锁。",
+      "apiDebugTemplate": "DEBUG [API 响应状态]：{{ .Status }}\nDEBUG [API 原始错误正文]：{{ .Body }}",
+      "batchProgress": "正在处理批次：{{ .Completed }}/{{ .Total }}……",
+      "closingTag": "结束标签",
+      "ctrlCPressed": "\n已按下 Ctrl+C。正在完成当前批次并保存进度。停止后再次按 Ctrl+C 强制退出。\n",
+      "ctrlCPressed2": "\n仍在完成当前批次。停止后即可使用强制退出。\n",
+      "dryRunHeader": "试运行预览：{{ .Count }} 个块（模式：{{ .Mode }}）",
+      "dryRunMoreChunks": "  ……（省略 {{ .Count }} 个块）",
+      "dryRunPreviewLine": "  #{{ .Index }}（{{ .Lines }} 行，{{ .Chars }} 个字符）：{{ .Preview }}",
+      "dryRunStats": "每块行数 — 最小：{{ .Min }}，中位数：{{ .Median }}，平均：{{ .Avg }}，最大：{{ .Max }}",
+      "filesMerged": "文件已成功合并到：'{{ .MergedFileName }}'。",
+      "generatingRequests": "正在为批处理生成 {{ .Count }} 个请求……",
+      "lockTakenOver": "已使用 --force 接管批次锁。",
+      "openingTag": "开始标签",
+      "processedChunkOf": "已处理第 {{ .Processed }} 个块，共 {{ .Total }} 个",
+      "processingComplete": "此文件的处理已完成。",
+      "progressSavedTerminating": "进度已保存。正在终止。",
+      "quittingWithoutSaving": "\n强制退出。当前批次记录为失败；后续批次中的请求将被跳过。\n",
+      "retrying": "[第 {{ .Attempt }} 次尝试] 块失败。正在重试……",
+      "retryWithTemp": "[第 {{ .Attempt }} 次尝试] 块失败。正在使用温度 {{ .Temp }} 重试……",
+      "sourceEmpty": "源文件为空或仅包含空白字符。未生成输出。",
+      "staleLockRecovered": "已移除被中断运行遗留的过期批次锁。",
+      "terminatedForcefully": "\n已强制终止。部分进度和当前批次的失败已保存。\n",
+      "wroteEntries": "已成功将 {{ .Count }} 个条目写入 '{{ .TargetPath }}'"
+    }
+  }
+}

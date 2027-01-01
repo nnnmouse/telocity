@@ -1,0 +1,133 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ripgrep-secrets
+        name: Scan for API keys and secrets
+        entry: |
+          bash -c '
+            set -euo pipefail
+            if ! command -v rg >/dev/null 2>&1; then
+              echo "ERROR: ripgrep (rg) is required for the ripgrep-secrets hook but was not found in PATH." >&2
+              exit 2
+            fi
+            if [ "$#" -eq 0 ]; then
+              exit 0
+            fi
+
+            PATTERNS=(
+              # Anthropic / Claude (API, Admin, Claude Code OAuth access/refresh, session)
+              "\bsk-ant-(?:api|admin|oat|ort|sid)[0-9]{2}-[A-Za-z0-9_-]{40,}"
+
+              # OpenAI (project, service account, admin, and legacy T3BlbkFJ keys)
+              "\bsk-(?:proj|svcacct|service|admin)-[A-Za-z0-9_-]{40,}"
+              "\bsk-[A-Za-z0-9]{20}T3BlbkFJ[A-Za-z0-9]{20}\b"
+
+              # OpenRouter
+              "\bsk-or-v[0-9]+-[0-9a-fA-F]{48,}\b"
+
+              # Alibaba Cloud Model Studio / DashScope / Bailian (Token & Coding Plan)
+              "\bsk-sp-[A-Za-z0-9]{24,}\b"
+
+              # MiniMax
+              "\bsk-api-[A-Za-z0-9_-]{40,}"
+
+              # DeepSeek, Alibaba DashScope (pay-as-you-go), Moonshot/Kimi, SiliconFlow, generic sk-* keys
+              "\bsk-[A-Za-z0-9]{32,}\b"
+              "\bsk-[A-Za-z0-9_-]{48,}"
+
+              # Amazon Bedrock (long-term ABSK and short-term bearer API keys)
+              "\bABSK[A-Za-z0-9+/]{100,280}={0,2}"
+              "\bbedrock-api-key-YmVkcm9jay5hbWF6b25hd3MuY29[t]"
+
+              # AWS IAM / STS Access Key IDs & contextual Secret Access Key
+              "\b(?:A3T[A-Z0-9]|AKIA|ASIA|ABIA|ACCA)[A-Z2-7]{16}\b"
+              "(?i)\baws[_-]?secret[_-]?(?:access[_-]?)?key[\x22\x27\x60]?\s*[:=]\s*[\x22\x27\x60]?[A-Za-z0-9/+=]{40}"
+
+              # Alibaba Cloud RAM / STS AccessKey ID & contextual AccessKey Secret
+              "\bLTAI[A-Za-z0-9]{16,21}\b"
+              "\bSTS\.[A-Za-z0-9]{16,64}\b"
+              "(?i)\b(?:alibaba|aliyun)[_-]?(?:cloud[_-]?)?(?:(?:access[_-]?)?(?:key[_-]?)?secret|secret[_-]?(?:access[_-]?)?key)[\x22\x27\x60]?\s*[:=]\s*[\x22\x27\x60]?[A-Za-z0-9]{24,64}\b"
+
+              # Google AI (Gemini / AI Studio / Vertex AI Express / GCP)
+              "\bAIza[0-9A-Za-z_-]{35}(?:[^0-9A-Za-z_-]|\$)"
+              "\bAQ\.Ab8RN6[A-Za-z0-9_-]{44}(?:[^A-Za-z0-9_-]|\$)"
+              "\bGOCSPX-[A-Za-z0-9_-]{28}(?:[^A-Za-z0-9_-]|\$)"
+
+              # Other common AI / LLM inference providers (Groq, xAI, Hugging Face, Perplexity, Fireworks, Cerebras, NVIDIA NIM, Together AI, Replicate)
+              "\bgsk_[A-Za-z0-9]{48,}\b"
+              "\bxai-[A-Za-z0-9_-]{60,}"
+              "\b(?:hf_|api_org_)[A-Za-z0-9]{30,}\b"
+              "\bpplx-[A-Za-z0-9]{40,}\b"
+              "\bfw_[A-Za-z0-9]{20,40}\b"
+              "\bcsk-[A-Za-z0-9]{44,}\b"
+              "\bnvapi-[A-Za-z0-9_-]{50,}"
+              "\btgp_v1_[A-Za-z0-9_-]{40,}"
+              "\br8_[A-Za-z0-9_-]{35,}"
+
+              # Contextual AI keys without a unique prefix (Azure OpenAI, Mistral, Cohere, Zhipu/BigModel GLM)
+              "(?i)\bazure[_-]?openai[_-]?(?:api[_-]?)?key[\x22\x27\x60]?\s*[:=]\s*[\x22\x27\x60]?[A-Za-z0-9]{32,}\b"
+              "(?i)\bmistral[_-]?(?:api[_-]?)?(?:key|token)[\x22\x27\x60]?\s*[:=]\s*[\x22\x27\x60]?[A-Za-z0-9]{32}\b"
+              "(?i)\b(?:cohere[_-]?(?:api[_-]?)?(?:key|token)|co_api_key)[\x22\x27\x60]?\s*[:=]\s*[\x22\x27\x60]?[A-Za-z0-9]{40}\b"
+              "(?i)\b(?:zhipu|bigmodel|glm)[_-]?(?:api[_-]?)?(?:key|token)[\x22\x27\x60]?\s*[:=]\s*[\x22\x27\x60]?[a-f0-9]{32}\.[A-Za-z0-9]{16,20}\b"
+
+              # Common dev/platform credentials (GitHub, GitLab, npm, PyPI, Stripe, Slack)
+              "\b(?:gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{82})\b"
+              "\bglpat-[A-Za-z0-9_-]{20,}"
+              "\bnpm_[A-Za-z0-9]{36}\b"
+              "\bpypi-AgEIcHlwaS5vcmc[A-Za-z0-9_-]{50,}"
+              "\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{24,}\b"
+              "\bxox[baprs]-[0-9]{10,13}-[0-9A-Za-z-]{18,}"
+
+              # Private key blocks (SSH, RSA, EC, OpenSSH, PGP, GCP service account JSON)
+              "-----BEGIN[ ](?:[A-Z0-9_-]+[ ]){0,5}PRIVATE[ ]KEY(?:[ ]BLOCK)?-----"
+            )
+
+            PATTERN_ARGS=()
+            for p in "${PATTERNS[@]}"; do
+              PATTERN_ARGS+=(-e "$p")
+            done
+
+            SEP=$(printf "\037")
+            set +e
+            RAW_HITS=$(rg --no-ignore --hidden --color=never --with-filename --line-number --no-heading --field-match-separator="$SEP" "${PATTERN_ARGS[@]}" -- "$@")
+            RG_STATUS=$?
+            set -e
+
+            if [ "$RG_STATUS" -gt 1 ]; then
+              echo "ERROR: ripgrep failed while scanning for secrets (exit $RG_STATUS)." >&2
+              exit "$RG_STATUS"
+            fi
+            if [ "$RG_STATUS" -eq 1 ] || [ -z "$RAW_HITS" ]; then
+              exit 0
+            fi
+
+            HITS=$(printf "%s\n" "$RAW_HITS" | grep -Fv "secret-scan:ignore" || true)
+            if [ -z "$HITS" ]; then
+              exit 0
+            fi
+
+            echo "ERROR: Potential API keys or secrets detected!" >&2
+            echo "(Add \"secret-scan:ignore\" on the line only for intentional fake/test fixtures.)" >&2
+            while IFS="$SEP" read -r file lineno content; do
+              token=$(printf "%s\n" "$content" | rg -o -m 1 --color=never "${PATTERN_ARGS[@]}" || true)
+              printf "  %s:%s  [%s...]\n" "$file" "$lineno" "${token:0:16}" >&2
+            done <<< "$HITS"
+            exit 1
+          ' --
+        language: system
+        types: [text]
+        stages: [pre-commit, pre-push]
+        verbose: true
+
+      - id: block-sensitive-files
+        name: Block committing .env and private key files
+        entry: |
+          bash -c '
+            printf "ERROR: Sensitive file staged for commit:\n" >&2
+            printf "  %s\n" "$@" >&2
+            exit 1
+          ' --
+        language: system
+        stages: [pre-commit, pre-push]
+        files: '(^|/)\.env(\.[^/]+)?$|\.(pem|key|p12|pfx|jks|keystore)$|(^|/)id_(rsa|dsa|ecdsa|ed25519)$'
+        exclude: '(^|/)\.env\.(example|sample|template)$'

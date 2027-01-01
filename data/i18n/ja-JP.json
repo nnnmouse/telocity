@@ -1,0 +1,1916 @@
+{
+  "e": {
+    "c": {
+      "cfg": {
+        "binRequired": "--bin を使用するには、モデル名または --all フラグが必要です。",
+        "editorNotFound": "適切なテキストエディターを自動的に起動できませんでした。環境変数 $EDITOR に使用するテキストエディターを設定してください。",
+        "failedToWriteLocale": "ロケールファイルの書き込みに失敗しました: {{ .ErrorMessage }}",
+        "invalidLocale": "無効なロケールです: '{{ .Lang }}'。",
+        "modelRequired": "--model を使用するには、モデル名または --all フラグが必要です。",
+        "unsafeStateDir": "安全でない状態ディレクトリ '{{ .Path }}' の消去を拒否しました: {{ .Reason }}。",
+        "wipeRequiresInteractiveTty": "Telocity データの消去には対話型ターミナル（TTY）が必要で、プログラムから実行することはできません。"
+      },
+      "chat": {
+        "imageLoadFailed": "画像 '{{ .Source }}' の読み込みに失敗しました: {{ .Error }}",
+        "imageNotSupportedCompletions": "レガシーな 'completions' エンドポイントでは画像はサポートされていません。",
+        "invalidLogFile": "無効なチャットログ JSONL '{{ .Path }}': {{ .Error }}",
+        "invalidLogPath": "無効なチャットログパス '{{ .Path }}': パスがディレクトリです。",
+        "logPathRequired": "チャットログ JSONL ファイルのパスが必要です。"
+      },
+      "cm": {
+        "diffLineCount": "入力ファイルの空白以外の行数が一致しません。",
+        "diffLineCount1": " - 入力 1 ({{ .File1 }}): {{ .Lines1 }} 行。",
+        "diffLineCount2": " - 入力 2 ({{ .File2 }}): {{ .Lines2 }} 行。",
+        "invalidWidth": "無効な列幅です: '{{ .Width }}'。正の整数または <left>:<right> の組（例: 40 または 35:55）を指定してください。",
+        "missingArgs": "必須引数が不足しています。指定形式: <file1> <file2> <target>"
+      },
+      "co": {
+        "coError": "コマンド '{{ .Command }}' のモジュールを読み込めませんでした。補完の生成をスキップします。"
+      },
+      "jd": {
+        "emptyJson": "対象の JSON には分割する要素がありません。",
+        "invalidJson": "'{{ .FilePath }}' から JSON を解析できませんでした。",
+        "invalidSplitSize": "無効な分割サイズパラメーターです: '{{ .Size }}'。正の整数を指定してください。"
+      },
+      "mg": {
+        "extensionRequired": "ファイル拡張子が必要です。-e または --extension フラグで指定してください。"
+      },
+      "or": {
+        "apiKeyRequired": "OpenRouter API キーが必要です。--apikey、環境変数 TELOCITYKEY、または --params を使用したプリセット設定で指定してください。",
+        "batchApiFailed": "OpenRouter バッチの {{ .Operation }} リクエストに失敗しました（ステータス: {{ .Status }}）: {{ .Error }}",
+        "batchDuplicateCustomId": "重複する custom_id '{{ .CustomId }}' が見つかりました。OpenRouter バッチ内の各リクエストには一意の custom_id が必要です。",
+        "batchEmbeddingsNoProvider": "OpenRouter の埋め込みバッチ（/v1/embeddings）はプロバイダー設定を受け付けません。",
+        "batchEmptyProviderList": "--provider オプションには少なくとも 1 つのプロバイダースラッグを含める必要があります。",
+        "batchEmptyRequests": "バッチファイルには空でない 'requests' 配列を含める必要があります。",
+        "batchExpectedRequestObject": "'custom_id' と 'body' を含む JSONL バッチリクエストオブジェクトを期待しました（レスポンス行ではありません）。",
+        "batchExpectedRootObject": "バッチファイルのルートには JSON オブジェクトを期待しました。",
+        "batchInvalidApiResponse": "OpenRouter から予期しない、または不完全なバッチレスポンスが返されました。",
+        "batchInvalidCallbackUrl": "無効なコールバック URL です: '{{ .Url }}'。認証情報を含まない公開 https:// URL である必要があります。",
+        "batchInvalidFile": "無効な OpenRouter バッチ JSON ファイルです: {{ .Reason }}",
+        "batchInvalidInterval": "無効なポーリング間隔です: '{{ .Value }}'。正の秒数を指定してください。",
+        "batchInvalidJsonlLine": "{{ .Line }} 行目の JSONL リクエストが無効です: {{ .Error }}",
+        "batchInvalidLimit": "無効な制限値です: '{{ .Limit }}'。1 から 100 の整数を指定してください。",
+        "batchInvalidStatusFilter": "無効なバッチステータスフィルターです: '{{ .Status }}'。有効な値: {{ .Valid }}。",
+        "batchKeyOrderViolation": "OpenRouter バッチ JSON のキー順が無効です: ストリーミング送信では '{{ .Key }}' が 'requests' より前に現れる必要があります。",
+        "batchMixedEndpoints": "1 つの OpenRouter バッチで複数のエンドポイント（'{{ .First }}' と '{{ .Second }}'）を組み合わせることはできません。リクエストが互換性のある形式を共有する場合にのみ --endpoint を指定してください。",
+        "batchMixedModels": "1 つの OpenRouter バッチで複数のモデル（'{{ .First }}' と '{{ .Second }}'）を組み合わせることはできません。上書きするには --model を指定してください。",
+        "batchMixedProviders": "JSONL 行間でプロバイダー設定が競合しています。トップレベルのプロバイダーを 1 つ設定するには --provider / --nofallbacks（または -p プリセット）を指定してください。",
+        "batchModelRequired": "OpenRouter バッチにはモデルスラッグが必要です。JSONL リクエストに 'model' を含めるか、プリセットの metadata.orBatch.model を設定するか、--model を指定してください。",
+        "batchNotSubmitted": "'{{ .FilePath }}' に記録された OpenRouter バッチ送信は見つかりませんでした。先に `telocity openrouter run` で送信するか、バッチ ID を直接指定してください。",
+        "batchPayloadTooLarge": "バッチペイロードサイズ（{{ .SizeMB }} MB）が OpenRouter の 200 MB 制限を超えています。バッチを分割して再試行してください。",
+        "batchPollTimedOut": "バッチ '{{ .BatchId }}' の完了待ち中にポーリングがタイムアウトしました。",
+        "batchResubmitRequiresFile": "バッチ ID では --resubmit を使用できません。代わりにローカルのバッチ .json ファイルを指定してください。",
+        "batchUnsupportedEndpoint": "サポートされていない OpenRouter バッチエンドポイントです: '{{ .Endpoint }}'。サポート対象: {{ .Supported }}。",
+        "batchUnsupportedFeature": "リクエスト '{{ .CustomId }}' は '{{ .Feature }}' を使用していますが、OpenRouter Batch API ではサポートされていません。",
+        "batchUnsupportedModel": "モデル '{{ .Model }}' は、OpenRouter Batch API で拒否されるバリアントまたはプリセット/ルーター参照を使用しています。",
+        "contentFilterTriggered": "コンテンツフィルターによりレスポンスがブロックされました（finish_reason: content_filter）",
+        "fetchFailed": "OpenRouter キー情報の取得に失敗しました。ステータス: {{ .Status }}。レスポンス: {{ .Error }}",
+        "invalidResponse": "キーステータスを取得できませんでした。読み込まれた設定に有効な OpenRouter API キーが含まれているか確認してください。",
+        "jsonParseFailed": "JSON 行の解析に失敗しました: {{ .Error }}",
+        "maxTokensReached": "最大トークン上限に達しました（finish_reason: length）",
+        "missingResponseField": "response フィールドが欠落しているか null です。",
+        "requestTimedOut": "リクエストが {{ .Seconds }} 秒後にタイムアウトしました。",
+        "responseExecutionFailedOrCancelled": "レスポンスの実行が {{ .Reason }} でした（status: incomplete）",
+        "schemaEnforcementFailed": "構造化出力スキーマの適用に失敗しました（stop_reason: schema_enforcement_failed）"
+      },
+      "rd": {
+        "invalidPort": "無効なポートです: '{{ .Port }}'。0 から 65535 の整数を指定してください。",
+        "noPortAvailable": "4 回試行しても利用可能なポートが見つかりませんでした。",
+        "unkServError": "サーバー実行時エラーが発生しました: {{ .Unk }}"
+      },
+      "sp": {
+        "invalidSplitSize": "無効な分割サイズです: '{{ .Size }}'。正の数を指定してください。"
+      },
+      "st": {
+        "delimiterPairRequired": "開始区切り文字と終了区切り文字の両方が必要です。",
+        "unsupportedCommentLanguage": "コメント削除でサポートされていない言語です: '{{ .Language }}'。サポート対象言語: {{ .Supported }}。"
+      },
+      "swe": {
+        "conflictingMode": "--yolo と競合する --mode の値を組み合わせることはできません。",
+        "contextWindowRequired": "truncate または compact のコンテキストモードにはコンテキストウィンドウサイズが必要です。プリセットの metadata.contextWindow、config.json の SWE.contextWindow を設定するか、--contextwindow を指定してください。",
+        "invalidContextMode": "無効なコンテキストモードです: '{{ .Value }}'。有効な値: full, truncate, compact。",
+        "invalidContextWindow": "無効なコンテキストウィンドウサイズです: '{{ .Value }}'。正の整数を指定してください。",
+        "invalidCostLimit": "無効なコスト上限です: '{{ .Value }}'。負でない数を指定してください。",
+        "invalidCwd": "無効な作業ディレクトリです: '{{ .Path }}'。ディレクトリが存在しません。",
+        "invalidEffort": "無効な推論の強さです: '{{ .Value }}'。有効な値: {{ .ValidValues }}。",
+        "invalidMode": "無効なエージェントモードです: '{{ .Value }}'。有効な値: confirm, yolo, human。",
+        "invalidStepLimit": "無効なステップ上限です: '{{ .Value }}'。負でない整数を指定してください。",
+        "invalidTimeLimit": "無効な実時間上限です: '{{ .Value }}'。負でない整数（秒）を指定してください。",
+        "invalidTimeout": "無効なコマンドタイムアウトです: '{{ .Value }}'。正の数（秒）を指定してください。",
+        "noEffortParamFound": "プリセット '{{ .Preset }}' に互換性のある推論の強さパラメーターが見つかりませんでした。",
+        "unsupportedEndpoint": "'swe' コマンドにはネイティブのツール呼び出しをサポートするエンドポイントが必要です。'{{ .Endpoint }}' はサポートされていません。"
+      },
+      "tc": {
+        "failedToDownload": "'{{ .ModelUrl }}' のダウンロードに失敗しました: {{ .Status }} {{ .StatusText }}",
+        "invalidChunkSize": "無効なチャンクサイズです: '{{ .ChunkSize }}'。チャンクサイズは正の整数である必要があります。",
+        "modelDownloadError": "モデルのダウンロード中にエラーが発生しました: {{ .ErrorMessage }}",
+        "modelNotFoundForDownload": "モデル '{{ .ModelName }}' が見つかりませんでした。",
+        "poolShuttingDown": "ワーカープールをシャットダウンしています。",
+        "tokenizerDoesNotExist": "プリセット '{{ .PresetName }}' のトークナイザーが存在しません。",
+        "tokenizerFilesNotFound": "'{{ .TokenizerName }}' のトークナイザーファイルを読み込めませんでした。",
+        "workerCrashedCode": "ワーカーがコード {{ .Code }} でクラッシュしました。"
+      }
+    },
+    "lcli": {
+      "booleanWithValue": "オプション '{{ .Option }}' は引数を受け取りません。",
+      "causePrefix": "原因:",
+      "cfgCouldNotBeLoaded": "設定ファイルを '{{ .UserConfigPath }}' から読み込めませんでした。",
+      "commandNotImplemented": "コマンドが実装されていません: '{{ .CommandAlias }}'。",
+      "missingValue": "オプション '{{ .Option }}' の引数がありません。",
+      "notInteractive": "非対話モードでは対話型の確認はサポートされていません。",
+      "processingAborted": "処理を中止しました。",
+      "unexpectedPositional": "予期しない位置引数です: '{{ .Argument }}'。",
+      "unknownErrorOccurred": "不明なエラーが発生しました。",
+      "unknownOption": "不明なオプションです: '{{ .Option }}'。",
+      "unknownSubcommand": "不明な {{ .Command }} サブコマンドです: '{{ .Subcommand }}'。利用可能なサブコマンド: {{ .Available }}。"
+    },
+    "lllm": {
+      "accountWideError": "[FATAL] アカウント全体のエラー {{ .Status }} が発生しました。バッチ実行を直ちにキャンセルします。",
+      "audioNotSupportedModality": "Responses API または Completions API では音声モダリティはサポートされていません。",
+      "availableLanguagesList": "このモデルで利用可能なオプション: {{ .List }}",
+      "contentFilterTriggered": "出力がバックエンドのコンテンツ安全フィルターに抵触したため、生成が停止されました。",
+      "emptyFile": "ファイルが空か、空白のみが含まれています。",
+      "endpointRequired": "設定エラー: 明示的な 'endpoint' パラメーターがありません。すべてのモデル設定と実行プリセットは対象エンドポイントを明示的に宣言する必要があります。",
+      "failedLock": "ロックファイルを取得できませんでした。",
+      "failedToParseStreamChunk": "ストリームチャンクの解析に失敗しました: {{ .Error }}",
+      "failedToSaveProgress": "バッチの進捗を保存できませんでした。",
+      "failureMeansDeathStopped": "失敗が発生し、failureMeansDeath が有効です。バッチ処理を停止します。",
+      "fileNotFound": "ファイルが見つかりません: '{{ .FilePath }}'。",
+      "hardTimeOut": "ハードタイムアウトを超過しました。リクエストの完了に時間がかかりすぎました。",
+      "idleTimeOut": "アイドルタイムアウトを超過しました。サーバーからデータを受信しませんでした。",
+      "initializingBatch": "バッチ処理の初期化中にエラーが発生しました。",
+      "invalidEndpoint": "設定されたエンドポイント '{{ .Endpoint }}' は無効です。利用可能なエンドポイント: {{ .Available }}。",
+      "invalidFileSize": "ファイルサイズが最大上限 {{ .MAX_SIZE_MB }} MB を超えています。",
+      "invalidLanguageInput": "言語 '{{ .Input }}' を解決できませんでした。'{{ .Closest }}' の意味ですか？",
+      "invalidLanguageInputNoSuggestion": "言語 '{{ .Input }}' を解決できませんでした。",
+      "invalidReasoningType": "モデルプリセット '{{ .Model }}' の推論タイプ '{{ .Type }}' が無効です。",
+      "invalidRegex": "正規表現パターン '{{ .Pattern }}' が無効です: {{ .Error }}",
+      "jsonlContentFilter": "[エラー: コンテンツフィルターによりレスポンスがブロックされました（finish_reason: content_filter）]",
+      "jsonlContentFilterIncomplete": "[エラー: コンテンツフィルターによりレスポンスがブロックされました（status: incomplete, reason: content_filter）]",
+      "jsonlError": "[エラー: {{ .Message }}]",
+      "jsonlExecutionIncomplete": "[エラー: レスポンスの実行が {{ .Reason }} でした（status: incomplete, reason: {{ .Reason }}）]",
+      "jsonlGenError": "JSONL ファイルの生成中にエラーが発生しました。",
+      "jsonlMalformedLine": "[不正な行]",
+      "jsonlMaxTokensIncomplete": "[エラー: 最大トークン上限に達しました（status: incomplete, reason: {{ .Reason }}）]",
+      "jsonlMaxTokensLength": "[エラー: 最大トークン上限に達しました（finish_reason: length）]",
+      "jsonlStatusError": "[エラー（ステータス {{ .Status }}）: {{ .Message }}]",
+      "jsonlStreamTerminatedError": "[エラー: ストリームが finish_reason error で終了しました]",
+      "jsonlUnrecognizedFormat": "[エラー: {{ .CustomId }} のレスポンス形式が認識できないか不明です]",
+      "llmAPICall": "API 呼び出し中にエラー: ",
+      "maxFailReached": "バッチ処理を中止しました。許可されている未加工の失敗試行の最大しきい値 {{ .MaxFail }} に達しました。",
+      "maxTokensLimitReached": "最大出力トークン上限に達したため、生成が切り詰められました。",
+      "mediaNotSupportedCompletions": "Completions API ではメディア（音声/画像）はサポートされていません。",
+      "networkErrorOpenAI": "'{{ .URL }}' の呼び出し中にネットワークエラーが発生しました。",
+      "networkErrorReason": " 理由: {{ .Code }}",
+      "noFilesFound": "条件に一致するファイルが見つかりません（拡張子: .{{ .Extension }}、フィルター適用済み）。",
+      "openaiApiError": "API 呼び出しがステータス {{ .Status }} で失敗しました: {{ .Message }}",
+      "partFileCollision": "パートファイルの衝突",
+      "promptBlockedWarning": "[警告] プロンプトが安全/ガードレールの可能性によりブロックされました（HTTP 403）。リトライをバイパスします。",
+      "promptMissing": "CLI または設定ファイルからプロンプトが指定されていません。中止します。",
+      "responseNull": "API レスポンスボディが null です。",
+      "sourceAndTargetMustBeDifferent": "ソースパスとターゲットパスは異なる必要があります。",
+      "sourceRequired": "ソースパスが必要です。",
+      "sourceTargetRequired": "ソースパスとターゲットパスが必要です。",
+      "streamEndedPrematurely": "ストリームが [DONE] シグナルなしで途中終了しました。",
+      "streamInterrupted": "ストリームがエラーで中断されました: {{ .ErrorContent }}",
+      "streamTerminatedError": "エラーのためストリームが終了しました（finish_reason: error）",
+      "targetFileExists": "ターゲットパスは既に存在します: '{{ .TargetPath }}'。",
+      "tExceeded": "アイドルタイムアウトを超過しました",
+      "undefinedParam": "要求されたパラメータープリセット '{{ .ParamKey }}' は未定義です。",
+      "undefinedPromptPreset": "要求されたプロンプトプリセット '{{ .PresetKey }}' は設定テンプレートに存在しないか空です。",
+      "unknownOpenAIError": "API との通信中に不明なエラーが発生しました。",
+      "unknownStatusCodeError": "不明なステータスコードエラー"
+    },
+    "v": {
+      "audioNotFound": "音声ファイルが見つかりません: '{{ .Audio }}'。",
+      "imageNotFound": "警告: 画像ファイルが見つかりません。'{{ .Image }}' をスキップします。",
+      "invalidAllowH2": "HTTP/2 オプションはブール値（true または false）である必要があります。受信値: {{ .Value }}。",
+      "invalidAPIKey": "無効な API キーが指定されました: {{ .APIKey }}",
+      "invalidArgArray": "無効な引数配列が指定されました: {{ .OptionValue }}",
+      "invalidAudioOption": "無効な音声オブジェクトです。",
+      "invalidBatchSize": "無効なバッチサイズです。1 から 1000 の整数を指定してください。指定値: {{ .BatchSize }}",
+      "invalidChunkSize": "無効なチャンクサイズです。1 から 500000 の整数を指定してください。指定値: {{ .ChunkSize }}",
+      "invalidDataURI": "無効な画像形式です。'data:' で始まるデータ URI 文字列を期待しましたが、受信した値: {{ .Value }}",
+      "invalidDelayValue": "Delay または RetryDelay は負でない数である必要があります。",
+      "invalidExtraBodyType": "'extra_body' パラメーターは有効な JSON オブジェクト構造である必要がありますが、受信した値: {{ .Value }}",
+      "invalidImageArray": "無効な画像入力です。データ URI の配列を期待しましたが、受信した値: {{ .Value }}",
+      "invalidIndex": "無効な開始インデックスです。負でない整数を指定してください。指定値: {{ .Index }}",
+      "invalidMaxTokensRange": "max_tokens パラメーターは 1 以上の正の整数である必要があります。",
+      "invalidModel": "無効なモデル名が指定されました: {{ .Model }}",
+      "invalidOption": "無効なオプション値です: {{ .Value }}。",
+      "invalidParallelSize": "無効な同時実行数の上限です。1 から 128 の整数を指定してください。指定値: {{ .Parallel }}",
+      "invalidPenaltyRange": "Frequency/Presence ペナルティは -2.0 から 2.0 の数である必要があります。",
+      "invalidPrompt": "無効なプロンプトが指定されました。空でない文字列である必要があります。",
+      "invalidSessionId": "無効な session_id です。",
+      "invalidTemperatureRange": "Temperature は 0.0 から 2.0 の数である必要があります。",
+      "invalidTempValueRange": "Temperature の値 {{ .Value }} は 0.0 から 2.0 の数である必要があります。",
+      "invalidTempValues": "オプション 'tempValues' は数値の配列である必要があります。受信値: {{ .Value }}。",
+      "invalidTopKRange": "Top_k は正の整数である必要があります。",
+      "invalidTopPRange": "Top_p は 0.0 から 1.0 の数である必要があります。",
+      "invalidURL": "無効な URL が指定されました: {{ .URL }}",
+      "invalidURLScheme": "無効な URL スキームです。http:// または https:// で始まる必要があります。指定値: {{ .URL }}",
+      "mutuallyExclusiveMedia": "音声と画像を同時に使用することはできません。",
+      "mutuallyExclusivePrompts": "複数のプロンプトソースが指定されています。プロンプトソースは最大 1 つにしてください（CLI 位置引数、--pselector、または --partial）。",
+      "seedMustBePositiveInteger": "Seed は正の整数である必要があります。",
+      "unsupportedAudioType": "ファイル '{{ .Audio }}' の音声タイプ '{{ .Ext }}' はサポートされていません。サポート対象: mp3, mp4, mpeg, mpga, m4a, wav, webm。",
+      "unsupportedImageType": "警告: 画像 glob パターン '{{ .Args }}' はサポートされているファイルに一致しませんでした。",
+      "unsupportedImageType2": "サポートされていない画像タイプ '{{ .Ext }}' をスキップします。ファイル: '{{ .Image }}'。"
+    }
+  },
+  "help": {
+    "commands": {
+      "batch": {
+        "description": "JSONL バッチワークフローをコンパイル、実行、検査、再試行、マージ、エクスポートします。引数なしで実行するとこのヘルプを表示します。",
+        "flags": { "help": "このコマンドのヘルプ情報を表示します。" },
+        "footer": "サブコマンドのオプションは `telocity batch <subcommand> --help` を実行してください。",
+        "subcommandHelp": {
+          "export": {
+            "description": "完了した JSONL 結果ファイルから成功したレスポンステキストをプレーンテキストファイルにエクスポートします（既存ファイルがある場合は失敗。ターゲットを省略すると <stem>.txt を自動導出）。",
+            "flags": { "help": "このサブコマンドのヘルプ情報を表示します。" },
+            "usage": "使用方法: telocity batch export <results.jsonl> [target.txt] [options]"
+          },
+          "merge": {
+            "description": "再試行結果 JSONL の成功した再試行エントリを custom_id で元の結果 JSONL にマージします。出力パスを指定しない場合は元のファイルを上書きします。",
+            "flags": {
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "params": "ターゲット戦略と JSONL コーデックを解決するためのオプションのパラメータープリセット。"
+            },
+            "usage": "使用方法: telocity batch merge <original.jsonl> <retry.jsonl> [output.jsonl] [options]"
+          },
+          "prompt": {
+            "description": "一般的なテキスト変換用の構造化 JSONL リクエストバッチをコンパイルします。ソースファイルを省略するか '-' を指定すると標準入力（stdin）から読み取ります。",
+            "flags": {
+              "chunksize": "チャンク/リクエストあたりの行数。（デフォルト: {{ .ChunkSize }}）",
+              "dryrun": "出力 JSONL を書き込まずに、チャンク数、行統計、先頭行をプレビューします。",
+              "effort": "アクティブなプリセットで検出された推論の強さパラメーターを上書きします（none, minimal, low, medium, high, xhigh, max）。",
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "model": "パラメーターセットで指定されたモデルを上書きします。",
+              "params": "プロンプトとモデル設定に使用するパラメーターセット。（デフォルト: {{ .DefaultModel }}）",
+              "prompt": "各チャンクの先頭に付加するプロンプト（またはプロンプトを含むファイルパス）。`batch prompt` はプリセットの prepend プロンプトを無視します。-i または -S を指定してください。",
+              "pselector": "設定テンプレートからプロンプトプリセットを検索して命令として使用します。",
+              "reason": "対応しているプリセットの推論モードを切り替えます（デフォルト設定を反転）。",
+              "regex": "行ベースのチャンクサイズの代わりに、ソースファイルをチャンクに分割するための正規表現パターン。",
+              "sysprompt": "使用するシステムプロンプトまたはシステムプロンプトを含むファイルパス。プリセットのシステムプロンプトを上書きします。"
+            },
+            "footer": "\n利用可能なパラメーターセット:\n{{ .ModelParamList }}\n\n利用可能な JSONL 形式:\n{{ .FormatsList }}",
+            "usage": "使用方法: telocity batch prompt [source_file] <target_jsonl_file> [options]"
+          },
+          "retry": {
+            "description": "前回の結果 JSONL に記録された失敗したリクエストのみを再実行し、再実行結果を [retry_out.jsonl]（デフォルト <stem>_retry.jsonl）に書き出して `telocity batch merge` で使用できるようにします。",
+            "flags": {
+              "apikey": "API キーの上書き。",
+              "batchsize": "JSONL バッチサイズを上書きします（デフォルト: {{ .BatchSize }}）。",
+              "effort": "アクティブなプリセットで検出された推論の強さパラメーターを上書きします（none, minimal, low, medium, high, xhigh, max）。",
+              "force": "開始を拒否する代わりに既存のバッチロックを引き継ぎます。他の実行が放棄されているか古い場合にのみ使用してください。",
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "model": "モデルの上書き。",
+              "parallel": "JSONL の同時リクエスト上限を上書きします（デフォルト: {{ .Parallel }}）。",
+              "params": "設定を取得するモデルプリセット（デフォルト: {{ .DefaultModel }}）。",
+              "reason": "対応しているプリセットの推論モードを切り替えます（デフォルト設定を反転）。",
+              "stream": "バッチサイズが 1 の場合、ターミナルへのリアルタイムストリーミングを有効にします。（注意: ストリーミングはバックエンドのメタデータ保持をバイパスします）。",
+              "url": "API エンドポイント URL の上書き。"
+            },
+            "footer": "利用可能なプリセット:\n{{ .ModelParamList }}",
+            "usage": "使用方法: telocity batch retry <source.jsonl> <results.jsonl> [retry_out.jsonl] [options]"
+          },
+          "run": {
+            "description": "JSONL バッチをネイティブに実行または再開し、再試行、ペーシング、構造化出力を管理します。ターゲットを省略すると <stem>_results.jsonl を自動導出します。",
+            "flags": {
+              "apikey": "API キーの上書き。",
+              "batchsize": "JSONL バッチサイズを上書きします（デフォルト: {{ .BatchSize }}）。",
+              "effort": "アクティブなプリセットで検出された推論の強さパラメーターを上書きします（none, minimal, low, medium, high, xhigh, max）。",
+              "force": "開始を拒否する代わりに既存のバッチロックを引き継ぎます。他の実行が放棄されているか古い場合にのみ使用してください。",
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "model": "モデルの上書き。",
+              "parallel": "JSONL の同時リクエスト上限を上書きします（デフォルト: {{ .Parallel }}）。",
+              "params": "設定を取得するモデルプリセット（デフォルト: {{ .DefaultModel }}）。",
+              "reason": "対応しているプリセットの推論モードを切り替えます（デフォルト設定を反転）。",
+              "stream": "バッチサイズが 1 の場合、ターミナルへのリアルタイムストリーミングを有効にします。（注意: ストリーミングはバックエンドのメタデータ保持をバイパスします）。",
+              "url": "API エンドポイント URL の上書き。"
+            },
+            "footer": "利用可能なプリセット:\n{{ .ModelParamList }}",
+            "usage": "使用方法: telocity batch run <source.jsonl> [target.jsonl] [options]"
+          },
+          "status": {
+            "description": "バッチの進捗をオフラインで検査します（合計、成功、失敗、保留中、不正な件数、失敗理由）。リクエスト+結果のペアまたは単独の結果 JSONL を受け付けます。",
+            "flags": { "help": "このサブコマンドのヘルプ情報を表示します。" },
+            "usage": "使用方法: telocity batch status <source.jsonl> [results.jsonl] [options]"
+          },
+          "translate": {
+            "description": "翻訳タスク用に、ソーステキストファイルから構造化 JSONL リクエストバッチをコンパイルします。",
+            "flags": {
+              "chunksize": "チャンク/リクエストあたりの行数。（デフォルト: {{ .ChunkSize }}）",
+              "context": "各チャンクのプロンプトに含める追加コンテキストまたはコンテキストを含むファイルパス。",
+              "dryrun": "出力 JSONL を書き込まずに、チャンク数、行統計、先頭行をプレビューします。",
+              "effort": "アクティブなプリセットで検出された推論の強さパラメーターを上書きします（none, minimal, low, medium, high, xhigh, max）。",
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "model": "パラメーターセットで指定されたモデルを上書きします。",
+              "params": "プロンプトとモデル設定に使用するパラメーターセット。（デフォルト: {{ .DefaultModel }}）",
+              "reason": "対応しているプリセットの推論モードを切り替えます（デフォルト設定を反転）。",
+              "regex": "行ベースのチャンクサイズの代わりに、ソースファイルをチャンクに分割するための正規表現パターン。",
+              "source": "翻訳プロンプトのソース言語。",
+              "target": "翻訳プロンプトのターゲット言語。"
+            },
+            "footer": "\n利用可能なパラメーターセット:\n{{ .ModelParamList }}\n\n利用可能な JSONL 形式:\n{{ .FormatsList }}",
+            "usage": "使用方法: telocity batch translate <source_file> <target_jsonl_file> [options]"
+          }
+        },
+        "subcommands": {
+          "export": "完了した結果 JSONL から成功したレスポンスをプレーンテキストにエクスポートします。",
+          "merge": "成功した再試行 JSONL エントリを元の結果 JSONL にマージします。",
+          "prompt": "テキストまたは stdin から一般的なプロンプト JSONL リクエストバッチをコンパイルします。",
+          "retry": "前回のバッチ結果 JSONL から失敗したリクエストのみを再試行します。",
+          "run": "JSONL バッチをネイティブに実行または再開します。",
+          "status": "バッチの進捗と失敗理由をオフラインで検査します。",
+          "translate": "ソーステキストファイルから翻訳 JSONL リクエストバッチをコンパイルします。"
+        },
+        "subcommandsHeader": "サブコマンド:",
+        "usage": "使用方法: telocity batch <subcommand> [options]"
+      },
+      "chat": {
+        "description": "追記専用 JSONL チャットログを基盤とする対話型チャットセッションを開始または再開します。各行には推論出力とプリセット設定（`telocity` メタデータ）が含まれます。再開時はメタデータを含む最後の行から読み取り、各プリセットの `preserveReasoning` 設定を尊重します。",
+        "flags": {
+          "apikey": "リクエスト用の API キーを指定します。",
+          "effort": "アクティブなプリセットで検出された推論の強さパラメーターを上書きします（none, minimal, low, medium, high, xhigh, max）。",
+          "export": "チャットログ JSONL を Markdown にエクスポートします（stdout または任意の出力ファイル。--reason と組み合わせると推論ブロックを含めます）。",
+          "help": "このコマンドのヘルプ情報を表示します。",
+          "model": "プリセットで指定されたモデル名を上書きします。",
+          "outfile": "--export でチャットログをエクスポートする際の出力ファイルパス。",
+          "params": "モデルパラメータープリセットを選択します（デフォルト: {{ .DefaultModel }}。既存のログを再開する場合は保存されたプリセットがデフォルト）。",
+          "reason": "対応しているプリセットの推論モードを切り替えます（デフォルト/保存済み設定を反転）。",
+          "sysprompt": "システムプロンプトを設定または置換します（インラインテキストまたはファイルパス）。",
+          "url": "API エンドポイント URL を上書きします。"
+        },
+        "footer": "利用可能なプリセット:\n{{ .ModelParamList }}",
+        "usage": "使用方法: telocity chat <chat_log.jsonl> [options]"
+      },
+      "config": {
+        "description": "Telocity の設定、アクティブロケール、ダウンロード済みトークナイザーモデル、ローカル OpenRouter バッチ記録、状態ディレクトリのクリーンアップを管理します。引数なしで実行するとこのヘルプを表示します。",
+        "flags": { "help": "このコマンドのヘルプ情報を表示します。" },
+        "footer": "サブコマンドのオプションは `telocity config <subcommand> --help` を実行してください。",
+        "subcommandHelp": {
+          "edit": {
+            "description": "config.json のパスを表示し、$EDITOR または最初に利用可能なエディターで開きます。",
+            "flags": { "help": "このサブコマンドのヘルプ情報を表示します。" },
+            "usage": "使用方法: telocity config edit [options]"
+          },
+          "lang": {
+            "description": "永続化されたアプリケーションロケールを locale.json に設定します（次回起動時に有効）。",
+            "flags": { "help": "このサブコマンドのヘルプ情報を表示します。" },
+            "footer": "サポートされているロケール:\n{{ .LocaleList }}",
+            "usage": "使用方法: telocity config lang <locale> [options]"
+          },
+          "models": {
+            "description": "ローカル状態ディレクトリからダウンロード済みのトークナイザーモデル設定とコンパイル済みバイナリを一覧表示または削除します。",
+            "flags": {
+              "all": "対象のすべてのモデルまたはバイナリを削除します。",
+              "bin": "対象のモデルコンパイル済みバイナリファイル（.bin）。",
+              "force": "確認なしで強制削除します（非対話時は必須）。",
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "list": "現在ディスクに保存されているキャッシュ済みトークナイザーファイルを一覧表示します。",
+              "model": "対象のモデル設定ファイル（.json と _config.json）。"
+            },
+            "usage": "使用方法: telocity config models [model_name] [options]"
+          },
+          "openrouter": {
+            "description": "状態ディレクトリに保存されたローカル OpenRouter バッチ追跡記録を一覧表示または削除します（OpenRouter 上のリモートバッチには影響しません）。",
+            "flags": {
+              "all": "ローカルのすべての OpenRouter バッチ追跡記録を削除します。",
+              "force": "確認なしで強制削除します（非対話時は必須）。",
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "list": "ローカルで追跡されているすべての OpenRouter バッチ送信を一覧表示します。"
+            },
+            "usage": "使用方法: telocity config openrouter [batch.json|batch_id] [options]"
+          },
+          "reset": {
+            "description": "config.json と locale.json を削除し、次回実行時に初期デフォルトを再生成します。",
+            "flags": {
+              "force": "確認なしで強制削除します（非対話時は必須）。",
+              "help": "このサブコマンドのヘルプ情報を表示します。"
+            },
+            "usage": "使用方法: telocity config reset [options]"
+          },
+          "wipe": {
+            "description": "Telocity の状態ディレクトリ自体は残したまま、その中のすべてのファイルとフォルダーを完全に削除します。対話型 TTY のみ。プロンプトで '{{ .Phrase }}' を入力する必要があります。",
+            "flags": { "help": "このサブコマンドのヘルプ情報を表示します。" },
+            "usage": "使用方法: telocity config wipe [options]"
+          }
+        },
+        "subcommands": {
+          "edit": "config.json を設定済みのテキストエディターで開きます。",
+          "lang": "永続化されたアプリケーション UI ロケールを設定します。",
+          "models": "ダウンロード済みのトークナイザーモデル/バイナリファイルを一覧表示または削除します。",
+          "openrouter": "ローカルの OpenRouter バッチ追跡データを一覧表示または削除します。",
+          "reset": "config.json と locale.json を削除してデフォルトに戻します。",
+          "wipe": "Telocity 状態ディレクトリのすべての内容を削除します（対話型 TTY のみ）。"
+        },
+        "subcommandsHeader": "サブコマンド:",
+        "usage": "使用方法: telocity config <subcommand> [options]"
+      },
+      "json": {
+        "description": "欠落キーの検出、翻訳のインプレースマージ、階層 JSON のサイズ分割を行う構造化 JSON 翻訳ツリーマルチツールです。引数なしで実行するとこのヘルプを表示します。",
+        "flags": { "help": "このコマンドのヘルプ情報を表示します。" },
+        "footer": "サブコマンドのオプションは `telocity json <subcommand> --help` を実行してください。",
+        "subcommandHelp": {
+          "diff": {
+            "description": "<source.json> に存在して <target.json> に欠落しているキーを検出し、枝刈りしたツリーを [output.json]（デフォルト: missing_strings.json）に書き出します。",
+            "flags": { "help": "このサブコマンドのヘルプ情報を表示します。" },
+            "usage": "使用方法: telocity json diff <source.json> <target.json> [output.json] [options]"
+          },
+          "merge": {
+            "description": "<translations.json> のローカライズ済み値を <target.json> にディープマージし、<target.json> をインプレースでアトミックに書き換えます。",
+            "flags": { "help": "このサブコマンドのヘルプ情報を表示します。" },
+            "usage": "使用方法: telocity json merge <target.json> <translations.json> [options]"
+          },
+          "split": {
+            "description": "ネストされたオブジェクトパスを保持したまま、階層 JSON ファイルを <output_dir> 内のサイズ制限付きパーツに分割します。",
+            "flags": {
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "size": "各分割ファイルの最大サイズ（KB）（デフォルト: 20）。"
+            },
+            "usage": "使用方法: telocity json split <source.json> <output_dir> [options]"
+          }
+        },
+        "subcommands": {
+          "diff": "ソース JSON に存在してターゲット JSON に欠落しているキーを抽出します。",
+          "merge": "翻訳 JSON ファイルをターゲット JSON ファイルにインプレースでディープマージします。",
+          "split": "階層 JSON ファイルをパスを保持したサイズ制限付きパーツに分割します。"
+        },
+        "subcommandsHeader": "サブコマンド:",
+        "usage": "使用方法: telocity json <subcommand> [options]"
+      },
+      "oneshot": {
+        "description": "LLM に対して単発のワンショットプロンプトを実行します。プロンプトはリテラルテキストまたはファイルパスです。標準入力（stdin）、テキストファイル、画像、音声からのコンテキストをサポートします。",
+        "flags": {
+          "apikey": "リクエスト用の API キーを指定します。",
+          "audio": "音声コンテキスト用の音声ファイルへのパス。サポート形式: mp3, mp4, mpeg, mpga, m4a, wav, webm。",
+          "chunksize": "入力テキストを切り詰める際に使用するチャンクサイズ。",
+          "effort": "アクティブなプリセットで検出された推論の強さパラメーターを上書きします（none, minimal, low, medium, high, xhigh, max）。",
+          "file": "プロンプトにコンテキストとして追加するテキストファイルへのパス。",
+          "help": "このコマンドのヘルプ情報を表示します。",
+          "image": "視覚コンテキスト用の画像へのパス。glob パターンとコロン区切りのリストをサポートします（例: \"img1.jpg:*.png\"）。サポート形式: png, jpg/jpeg, gif, webp。",
+          "model": "プリセットで指定されたモデル名を上書きします。",
+          "outfile": "LLM の出力を保存するパス。位置引数 [output_file] の代替として使用できます。",
+          "params": "モデルパラメータープリセットを選択します（デフォルト: {{ .DefaultModel }}）。",
+          "partial": "プロンプトプリセットを検索し、入力テキストを最初のチャンク行に切り詰めます。",
+          "pselector": "設定テンプレートからプロンプトプリセットを検索して命令として使用します。",
+          "reason": "対応しているプリセットの推論モードを切り替えます（デフォルト設定を反転）。",
+          "sysprompt": "使用するシステムプロンプトまたはシステムプロンプトを含むファイルパス。プリセットのシステムプロンプトを上書きします。",
+          "url": "API エンドポイント URL を上書きします。"
+        },
+        "footer": "利用可能なプリセット:\n{{ .ModelParamList }}",
+        "usage": "使用方法: telocity oneshot \"<prompt>\" [output_file] [options]"
+      },
+      "openrouter": {
+        "description": "API キーステータス、OpenRouter Batch API ワークフロー、ローカル結果統計のための OpenRouter マルチツールです。引数なしで実行するとこのヘルプを表示します。",
+        "flags": { "help": "このコマンドのヘルプ情報を表示します。" },
+        "footer": "サブコマンドのオプションは `telocity openrouter <subcommand> --help` を実行してください。",
+        "subcommandHelp": {
+          "cancel": {
+            "description": "実行中の OpenRouter バッチのキャンセルを要求します（有効な組織の OpenAI および Google Vertex バッチジョブでサポート）。",
+            "flags": {
+              "apikey": "使用する OpenRouter API キー。他のすべてのキー設定を上書きします。",
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "params": "API キーのフォールバックを検索するために使用するプリセット設定キー。"
+            },
+            "usage": "使用方法: telocity openrouter cancel <batch.json|batch_id> [options]"
+          },
+          "key": {
+            "description": "OpenRouter API キーの制限、日次/週次/月次使用量、残りクレジットを取得して表示します。",
+            "flags": {
+              "apikey": "照会する OpenRouter API キー。他のすべてのキー設定を上書きします。",
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "params": "API キーのフォールバックを検索するために使用するプリセット設定キー。"
+            },
+            "usage": "使用方法: telocity openrouter key [options]"
+          },
+          "list": {
+            "description": "OpenRouter バッチを新しい順に一覧表示し、ステータス、プロバイダー、リクエスト数、関連付けられたローカルファイル名を表示します。",
+            "flags": {
+              "after": "前方ページネーション用のカーソルバッチ ID（前ページの last_id）。",
+              "all": "一致するすべてのバッチを自動的にページネーションします。",
+              "apikey": "使用する OpenRouter API キー。他のすべてのキー設定を上書きします。",
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "limit": "1 ページあたりの最大バッチ数（1-100、デフォルト: 20）。",
+              "params": "API キーのフォールバックを検索するために使用するプリセット設定キー。",
+              "status": "カンマ区切りのステータスフィルター（validating, in_progress, completed, failed, expired, cancelled）。"
+            },
+            "usage": "使用方法: telocity openrouter list [options]"
+          },
+          "prep": {
+            "description": "既存の Telocity リクエスト JSONL ファイル（`batch translate` または `batch prompt` でコンパイル済み）を、ストリーミング安全なキー順（`requests` を最後）とローカル検証を備えた OpenRouter Batch API JSON ファイルに変換します。",
+            "flags": {
+              "callback": "バッチが最終ステータスに達したときに通知する公開 HTTPS Webhook URL。",
+              "endpoint": "バッチエンドポイントを上書きします（デフォルトでは JSONL から推論）。",
+              "force": "ターゲット JSON ファイルが既に存在する場合は上書きします。",
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "model": "トップレベルのバッチモデルスラッグを上書きします（デフォルトでは JSONL から推論）。",
+              "nofallbacks": "provider.allow_fallbacks を false に設定し、バッチを選択したプロバイダーに固定します。",
+              "params": "デフォルトの metadata.orBatch 設定を読み込むためのオプションのプリセットキー。",
+              "provider": "provider.only 用のカンマ区切り OpenRouter プロバイダースラッグ（例: \"anthropic\" または \"google-vertex,google-ai-studio\"）。"
+            },
+            "footer": "利用可能なプリセット:\n{{ .ModelParamList }}",
+            "usage": "使用方法: telocity openrouter prep <source.jsonl> [target.json] [options]"
+          },
+          "remove": {
+            "description": "完了したバッチとその保存済みアーティファクトを OpenRouter から削除し、ローカル追跡記録をクリーンアップします。",
+            "flags": {
+              "apikey": "使用する OpenRouter API キー。他のすべてのキー設定を上書きします。",
+              "force": "確認プロンプトなしで削除します（非対話時は必須）。",
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "params": "API キーのフォールバックを検索するために使用するプリセット設定キー。"
+            },
+            "usage": "使用方法: telocity openrouter remove <batch.json|batch_id> [options]"
+          },
+          "run": {
+            "description": "OpenRouter Batch JSON ファイルが未送信の場合は送信し、送信済みまたはバッチ ID が指定された場合はステータスを確認してページネーションされた結果を Telocity 互換 JSONL（入力 custom_id 順に再並べ替え）として取得します。",
+            "flags": {
+              "apikey": "使用する OpenRouter API キー。他のすべてのキー設定を上書きします。",
+              "force": "ターゲットの結果 JSONL ファイルが既に存在する場合は上書きします。",
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "interval": "--wait が有効な場合のポーリング間隔（秒）（デフォルト: 60）。",
+              "params": "API キーのフォールバックを検索するために使用するプリセット設定キー。",
+              "resubmit": "このファイルに既に記録された送信がある場合でも、強制的に新しいバッチを送信します。",
+              "wait": "バッチが最終ステータスに達するまでポーリングし、結果を自動的にダウンロードします。"
+            },
+            "usage": "使用方法: telocity openrouter run <batch.json|batch_id> [target.jsonl] [options]"
+          },
+          "stats": {
+            "description": "ローカルの OpenRouter バッチ結果 JSONL ファイルをオフラインで分析し、リクエスト、コスト、トークン内訳、モデル、プロバイダー、失敗を要約します。",
+            "flags": { "help": "このサブコマンドのヘルプ情報を表示します。" },
+            "usage": "使用方法: telocity openrouter stats <results.jsonl> [options]"
+          }
+        },
+        "subcommands": {
+          "cancel": "実行中の OpenRouter バッチのキャンセルを要求します。",
+          "key": "OpenRouter API キーの制限、使用量、残りクレジットを表示します。",
+          "list": "OpenRouter バッチとそのステータスを一覧表示します。",
+          "prep": "Telocity JSONL ファイルを OpenRouter Batch API JSON ファイルに変換します。",
+          "remove": "完了した OpenRouter バッチとそのローカル状態を削除します。",
+          "run": "OpenRouter Batch JSON ファイルを送信するか、送信済みの場合は結果を取得します。",
+          "stats": "ローカルの OpenRouter バッチ結果 JSONL ファイルを要約します。"
+        },
+        "subcommandsHeader": "サブコマンド:",
+        "usage": "使用方法: telocity openrouter <subcommand> [options]"
+      },
+      "reader": {
+        "description": "ページ分割された集中型ブラウザーリーダーでプレーンテキストの書籍を読むためのローカル HTTP Web サーバーを起動します（ソースファイルが指定されない場合はライブラリモードを開きます）。",
+        "flags": {
+          "help": "このコマンドのヘルプ情報を表示します。",
+          "port": "ローカル HTTP リーダーサーバーをバインドする TCP ポート（デフォルト: 33636）。"
+        },
+        "usage": "使用方法: telocity reader [source_path] [options]"
+      },
+      "scripts": {
+        "description": "シェルセットアップ、オフラインリーダー、AI エージェント連携用の自己完結型スタンドアロンアーティファクトを stdout に出力します。各スクリプトの出力を保存または source するには stdout をリダイレクトしてください。",
+        "flags": { "help": "このコマンドのヘルプ情報を表示します。" },
+        "footer": "各出力の詳細は `telocity scripts <subcommand> --help` を実行してください。",
+        "subcommandHelp": {
+          "completions": {
+            "description": "すべてのコマンド、ネストされたサブコマンド、フラグ、ロケール、トークナイザー、現在の設定のプリセットとテンプレートを網羅する Bash 補完スクリプトを生成して stdout に出力します。ファイルにリダイレクトし、シェルプロファイルから source してください。",
+            "flags": { "help": "このサブコマンドのヘルプ情報を表示します。" },
+            "usage": "使用方法: telocity scripts completions [options]"
+          },
+          "reader": {
+            "description": "Telocity ページ分割ブックリーダー用の自己完結型オフライン HTML ドキュメントを stdout に出力します。出力を .html ファイルとして保存し、サーバーなしで file:// から直接開けます。",
+            "flags": { "help": "このサブコマンドのヘルプ情報を表示します。" },
+            "usage": "使用方法: telocity scripts reader [options]"
+          },
+          "skill": {
+            "description": "AI コーディングエージェント向けに、Telocity のコマンド、フラグ、ワークフロー、注意点を記した簡潔な Markdown 使用ガイド（AGENT_SKILL_MD）を出力します。",
+            "flags": { "help": "このサブコマンドのヘルプ情報を表示します。" },
+            "usage": "使用方法: telocity scripts skill [options]"
+          }
+        },
+        "subcommands": {
+          "completions": "すべてのコマンド、プリセット、テンプレート、ロケール用の Bash 補完スクリプトを出力します。",
+          "reader": "file:// で使用するスタンドアロンのオフライン HTML ページ分割リーダーページを出力します。",
+          "skill": "AI エージェント向けの簡潔な Markdown CLI 使用ガイドを出力します。"
+        },
+        "subcommandsHeader": "サブコマンド:",
+        "usage": "使用方法: telocity scripts <subcommand> [options]"
+      },
+      "swe": {
+        "description": "ネイティブツール呼び出し（`bash`、`read`、`edit`、`write`、`fetch`）とワークスペース対応の権限ゲート（`human`、`confirm`、`yolo` モード）を備えた自律型 SWE コーディングエージェントループを実行します。",
+        "flags": {
+          "apikey": "リクエスト用の API キーを指定します。",
+          "context": "コンテキスト管理戦略: full、truncate、または compact（デフォルト: {{ .ContextMode }}）。",
+          "contextwindow": "モデルのコンテキストウィンドウ（トークン数）。プリセットの metadata.contextWindow と SWE.contextWindow を上書きします。",
+          "costlimit": "停止前の最大コスト上限。0 で無効（デフォルト: {{ .CostLimit }}）。",
+          "cwd": "ファイルゲートと実行されるシェルコマンド用のワークスペースおよび作業ディレクトリ。",
+          "effort": "アクティブなプリセットで検出された推論の強さパラメーターを上書きします（none, minimal, low, medium, high, xhigh, max）。",
+          "exitimmediately": "エージェントが提出したら、追加タスクのプロンプトを出さずにすぐ終了します。",
+          "file": "タスクコンテキストとして含めるテキストファイルへのパス。",
+          "help": "このコマンドのヘルプ情報を表示します。",
+          "image": "このセッションの画像サポートを有効にします（未設定または false のプリセット metadata.imageSupport を上書き。設定リロードをまたいでセッション中固定）。",
+          "mode": "エージェント対話モード: human（ワークスペース内の read/edit/write と fetch を自動承認。bash とワークスペース外ファイルではプロンプト）、confirm（すべてのツールでプロンプト）、または yolo（プロンプトなし）（デフォルト: {{ .DefaultMode }}）。",
+          "model": "プリセットで指定されたモデル名を上書きします。",
+          "outfile": "エージェントの軌跡 JSON ファイルを保存するパス。",
+          "params": "モデルパラメータープリセットを選択します（デフォルト: {{ .DefaultModel }}）。",
+          "prompt": "組み込みのインスタンスプロンプトテンプレートを置換します（インラインテキストまたはファイルパス。{{ .Task }}、{{ .Cwd }}、{{ .TempDir }}、{{ .TimeoutSec }} などをサポート）。追加するには config.json の SWE.extraInstructions / SWE.platformInstructions を使用してください。",
+          "reason": "対応しているプリセットの推論モードを切り替えます（デフォルト設定を反転）。",
+          "shell": "コマンドを実行するシェル実行ファイル（例: bash, sh, pwsh, powershell, cmd）。",
+          "steplimit": "LLM ステップの最大数。0 で無効（デフォルト: {{ .StepLimit }}）。",
+          "sysprompt": "組み込みのシステムプロンプトテンプレートを置換します（インラインテキストまたはファイルパス。{{ .Task }}、{{ .Cwd }}、{{ .TempDir }}、{{ .TimeoutSec }} などをサポート）。",
+          "timelimit": "最大実時間（秒）。0 で無効（デフォルト: {{ .TimeLimit }}）。",
+          "timeout": "コマンドごとの実行タイムアウト（秒）（デフォルト: {{ .Timeout }}）。",
+          "url": "API エンドポイント URL を上書きします。",
+          "yolo": "--mode yolo の省略形（確認なしでコマンドを実行）。"
+        },
+        "footer": "利用可能なプリセット:\n{{ .ModelParamList }}",
+        "usage": "使用方法: telocity swe [task_or_file] [options]"
+      },
+      "tokens": {
+        "description": "ダウンロード済みのモデルトークナイザーを使用して、JSONL バッチ（リクエストまたはレスポンス）またはプレーンテキストファイル内の正確なトークン数をカウントします。JSONL とプレーンテキストを自動検出します。",
+        "flags": {
+          "chunksize": "プレーンテキスト入力をカウントする際のチャンクあたりの行数（プリセットのデフォルトを上書き）。",
+          "help": "このコマンドのヘルプ情報を表示します。",
+          "params": "トークナイザー（およびデフォルトのプレーンテキストチャンクサイズ）を使用するモデルプリセット（デフォルト: {{ .DefaultModel }}）。",
+          "raw": "JSONL の自動検出をバイパスし、入力を生の行境界プレーンテキストチャンクとしてカウントします。"
+        },
+        "footer": "\n利用可能なトークナイザー:\n{{ .TokenParamList }}",
+        "usage": "使用方法: telocity tokens <file> [options]"
+      },
+      "txt": {
+        "description": "行の長さの測定、テキスト比較、ディレクトリのマージ、大きなファイルの分割、テキストの削除/クリーンアップを行うプレーンテキストおよびファイルユーティリティのマルチツールです。引数なしで実行するとこのヘルプを表示します。",
+        "flags": { "help": "このコマンドのヘルプ情報を表示します。" },
+        "footer": "サブコマンドのオプションは `telocity txt <subcommand> --help` を実行してください。",
+        "subcommandHelp": {
+          "avg": {
+            "description": "ファイルまたはパイプされた stdin 内の空でない行ごとの平均文字数（書記素）とバイト数を計算します。",
+            "flags": { "help": "このサブコマンドのヘルプ情報を表示します。" },
+            "usage": "使用方法: telocity txt avg [source_path] [options]"
+          },
+          "compare": {
+            "description": "2 つのプレーンテキストまたは Telocity JSONL 出力ファイルを比較し、きれいなプレーンテキストの並列（またはインターリーブ）ビューを書き出します。デフォルトでは JSONL エンベロープ、Markdown 形式、余分な空白を除去します。",
+            "flags": {
+              "align": "Gale–Church の長さ比率アライメントを使用して、行数が一致しない場合を自動整列します（1:1, 1:2, 2:1, 1:0, 0:1）。",
+              "cjkpad": "全角文字が含まれる場合、左列を全角の表意空白でパディングします（プロポーショナルフォント用）。",
+              "force": "2 つの入力ファイルの行数が異なる場合でも強制的にマージします。",
+              "gap": "ペアになったセグメント間に空行（インターリーブモードでは区切り線）を挿入します。",
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "interleaved": "ソースと翻訳のブロックを並列列ではなく縦に積み重ねます。",
+              "keepmarkdown": "Markdown をプレーンテキストに除去せず保持します。",
+              "numbers": "各ペアセグメントの先頭に行番号を付けます（整列時はソース:ターゲットの範囲）。",
+              "separator": "並列レイアウトの列区切り文字列。（デフォルト: '{{ .Separator }}'）",
+              "width": "列幅（文字数）: 対称なら <N>、非対称なら <left>:<right>。（デフォルト: {{ .Width }}）"
+            },
+            "usage": "使用方法: telocity txt compare <file1> <file2> <target> [options]"
+          },
+          "merge": {
+            "description": "ソースディレクトリからテキストファイルを再帰的に検索してマージします。フラグまたは .mginclude/.mgignore ファイルによる glob フィルタリングをサポートします。",
+            "flags": {
+              "exclude": "除外する glob パターン（コロン区切り、例: \"tests/**:node_modules/**\"）またはパターンを含むファイルへのパス。",
+              "extension": "検索するファイル拡張子（必須）。",
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "include": "含める glob パターン（コロン区切り、例: \"src/**:libs/**\"）またはパターンを含むファイルへのパス。",
+              "noignore": "ローカルの .mgignore ファイルのルールを読み込まない/適用しない。",
+              "stripcomments": "マージ時に認識されたソースファイルからコードコメントを削除します。"
+            },
+            "usage": "使用方法: telocity txt merge <source_directory> [target_directory] [options]"
+          },
+          "split": {
+            "description": "行を壊さずに大きなテキストファイルを小さなパーツに分割します。ターゲットディレクトリを省略するとサブフォルダーが自動的に作成されます。",
+            "flags": {
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "size": "各パーツの最大サイズ（メガバイト）（デフォルト: {{ .Size }}）。"
+            },
+            "usage": "使用方法: telocity txt split <source_path> [target_directory] [options]"
+          },
+          "strip": {
+            "description": "指定した区切り文字間の内容を削除または抽出し、コードコメントや Markdown を除去し、改行を正規化します。'-' で stdin を読み取り、ターゲットを省略すると stdout に書き出します。",
+            "flags": {
+              "brainrot": "段落間隔を二重改行に正規化します。",
+              "compress": "出力内の連続する空行を圧縮して削除します。",
+              "enddelimiter": "終了区切り文字。",
+              "extracttag": "区切り文字間の内容を削除せず抽出します。",
+              "help": "このサブコマンドのヘルプ情報を表示します。",
+              "lang": "--stripcomments 用の言語またはファイル拡張子ヒント（shebang のない stdin では必須）。",
+              "params": "プリセットの開始/終了区切り文字を使用します。",
+              "startdelimiter": "開始区切り文字。",
+              "stripcomments": "認識されたソースコードからコードコメントを削除します（ファイル拡張子または shebang から自動検出、または --lang で指定）。",
+              "unformat": "基本的な Markdown 形式（太字/斜体）を除去します。"
+            },
+            "footer": "タグ付きの利用可能なプリセット:\n{{ .ReasoningTagParamList }}",
+            "usage": "使用方法: telocity txt strip [source_path] [target_path] [options]"
+          }
+        },
+        "subcommands": {
+          "avg": "空でない行ごとの平均書記素とバイト数を計算します。",
+          "compare": "2 つのプレーンテキストまたは JSONL ファイルを並列またはインターリーブで比較します。",
+          "merge": "ディレクトリから拡張子ごとにテキストファイルを再帰的にマージします。",
+          "split": "大きなテキストファイルを行整列したサイズ制限付きパーツに分割します。",
+          "strip": "区切り文字、コメント、Markdown、余分な空行を削除/抽出します。"
+        },
+        "subcommandsHeader": "サブコマンド:",
+        "usage": "使用方法: telocity txt <subcommand> [options]"
+      }
+    },
+    "generic": {
+      "commandDescriptions": {
+        "batch": "JSONL バッチワークフローをコンパイル、実行、検査、再試行、マージ、エクスポートします。",
+        "chat": "JSONL ログを備えた対話型チャットセッションを開始または再開します。",
+        "config": "設定、ロケール、トークナイザーキャッシュ、OpenRouter 状態、状態ディレクトリを管理します。",
+        "help": "一般的なヘルプ、または特定のコマンド/サブコマンドのヘルプを表示します。",
+        "json": "構造化 JSON 翻訳ファイルの差分、マージ、分割を行います。",
+        "oneshot": "オプションのファイル、stdin、画像、音声コンテキスト付きで単一のプロンプトを実行します。",
+        "openrouter": "OpenRouter マルチツール: API キー制限、Batch API ワークフロー、ローカル結果統計。",
+        "reader": "ページ分割された書籍閲覧用のローカル Web サーバーを起動します。",
+        "scripts": "スタンドアロン出力を stdout に出力します（Bash 補完、オフライン HTML リーダー、AI エージェントガイド）。",
+        "swe": "ネイティブツールを備えた自律型 SWE コーディングエージェントを実行します。",
+        "tokens": "JSONL バッチまたはプレーンテキストファイル内の正確なトークン数をカウントします（自動検出）。",
+        "txt": "プレーンテキストおよびファイルユーティリティ（avg, compare, merge, split, strip）。"
+      },
+      "commandHeader": "コマンド:",
+      "flags": { "version": "アプリケーションのバージョンを表示します。" },
+      "footer": "各コマンドの詳細は `telocity <command> --help` または `telocity help <command> [subcommand]` を使用してください。",
+      "globalOptionsHeader": "グローバルオプション:",
+      "header": "telocity: LLM でテキストをバッチ処理するためのツール。",
+      "usage": "使用方法: telocity <command> [options]"
+    },
+    "optionsHeader": "オプション"
+  },
+  "languages": {
+    "_LLM_INSTRUCTIONS_ALIASES": "エイリアス生成ルール:\n各言語エントリについて、ターゲット言語を話すユーザーが入力する可能性のある小文字の検索語を 'aliases' 配列に包括的に追加してください。以下を含めます:\n1. コード: 標準の 2 文字および 3 文字 ISO コード（例: 'ja', 'jpn', 'fr', 'fra'）。\n2. 名前: 英語の言語名、その言語のネイティブ文字での名称（例: '日本語', 'Español'）、およびターゲット翻訳言語での名称（例: 'フランス語'）。\n3. 地域: ターゲット翻訳言語での国名または地域名（例: 'フランス', '西班牙', 'spain'）。\n4. 入力と文字体系: 非ラテン文字の場合、標準的なローマ字表記とキーボードの IME 入力文字列を含めます（例: ピンイン 'xibanyayu', 'zhongwen'、ひらがな/ローマ字 'にほんご', 'nihongo'）。ラテン文字の場合、アクセントを除去した変種を含めます（例: 'espanol', 'francais'）。\n5. 別名: 一般的な別の命名規則や地域方言（例: 'mandarin', 'castellano'）。\nすべての値は小文字で一意、厳密に関連し、ターゲット言語の文脈に言語学的に忠実であることを確認してください。言語間の混入や音声的な翻訳ミスを避けてください（例: Tagalog を '他ガログ' と訳さない）。",
+    "ARABIC": {
+      "aliases": [
+        "al-arabiyyah",
+        "ar",
+        "ara",
+        "arab",
+        "arabia",
+        "arabiago",
+        "arabic",
+        "العربية",
+        "アラビア",
+        "アラビア語"
+      ],
+      "name": "アラビア語"
+    },
+    "BENGALI": {
+      "aliases": [
+        "bangla",
+        "bangladesh",
+        "ben",
+        "bengal",
+        "bengali",
+        "bengarugo",
+        "bn",
+        "বাংলা",
+        "バングラデシュ",
+        "ベンガル",
+        "ベンガル語"
+      ],
+      "name": "ベンガル語"
+    },
+    "BURMESE": {
+      "aliases": [
+        "birumago",
+        "bur",
+        "burma",
+        "burmese",
+        "my",
+        "mya",
+        "myanmaago",
+        "myanmar",
+        "myanmasa",
+        "မြန်မာစာ",
+        "ビルマ",
+        "ビルマ語",
+        "ミャンマー",
+        "ミャンマー語"
+      ],
+      "name": "ビルマ語"
+    },
+    "CANTONESE": {
+      "aliases": [
+        "cantonese",
+        "guangdong",
+        "gwongdungwa",
+        "hk",
+        "hong kong",
+        "honkon",
+        "kantongo",
+        "macau",
+        "makao",
+        "yue",
+        "かんとんご",
+        "まかお",
+        "マカオ",
+        "广东话",
+        "広東",
+        "広東語",
+        "廣東話",
+        "香港"
+      ],
+      "name": "広東語"
+    },
+    "CHINESE": {
+      "aliases": [
+        "chi",
+        "china",
+        "chinese",
+        "chuugoku",
+        "chuugokugo",
+        "cn",
+        "kanwa",
+        "mandarin",
+        "putonghua",
+        "zh",
+        "zho",
+        "zhongwen",
+        "かんわ",
+        "ちゅうごく",
+        "ちゅうごくご",
+        "中国",
+        "中国語",
+        "中文",
+        "官話",
+        "普通话",
+        "汉语",
+        "漢語"
+      ],
+      "name": "中国語"
+    },
+    "CZECH": {
+      "aliases": [
+        "ces",
+        "cesky",
+        "cestina",
+        "čeština",
+        "cheko",
+        "chekogo",
+        "cs",
+        "cz",
+        "cze",
+        "czech",
+        "czech republic",
+        "czechia",
+        "ちぇこ",
+        "チェコ",
+        "ちぇこご",
+        "チェコ語"
+      ],
+      "name": "チェコ語"
+    },
+    "DETECTED": {
+      "aliases": [
+        "auto",
+        "auto detect",
+        "auto-detect",
+        "autodetect",
+        "detect",
+        "detected",
+        "jidoukenshutsu",
+        "lang",
+        "motonogengo",
+        "orig",
+        "original",
+        "soosugengo",
+        "source",
+        "sourcelang",
+        "src",
+        "げんのげんご",
+        "じどうけんしゅつ",
+        "そーすげんご",
+        "ソース言語",
+        "元の言語",
+        "元言語",
+        "自動",
+        "自動検出"
+      ],
+      "name": "元の言語"
+    },
+    "DUTCH": {
+      "aliases": [
+        "belgium",
+        "dut",
+        "dutch",
+        "holland",
+        "nederlands",
+        "netherlands",
+        "nl",
+        "nld",
+        "oranda",
+        "orandago",
+        "rango",
+        "おらんだ",
+        "オランダ",
+        "おらんだご",
+        "オランダ語",
+        "らんご",
+        "蘭語"
+      ],
+      "name": "オランダ語"
+    },
+    "ENGLISH": {
+      "aliases": [
+        "america",
+        "amerika",
+        "beikoku",
+        "britain",
+        "eigo",
+        "eikoku",
+        "en",
+        "eng",
+        "english",
+        "igirisu",
+        "uk",
+        "united kingdom",
+        "united states",
+        "us",
+        "usa",
+        "あめりか",
+        "アメリカ",
+        "いぎりす",
+        "イギリス",
+        "えいご",
+        "えいこく",
+        "べいこく",
+        "米国",
+        "英国",
+        "英語"
+      ],
+      "name": "英語"
+    },
+    "FILIPINO": {
+      "aliases": [
+        "fil",
+        "filipino",
+        "firipin",
+        "firipingo",
+        "firipinogo",
+        "ph",
+        "philippines",
+        "pilipino",
+        "tagalog",
+        "tagarogugo",
+        "tgl",
+        "tl",
+        "タガログ",
+        "たがろぐご",
+        "タガログ語",
+        "フィリピノ",
+        "ふぃりぴのご",
+        "フィリピノ語",
+        "ふぃりぴん",
+        "フィリピン",
+        "ふぃりぴんご",
+        "フィリピン語"
+      ],
+      "name": "フィリピノ語"
+    },
+    "FRENCH": {
+      "aliases": [
+        "fr",
+        "fra",
+        "francais",
+        "français",
+        "france",
+        "fre",
+        "french",
+        "furansu",
+        "furansugo",
+        "futsugo",
+        "ふつご",
+        "ふらんす",
+        "フランス",
+        "ふらんすご",
+        "フランス語",
+        "仏語"
+      ],
+      "name": "フランス語"
+    },
+    "GERMAN": {
+      "aliases": [
+        "austria",
+        "de",
+        "deu",
+        "deutsch",
+        "deutschland",
+        "doitsu",
+        "doitsugo",
+        "ger",
+        "german",
+        "germany",
+        "oosutoria",
+        "suisu",
+        "switzerland",
+        "おーすとりあ",
+        "オーストリア",
+        "すいす",
+        "スイス",
+        "どいつ",
+        "ドイツ",
+        "どいつご",
+        "ドイツ語"
+      ],
+      "name": "ドイツ語"
+    },
+    "GUJARATI": {
+      "aliases": [
+        "gu",
+        "guj",
+        "gujaraato",
+        "gujaraatogo",
+        "gujarat",
+        "gujarati",
+        "india",
+        "ગુજરાતી",
+        "ぐじゃらーと",
+        "グジャラート",
+        "ぐじゃらーとご",
+        "グジャラート語"
+      ],
+      "name": "グジャラート語"
+    },
+    "HEBREW": {
+      "aliases": [
+        "he",
+        "heb",
+        "hebrew",
+        "heburai",
+        "heburaigo",
+        "israel",
+        "isuraeru",
+        "ivrit",
+        "iw",
+        "עברית",
+        "いすらえる",
+        "イスラエル",
+        "へぶらい",
+        "ヘブライ",
+        "へぶらいご",
+        "ヘブライ語"
+      ],
+      "name": "ヘブライ語"
+    },
+    "HINDI": {
+      "aliases": [
+        "hi",
+        "hin",
+        "hindi",
+        "hindigo",
+        "hindii",
+        "hindiigo",
+        "hindustani",
+        "india",
+        "हिंदी",
+        "हिन्दी",
+        "ひんでぃー",
+        "ヒンディー",
+        "ひんでぃーご",
+        "ヒンディー語"
+      ],
+      "name": "ヒンディー語"
+    },
+    "INDONESIAN": {
+      "aliases": [
+        "bahasa",
+        "bahasa indonesia",
+        "id",
+        "ind",
+        "indo",
+        "indoneshia",
+        "indoneshiago",
+        "indonesia",
+        "indonesian",
+        "いんどねしあ",
+        "インドネシア",
+        "いんどねしあご",
+        "インドネシア語"
+      ],
+      "name": "インドネシア語"
+    },
+    "ITALIAN": {
+      "aliases": [
+        "it",
+        "ita",
+        "italia",
+        "italian",
+        "italiano",
+        "italy",
+        "itaria",
+        "itariago",
+        "いたりあ",
+        "イタリア",
+        "いたりあご",
+        "イタリア語"
+      ],
+      "name": "イタリア語"
+    },
+    "JAPANESE": {
+      "aliases": [
+        "ja",
+        "japan",
+        "japanese",
+        "jp",
+        "jpn",
+        "nihon",
+        "nihongo",
+        "nippon",
+        "じゃぱん",
+        "ジャパン",
+        "にっぽん",
+        "にほん",
+        "にほんご",
+        "日本",
+        "日本語"
+      ],
+      "name": "日本語"
+    },
+    "KAZAKH": {
+      "aliases": [
+        "kaz",
+        "kazafu",
+        "kazafugo",
+        "kazafusutan",
+        "kazakh",
+        "kazakhstan",
+        "kk",
+        "qazaq",
+        "қазақ",
+        "қазақша",
+        "かざふ",
+        "カザフ",
+        "かざふご",
+        "かざふすたん",
+        "カザフスタン",
+        "カザフ語"
+      ],
+      "name": "カザフ語"
+    },
+    "KHMER": {
+      "aliases": [
+        "cambodia",
+        "cambodian",
+        "kanbojia",
+        "kanbojiago",
+        "khm",
+        "khmer",
+        "km",
+        "kumeeru",
+        "kumeerugo",
+        "ភាសាខ្មែរ",
+        "かんぼじあ",
+        "カンボジア",
+        "かんぼじあご",
+        "カンボジア語",
+        "くめーる",
+        "クメール",
+        "くめーるご",
+        "クメール語"
+      ],
+      "name": "クメール語"
+    },
+    "KOREAN": {
+      "aliases": [
+        "chousen",
+        "chousengo",
+        "hangugo",
+        "hanguru",
+        "kankoku",
+        "kankokugo",
+        "ko",
+        "kor",
+        "korea",
+        "korean",
+        "kr",
+        "north korea",
+        "south korea",
+        "조선말",
+        "한국어",
+        "かんこく",
+        "かんこくご",
+        "ちょうせん",
+        "ちょうせんご",
+        "はんぐる",
+        "ハングル",
+        "朝鮮",
+        "朝鮮語",
+        "韓国",
+        "韓国語"
+      ],
+      "name": "韓国語"
+    },
+    "MALAY": {
+      "aliases": [
+        "bahasa malaysia",
+        "bahasa melayu",
+        "brunei",
+        "burunei",
+        "malay",
+        "malaysia",
+        "mareego",
+        "mareeshia",
+        "mareeshiago",
+        "may",
+        "ms",
+        "msa",
+        "singapore",
+        "ぶるねい",
+        "ブルネイ",
+        "マレー",
+        "まれーご",
+        "まれーしあ",
+        "マレーシア",
+        "まれーしあご",
+        "マレーシア語",
+        "マレー語"
+      ],
+      "name": "マレー語"
+    },
+    "MARATHI": {
+      "aliases": [
+        "india",
+        "mahaaraashutora",
+        "maharashtra",
+        "mar",
+        "maraatii",
+        "maraatiigo",
+        "marathi",
+        "mr",
+        "मराठी",
+        "まはーらーしゅとら",
+        "マハーラーシュトラ",
+        "まらーてぃー",
+        "マラーティー",
+        "まらーてぃーご",
+        "マラーティー語"
+      ],
+      "name": "マラーティー語"
+    },
+    "MONGOLIAN": {
+      "aliases": [
+        "mn",
+        "mon",
+        "mongol",
+        "mongolia",
+        "mongolian",
+        "mongoru",
+        "mongorugo",
+        "монгол",
+        "もんごる",
+        "モンゴル",
+        "もんごるご",
+        "モンゴル語"
+      ],
+      "name": "モンゴル語"
+    },
+    "PERSIAN": {
+      "aliases": [
+        "afghanistan",
+        "dari",
+        "fa",
+        "farsi",
+        "fas",
+        "iran",
+        "iran",
+        "per",
+        "persian",
+        "perusha",
+        "perushago",
+        "perushia",
+        "perushiago",
+        "tajik",
+        "tajikistan",
+        "فارسی",
+        "いらん",
+        "イラン",
+        "ぺるしあ",
+        "ペルシア",
+        "ぺるしあご",
+        "ペルシア語",
+        "ぺるしゃ",
+        "ペルシャ",
+        "ぺるしゃご",
+        "ペルシャ語"
+      ],
+      "name": "ペルシア語"
+    },
+    "POLISH": {
+      "aliases": [
+        "pl",
+        "pol",
+        "poland",
+        "polish",
+        "polski",
+        "polszczyzna",
+        "poorando",
+        "poorandogo",
+        "ぽーらんど",
+        "ポーランド",
+        "ぽーらんどご",
+        "ポーランド語"
+      ],
+      "name": "ポーランド語"
+    },
+    "PORTUGUESE": {
+      "aliases": [
+        "brasil",
+        "brazil",
+        "burajiru",
+        "por",
+        "port",
+        "portugal",
+        "portugues",
+        "português",
+        "portuguese",
+        "porutogaru",
+        "porutogarugo",
+        "pt",
+        "ぶらじる",
+        "ブラジル",
+        "ぽるとがる",
+        "ポルトガル",
+        "ぽるとがるご",
+        "ポルトガル語"
+      ],
+      "name": "ポルトガル語"
+    },
+    "RUSSIAN": {
+      "aliases": [
+        "roshia",
+        "roshiago",
+        "ru",
+        "rus",
+        "russia",
+        "russian",
+        "russkiy",
+        "русский",
+        "ろしあ",
+        "ロシア",
+        "ろしあご",
+        "ロシア語"
+      ],
+      "name": "ロシア語"
+    },
+    "SIMPLIFIED_CHINESE": {
+      "aliases": [
+        "china",
+        "chuugokutairiku",
+        "hans",
+        "jiantizhongwen",
+        "kantaiji",
+        "kantaijichuugokugo",
+        "sc",
+        "simplified chinese",
+        "singapore",
+        "zh-cn",
+        "zh-hans",
+        "かんたいじ",
+        "かんたいじちゅうごくご",
+        "ちゅうごくたいりく",
+        "中国大陸",
+        "简体",
+        "简体中文",
+        "簡体字",
+        "簡体字中国語"
+      ],
+      "name": "簡体字中国語"
+    },
+    "SPANISH": {
+      "aliases": [
+        "castellano",
+        "es",
+        "espana",
+        "españa",
+        "espanol",
+        "español",
+        "latam",
+        "mekishiko",
+        "mexico",
+        "ratenamerika",
+        "spa",
+        "spain",
+        "spanish",
+        "supein",
+        "supeingo",
+        "すぺいん",
+        "スペイン",
+        "すぺいんご",
+        "スペイン語",
+        "めきしこ",
+        "メキシコ",
+        "らてんあめりか",
+        "ラテンアメリカ"
+      ],
+      "name": "スペイン語"
+    },
+    "TAMIL": {
+      "aliases": [
+        "india",
+        "singapore",
+        "sri lanka",
+        "suriranka",
+        "ta",
+        "tam",
+        "tamil",
+        "tamiru",
+        "tamirugo",
+        "தமிழ்",
+        "すりらんか",
+        "スリランカ",
+        "たみる",
+        "タミル",
+        "たみるご",
+        "タミル語"
+      ],
+      "name": "タミル語"
+    },
+    "TELUGU": {
+      "aliases": [
+        "aandorapuradeshu",
+        "andhra pradesh",
+        "india",
+        "te",
+        "tel",
+        "telangana",
+        "telugu",
+        "terangaana",
+        "terugu",
+        "terugugo",
+        "తెలుగు",
+        "あーんどらぷらでーしゅ",
+        "アーンドラプラデーシュ",
+        "てらんがーな",
+        "テランガーナ",
+        "てるぐ",
+        "テルグ",
+        "てるぐご",
+        "テルグ語"
+      ],
+      "name": "テルグ語"
+    },
+    "THAI": {
+      "aliases": [
+        "phasa thai",
+        "tai",
+        "taigo",
+        "th",
+        "tha",
+        "thai",
+        "thailand",
+        "ภาษาไทย",
+        "たい",
+        "タイ",
+        "たいご",
+        "タイ語"
+      ],
+      "name": "タイ語"
+    },
+    "TIBETAN": {
+      "aliases": [
+        "bo",
+        "bod",
+        "bod-skad",
+        "chibetto",
+        "chibettogo",
+        "tib",
+        "tibet",
+        "tibetan",
+        "བོད་སྐད་",
+        "ちべっと",
+        "チベット",
+        "ちべっとご",
+        "チベット語"
+      ],
+      "name": "チベット語"
+    },
+    "TRADITIONAL_CHINESE": {
+      "aliases": [
+        "fantizhongwen",
+        "hant",
+        "hantaiji",
+        "hantaijichuugokugo",
+        "hong kong",
+        "taiwan",
+        "tc",
+        "traditional chinese",
+        "zh-hant",
+        "zh-hk",
+        "zh-tw",
+        "たいわん",
+        "はんたいじ",
+        "はんたいじちゅうごくご",
+        "台湾",
+        "繁体中文",
+        "繁体字",
+        "繁体字中国語",
+        "繁體",
+        "繁體中文"
+      ],
+      "name": "繁体字中国語"
+    },
+    "TURKISH": {
+      "aliases": [
+        "toruko",
+        "torukogo",
+        "tr",
+        "tur",
+        "turkce",
+        "türkçe",
+        "turkey",
+        "turkish",
+        "turkiye",
+        "türkiye",
+        "とるこ",
+        "トルコ",
+        "とるこご",
+        "トルコ語"
+      ],
+      "name": "トルコ語"
+    },
+    "UKRAINIAN": {
+      "aliases": [
+        "ua",
+        "uk",
+        "ukr",
+        "ukraine",
+        "ukrainian",
+        "ukrayinska",
+        "ukuraina",
+        "ukurainago",
+        "українська",
+        "うくらいな",
+        "ウクライナ",
+        "うくらいなご",
+        "ウクライナ語"
+      ],
+      "name": "ウクライナ語"
+    },
+    "URDU": {
+      "aliases": [
+        "india",
+        "pakistan",
+        "pakisutan",
+        "ur",
+        "urd",
+        "urdu",
+        "uruduu",
+        "uruduugo",
+        "اردو",
+        "うるどぅー",
+        "ウルドゥー",
+        "うるどぅーご",
+        "ウルドゥー語",
+        "ぱきすたん",
+        "パキスタン"
+      ],
+      "name": "ウルドゥー語"
+    },
+    "UYGHUR": {
+      "aliases": [
+        "shinkyou",
+        "ug",
+        "uig",
+        "uighur",
+        "uiguru",
+        "uigurugo",
+        "uyghur",
+        "xinjiang",
+        "ئۇيغۇر",
+        "ئۇيغۇرچە",
+        "ういぐる",
+        "ウイグル",
+        "ういぐるご",
+        "ウイグル語",
+        "しんきょう",
+        "新疆"
+      ],
+      "name": "ウイグル語"
+    },
+    "VIETNAMESE": {
+      "aliases": [
+        "betonamu",
+        "betonamugo",
+        "tieng viet",
+        "tiếng việt",
+        "vi",
+        "vie",
+        "vietnam",
+        "vietnamese",
+        "vn",
+        "べとなむ",
+        "ベトナム",
+        "べとなむご",
+        "ベトナム語"
+      ],
+      "name": "ベトナム語"
+    }
+  },
+  "m": {
+    "c": {
+      "avg": {
+        "averageBytesPerLine": "空でない行ごとの平均バイト数: {{ .AvgBytes }}",
+        "averageCharsPerLine": "空でない行ごとの平均文字数（書記素）: {{ .AvgChars }}"
+      },
+      "br": {
+        "exportedSuccessfully": "'{{ .TargetPath }}' に正常にエクスポートしました。",
+        "statusFailed": "失敗",
+        "statusFailuresSection": "失敗したリクエスト",
+        "statusHeader": "=== バッチステータス: {{ .FileName }} ===",
+        "statusMalformed": "不正",
+        "statusMoreFailures": "... 他 {{ .Count }} 件の失敗があります。",
+        "statusPending": "保留中",
+        "statusSucceeded": "成功",
+        "statusTotal": "総リクエスト数"
+      },
+      "cfg": {
+        "cachedModelsHeader": "キャッシュ済みトークナイザーファイル",
+        "cfgDeletedSuccessfully": "設定ファイルを正常に削除しました。",
+        "filesToDelete": "以下のファイルが削除されます:",
+        "localeSuccessfullyChanged": "ロケールを {{ .Locale }} に変更しました。",
+        "modelFilesDeletedSuccessfully": "対象のファイルをすべて正常に削除しました。",
+        "noFilesToDelete": "削除するファイルが見つかりません。",
+        "noModelsCached": "キャッシュ済みのトークナイザーファイルが見つかりません。",
+        "noOrBatchStateFound": "ローカルの OpenRouter バッチ追跡ファイルが見つかりません。",
+        "orBatchStateDeleted": "ローカルの OpenRouter バッチ追跡記録を {{ .Count }} 件削除しました。",
+        "orBatchStateHeader": "ローカル OpenRouter バッチ追跡記録",
+        "wipeAlreadyEmpty": "Telocity の状態ディレクトリは既に空です。",
+        "wipeConfirmPrompt": "上記のすべての内容を完全に削除するには、'{{ .Phrase }}' を正確に入力してください: ",
+        "wipeSuccess": "'{{ .StateDir }}' から {{ .Count }} 項目を消去しました（状態ディレクトリは保持）。",
+        "wipeWarningHeader": "警告: これにより '{{ .StateDir }}' 内のすべての内容が完全に削除されます:"
+      },
+      "chat": {
+        "currentSystemPromptLabel": "現在のシステムプロンプト:",
+        "emptyHistory": "（チャットログにまだメッセージがありません。）",
+        "exportedSuccessfully": "チャットログを '{{ .TargetPath }}' にエクスポートしました。",
+        "hasImageTag": "[画像: {{ .Count }}]",
+        "hasReasoningTag": "[推論]",
+        "imageAttached": "画像 '{{ .Source }}' を添付しました（{{ .Mime }}, {{ .Size }}）。{{ .Pending }} 枚の画像が次のメッセージ用にキューに入っています。",
+        "imagesCleared": "キューに入っていた {{ .Count }} 枚の画像をクリアしました。",
+        "imagesDisabledHint": "注意: アクティブなプリセットで metadata.imageSupport=true が設定されていません。メッセージを送信すると画像はそのまま送信されます。",
+        "imagesListHeader": "次のメッセージ用にキューに入っている画像:",
+        "logFileInfo": "チャットログ: {{ .Path }}",
+        "newChatBanner": "新しいチャットを開始しました。メッセージを入力してください（/sp でシステムプロンプト、/h でコマンド、/m で複数行、/q で終了）",
+        "noImagesQueued": "次のメッセージ用にキューに入っている画像はありません。/img <path|url> で添付できます。",
+        "noneLabel": "なし",
+        "resumedChatBanner": "チャットを再開しました（{{ .Count }} 件のメッセージ、プリセット: {{ .Preset }}、システムプロンプト: {{ .SystemPrompt }}）。（/h でコマンド、/q で終了）",
+        "resumedFromSnapshotOnly": "警告: プリセット '{{ .Preset }}' は config.json に存在しません。保存済みのチャットログ設定から再開します。",
+        "runtimeStatus": "プリセット: {{ .Preset }}（{{ .Variant }}、モデル: {{ .Model }}）\n推論: {{ .Reasoning }} | 強さ: {{ .Effort }} | 画像: {{ .Images }}\nシステムプロンプト: {{ .SystemPrompt }} | メッセージ: {{ .Messages }} | トークン: {{ .Tokens }} | コスト: ${{ .Cost }}\nログ: {{ .LogPath }}",
+        "savedLog": "チャットログを '{{ .LogPath }}' に保存しました",
+        "sessionSummary": "チャット終了 — ターン: {{ .Turns }}、メッセージ: {{ .Messages }}、トークン: {{ .Tokens }}、コスト: ${{ .Cost }}",
+        "setLabel": "設定済み",
+        "slashHelp": "利用可能なチャットコマンド:\n  /sp [text|file|clear] システムプロンプトを表示、設定、またはクリア\n  /img [path|url|clear] 次のメッセージ用にローカルまたはリモート画像をキューに入れる（省略時は一覧表示）\n  /m                    複数行メッセージ入力を開始\n  /r [on|off]           推論のオン/オフを切り替え（プリセットバリアントを切り替えて設定を再読み込み）\n  /e [level|reset]      推論の強さを表示または設定（none, minimal, low, medium, high, xhigh, max）\n  /reload               ディスクから config.json をアクティブセッションに再読み込み\n  /status               アクティブなプリセット、推論、強さ、セッション統計を表示\n  /history              チャットログに保存されたメッセージを表示\n  /q                    チャットを終了してログを保存\n  /h                    このヘルプを表示",
+        "systemPromptCleared": "システムプロンプトをクリアしました。",
+        "systemPromptEmpty": "現在システムプロンプトは設定されていません。",
+        "systemPromptPrompt": "システムプロンプトを入力（Enter で保持/キャンセル、/m で複数行、'clear' で削除）:",
+        "systemPromptUnchanged": "システムプロンプトは変更されていません。",
+        "systemPromptUpdated": "システムプロンプトを更新しました。",
+        "turnInterrupted": "中断しました。プロンプトに戻ります。"
+      },
+      "cm": {
+        "success": "{{ .Lines }} 行のセグメントから並列テキストを正常に生成しました -> {{ .Target }}"
+      },
+      "jd": {
+        "fullyAligned": "両方の JSON 構造は完全に一致しています。欠落キーはありません。",
+        "mergedSuccess": "'{{ .TranslationFile }}' の翻訳キーを '{{ .TargetFile }}' に正常にマージしました。",
+        "partCreated": "パート {{ .PartNumber }} を作成しました: {{ .PartPath }}",
+        "savedSuccess": "欠落キーの出力を '{{ .OutputPath }}' に正常に保存しました。",
+        "splitSuccess": "JSON ファイルを {{ .Count }} 個のパートに正常に分割しました。"
+      },
+      "models": {
+        "completion": "レガシー v1/completions プリセット。カスタマイズするには設定ファイルを編集してください。",
+        "dual": "ハイブリッド Instruct/Reasoning プリセット（-r で切り替え）。",
+        "effort": "推論の強さパラメーターをサポートする推論プリセット。",
+        "fallback": "任意の OpenAI 互換 API 用の汎用プリセット。",
+        "genericprep": "ユーザーのテキストの前にプロンプトを付加する汎用プリセット。",
+        "genericsys": "システムプロンプトを使用する汎用プリセット。",
+        "instruct": "標準的なインストラクトベースのプリセット。",
+        "noHelp": "このプリセットで利用可能なヘルプテキストはありません。",
+        "reasoning": "専用の推論プリセット。"
+      },
+      "or": {
+        "audioCompletionTokens": "  - 音声（完了）",
+        "audioPromptTokens": "  - 音声（プロンプト）",
+        "batchBase64ImageWarning": "警告: インラインの base64 data-URI 画像が検出されました。OpenRouter Batch API は、許可リストに登録されたアカウントとサポート対象プロバイダーにのみインライン base64 画像を許可します。",
+        "batchCallbackUrl": "コールバック URL",
+        "batchCancelAcceptedHeader": "OpenRouter バッチのキャンセルを要求しました",
+        "batchCancelAsyncNote": "注意: アップストリームプロバイダーがキャンセルを確認するまでステータスは 'in_progress' のままです。最終ステータスを確認するには `telocity openrouter run` を再実行してください。",
+        "batchCreatedAt": "作成日時",
+        "batchDeleteConfirmPrompt": "OpenRouter バッチ '{{ .BatchId }}' とその保存済みアーティファクトを完全に削除してもよろしいですか？",
+        "batchDeletedHeader": "OpenRouter バッチを削除しました",
+        "batchDownloadingProgress": "OpenRouter バッチ結果をダウンロード中... {{ .Count }} 行を取得",
+        "batchDroppedProviderKeys": "警告: OpenRouter Batch API でサポートされていない同期専用のプロバイダールーティングキーを破棄しました: {{ .Keys }}",
+        "batchEmbeddingsDroppedProvider": "警告: /v1/embeddings バッチは 'provider' を受け付けないため、ホイストされたプロバイダー設定を破棄しました。",
+        "batchEndedNoResultsHeader": "OpenRouter バッチは結果なしで終了しました",
+        "batchEndpoint": "エンドポイント",
+        "batchError": "エラー",
+        "batchExpiresAt": "有効期限",
+        "batchId": "バッチ ID",
+        "batchInProgressHeader": "OpenRouter バッチステータス",
+        "batchListEmpty": "OpenRouter バッチが見つかりません。",
+        "batchListHasMore": "さらにバッチがあります。追加ページを取得するには `--after {{ .LastId }}` または `--all` を指定してください。",
+        "batchListHeader": "OpenRouter バッチ",
+        "batchMissingResultsWarning": "警告: 送信された {{ .Count }} 件のリクエストに OpenRouter からの結果エントリがありませんでした。`telocity batch retry` で再試行できるよう、合成エラー行をインプレースで書き込みました。",
+        "batchModel": "モデル",
+        "batchOpenRouterDeletion": "OpenRouter アーティファクト",
+        "batchPollingStatus": "バッチ {{ .BatchId }}: {{ .Status }}...",
+        "batchPollInterrupted": "ポーリングがユーザーにより中断されました。バッチは OpenRouter 上で実行を続けています。後で `telocity openrouter run` を再実行して結果を取得してください。",
+        "batchPreparedHeader": "OpenRouter バッチファイルの準備完了",
+        "batchProvider": "プロバイダー",
+        "batchRequests": "リクエスト",
+        "batchRetrievedHeader": "OpenRouter バッチ結果を取得しました",
+        "batchRetrieveHint": "バッチは OpenRouter に保存されています。後で `telocity openrouter run {{ .Source }}` を再実行してステータス確認または結果ダウンロードを行ってください。",
+        "batchSize": "ペイロードサイズ",
+        "batchSourceFile": "ソースファイル",
+        "batchStatsHeader": "=== OpenRouter バッチ統計: {{ .FileName }} ===",
+        "batchStatus": "ステータス",
+        "batchSubmittedHeader": "OpenRouter バッチを送信しました",
+        "batchTargetFile": "ターゲットファイル",
+        "batchUpstreamDeletion": "アップストリームプロバイダー",
+        "byokIncluded": "BYOK は制限に含まれる",
+        "byokUsageAllTime": "BYOK 使用量（全期間）",
+        "byokUsageDaily": "BYOK 使用量（日次）",
+        "byokUsageMonthly": "BYOK 使用量（月次）",
+        "byokUsageWeekly": "BYOK 使用量（週次）",
+        "cachedTokens": "  - キャッシュ",
+        "cacheWriteTokens": "  - キャッシュ書き込み",
+        "costsSection": "推定コスト",
+        "creditsSection": "クレジットと制限",
+        "failedRequests": "失敗/不正",
+        "failedSection": "失敗した/不正なリクエスト",
+        "generalSection": "一般",
+        "header": "OpenRouter API キーのステータスと制限",
+        "imageCompletionTokens": "  - 画像（完了）",
+        "isFreeTier": "無料枠ステータス",
+        "label": "キーラベル",
+        "limit": "クレジット上限",
+        "limitRemaining": "残高",
+        "limitReset": "リセット期間",
+        "malformed": "不正",
+        "modelsSection": "モデル",
+        "no": "いいえ",
+        "notAvailable": "N/A",
+        "providersSection": "プロバイダー",
+        "reasoningTokens": "  - 推論",
+        "streamTerminatedError": "ストリームが finish_reason: error で終了しました",
+        "successfulRequests": "成功",
+        "tokensSection": "トークン",
+        "totalCompletionTokens": "完了トークン合計",
+        "totalCost": "合計コスト",
+        "totalPromptTokens": "プロンプトトークン合計",
+        "totalRequests": "総リクエスト数",
+        "totalTokens": "合計トークン数",
+        "unknownError": "不明なエラー",
+        "unlimited": "無制限",
+        "upstreamCompletionCost": "アップストリーム完了コスト",
+        "upstreamInferenceCost": "アップストリーム推論コスト",
+        "upstreamPromptCost": "アップストリームプロンプトコスト",
+        "usageAllTime": "使用量（全期間）",
+        "usageDaily": "使用量（日次）",
+        "usageMonthly": "使用量（月次）",
+        "usageSection": "API 使用量の詳細",
+        "usageWeekly": "使用量（週次）",
+        "videoPromptTokens": "  - 動画（プロンプト）",
+        "yes": "はい"
+      },
+      "rd": {
+        "closeBtn": "閉じる",
+        "confirmDelete": "この本をローカルブラウザーライブラリから削除してもよろしいですか？",
+        "contentLoadError": "エラー: コンテンツを読み込めませんでした。",
+        "deleteBtn": "削除",
+        "ebookLoaded": "電子書籍を読み込みました。",
+        "emptyLibrary": "ライブラリは現在空です。書籍をインポートして開始してください。",
+        "fontSizeLabel": "フォントサイズ",
+        "importLabel": "書籍をインポート（.txt, .jsonl）",
+        "instructions": "⇦ · h · ⇧+␣   │   ⇨ · l · ␣   (⇳ スクロール)",
+        "libraryModeLoaded": "リーダーをライブラリモードで起動しました（ソースファイル未指定）。",
+        "libraryTitle": "保存済みの書籍",
+        "loadBtn": "ライブラリ",
+        "loadingMsg": "読み込み中...",
+        "nextBtn": "次へ→",
+        "noActiveBook": "CLI サーバーで開いている書籍はありません。",
+        "notFound": "404 見つかりません",
+        "portInUse": "ポート {{ .Port }} は使用中です。代替ポート {{ .NextPort }} を試しています...",
+        "previousBtn": "←前へ",
+        "readingFile": "ファイルを読み込み中: '{{ .sourcePath }}'",
+        "recalcProgressMsg": "レイアウトを再計算中...",
+        "recalcTitle": "ページ分割レイアウトを再計算",
+        "reflowingMsg": "リフロー中...",
+        "savedLabel": "保存済み",
+        "searchPlaceholder": "検索...",
+        "searchTitle": "書籍を検索（/）",
+        "seekingPageMsg": "ページを検索中 ",
+        "serverRunningAt": "電子書籍リーダーは {{ .url }} で実行中です",
+        "sizeHXLarge": "HX-Large",
+        "sizeLarge": "大",
+        "sizeMedium": "中",
+        "sizeMediumL": "中-L",
+        "sizeNormal": "標準",
+        "sizeSmall": "小",
+        "sizeTHXLarge": "THX-Large",
+        "sizeTXLarge": "TX-Large",
+        "sizeVSmall": "V-Small",
+        "sizeXLarge": "特大",
+        "staleBooksNotice": "30 日間開かれていない書籍は自動的に削除されます。",
+        "storageUnavailable": "ストレージを利用できません。",
+        "syncBtn": "同期",
+        "syncFailed": "同期に失敗しました",
+        "syncingMsg": "現在の書籍を同期中...",
+        "syncLabel": "デスクトップ CLI と同期",
+        "themeToggleTitle": "テーマを切り替え",
+        "title": "Telocity リーダー"
+      },
+      "sp": {
+        "fileSplitSuccess": "ファイルを正常に分割しました: '{{ .SourcePath }}'",
+        "partCreated": "  - パート {{ .PartNumber }} を作成: {{ .PartPath }}"
+      },
+      "st": {
+        "blockDeleted": "区切り文字間の内容を削除しました。",
+        "blockExtracted": "区切り文字間の内容を抽出しました。",
+        "commentsSkippedUnknownLanguage": "コメント削除をスキップしました（言語を認識できません。--lang で指定してください）。",
+        "commentsStripped": "コードコメントを削除しました（{{ .Language }}）。",
+        "compressed": "空行を圧縮しました。",
+        "newlinesNormalized": "ファイル内容を正規化して保存しました。",
+        "unformatted": "Markdown の太字/斜体を削除しました。"
+      },
+      "swe": {
+        "alreadyInMode": "既に {{ .Mode }} モードです。",
+        "compactionEmptyWarning": "コンテキスト圧縮が空の要約を返しました。この実行では以降の圧縮は無効になります。",
+        "configReloaded": "ディスクから設定を再読み込みしました。",
+        "configReloadFailed": "設定の再読み込みに失敗しました: {{ .Error }}",
+        "confirmActionPrompt": "{{ .Count }} 件のアクションを実行しますか？ Enter で確認、コメントを入力して拒否、/h でコマンドを表示。",
+        "confirmExitPrompt": "エージェントが終了を希望しています。新しいタスクを入力、Enter で終了、/h でコマンドを表示。",
+        "currentEffortInfo": "現在の推論の強さ: {{ .Effort }}（パス: {{ .Paths }}）\n有効な値: {{ .ValidValues }}（または 'reset'）",
+        "disabledLabel": "オフ",
+        "effortReset": "推論の強さをプリセットのデフォルト（{{ .Effort }}）にリセットしました。",
+        "effortSwitched": "推論の強さを {{ .Effort }} に設定しました（{{ .Paths }}）。",
+        "effortSwitchedWithReasoning": "推論バリアントに切り替え、強さを {{ .Effort }} に設定しました（{{ .Paths }}）。",
+        "enabledLabel": "オン",
+        "exitedByUser": "ユーザーにより終了しました。",
+        "interruptedExiting": "ユーザーにより中断されました。終了します。",
+        "interruptedPrompt": "中断しました。コメント/コマンドを入力してください（/h で利用可能なコマンド、/q で終了）。",
+        "invalidReasonArg": "無効な /reason 引数 '{{ .Value }}' です。切り替えには '/reason'、'/reason on'、または '/reason off' を使用してください。",
+        "limitsExceededPrompt": "上限を超過しました（上限: {{ .StepLimit }} ステップ、${{ .CostLimit }} | 現在: {{ .Steps }} ステップ、${{ .Cost }}）。",
+        "multilineHint": "（複数行入力: 終了するには単独の '.' を入力してください）",
+        "newCostLimitPrompt": "新しいコスト上限（Enter で現在値を保持、0 で無制限）:",
+        "newStepLimitPrompt": "新しいステップ上限（Enter で現在値を保持、0 で無制限）:",
+        "noneDetected": "検出なし",
+        "outsideWorkspaceWarning": "警告: {{ .Tool }} がワークスペース外のパス（{{ .Workspace }}）を対象にしています: {{ .Path }}",
+        "reasoningSwitched": "推論 {{ .State }}（バリアント: {{ .Variant }}{{ .Effort }}）。",
+        "reasoningToggleUnsupported": "プリセット '{{ .Preset }}'（{{ .Type }}）には別個の instruct/reasoning バリアントが定義されていません。",
+        "runSummary": "実行終了 [{{ .Status }}] — ステップ: {{ .Steps }}、コスト: ${{ .Cost }}、トークン: {{ .Tokens }}",
+        "runtimeControlUnavailable": "このセッションでは対話型のプリセット切り替えは利用できません。",
+        "runtimeStatus": "モード: {{ .Mode }} | プリセット: {{ .Preset }}（{{ .Variant }}、モデル: {{ .Model }}）\n推論: {{ .Reasoning }} | 強さ: {{ .Effort }} | 画像: {{ .Images }}\nコンテキスト: {{ .ContextMode }}（ウィンドウ: {{ .ContextWindow }}） | ステップ: {{ .Steps }} | トークン: {{ .Tokens }} | コスト: ${{ .Cost }}",
+        "savedTrajectory": "軌跡を '{{ .OutputPath }}' に保存しました",
+        "slashHelp": "現在のモード: {{ .Mode }}\n  /u               human モードに切り替え（ワークスペース内の read/edit/write と fetch を自動承認。bash とワークスペース外ではプロンプト）\n  /c               confirm モードに切り替え（実行前にすべてのツール呼び出しを確認）\n  /y               yolo モードに切り替え（すべてのツールを確認なしで実行）\n  /r [on|off]      推論のオン/オフを切り替え（内部プリセットバリアントを切り替えて設定を再読み込み）\n  /e [level|reset] 推論の強さを表示または設定（none, minimal, low, medium, high, xhigh, max）\n  /reload          ディスクから config.json をアクティブセッションに再読み込み\n  /status          アクティブなプリセット、推論、強さ、セッション統計を表示\n  /m               複数行コメント/入力を開始\n  /q               エージェントを終了して軌跡を保存\n  /h               このヘルプを表示",
+        "switchedMode": "{{ .Mode }} モードに切り替えました。",
+        "unsetLabel": "未設定",
+        "whatDoYouWantToDo": "どうしますか？（/h でコマンド、/m で複数行、/q で終了）"
+      },
+      "tc": {
+        "aboveTripleHeader": "中央値の 3 倍を超えるトークン異常:",
+        "anomalyRow": "  行 {{ .Line }} {{ .CustomId }}: {{ .Tokens }} トークン",
+        "availableModelsForDownload": "ダウンロード可能なモデル: {{ .AvailableModels }}",
+        "avgTc": "リクエストあたりの平均トークン数:",
+        "chunkAboveTripleHeader": "中央値チャンクサイズの 300% を超える重大な外れ値チャンク:",
+        "chunkAnomalyRow": "  チャンク {{ .Line }} {{ .CustomId }} -> {{ .Tokens }} トークン",
+        "chunkAvgTc": "チャンクあたりの平均トークン数:",
+        "chunkDoubleToTripleHeader": "中央値チャンクサイズの 200% を超える外れ値チャンク:",
+        "chunkMedianTc": "チャンクあたりの中央値トークン数:",
+        "chunkSizeIgnoredForJsonl": "注意: 自動検出された JSONL 入力では --chunksize は無視されます（生のプレーンテキストチャンク分割を強制するには --raw を指定）。",
+        "doubleToTripleHeader": "中央値の 2 倍から 3 倍のトークン異常:",
+        "downloadingModelFiles": "'{{ .ModelName }}' のモデルファイルをダウンロード中...",
+        "downloadSuccess": "'{{ .ModelName }}' のファイルを正常にダウンロードしました:",
+        "medianTc": "リクエストあたりの中央値トークン数:",
+        "tc": "合計トークン数:",
+        "workerOomRetry": "[TokenWorkerPool] ワーカーがクラッシュ/OOM しました。メモリ制限を調整してチャンクを再試行しています...（残り {{ .Retries }} 回）",
+        "writingFilesTo": "{{ .StateDir }} にファイルを書き込み中..."
+      }
+    },
+    "lcli": {
+      "deletionAborted": "削除を中止しました。",
+      "deletionConfirm": "この操作は元に戻せません。削除してもよろしいですか？ (y/N): ",
+      "redacted": "[非表示]",
+      "yN": "y"
+    },
+    "lllm": {
+      "anotherInstanceIsProcessing": "別のインスタンスがこのファイルを既に処理中です。完了を待つか、その実行が放棄されていると確信できる場合は -F/--force でロックを引き継いでください。",
+      "apiDebugTemplate": "デバッグ [API レスポンスステータス]: {{ .Status }}\nデバッグ [API 生エラーボディ]: {{ .Body }}",
+      "batchProgress": "バッチを処理中: {{ .Completed }}/{{ .Total }}...",
+      "closingTag": "終了タグ",
+      "ctrlCPressed": "\nCtrl+C が押されました。現在のバッチを完了して進捗を保存します。停止後に強制終了するにはもう一度 Ctrl+C を押してください。\n",
+      "ctrlCPressed2": "\n現在のバッチを完了中です。強制終了は停止後に利用可能になります。\n",
+      "dryRunHeader": "ドライランプレビュー: {{ .Count }} チャンク（モード: {{ .Mode }}）",
+      "dryRunMoreChunks": "  ...（他 {{ .Count }} チャンクを省略）",
+      "dryRunPreviewLine": "  #{{ .Index }}（{{ .Lines }} 行、{{ .Chars }} 文字）: {{ .Preview }}",
+      "dryRunStats": "チャンクあたりの行数 — 最小: {{ .Min }}、中央値: {{ .Median }}、平均: {{ .Avg }}、最大: {{ .Max }}",
+      "filesMerged": "ファイルを正常にマージしました: '{{ .MergedFileName }}'。",
+      "generatingRequests": "バッチ処理用に {{ .Count }} 件のリクエストを生成中...",
+      "lockTakenOver": "--force でバッチロックを引き継ぎました。",
+      "openingTag": "開始タグ",
+      "processedChunkOf": "チャンク {{ .Processed }} / {{ .Total }} を処理しました",
+      "processingComplete": "このファイルの処理は既に完了しています。",
+      "progressSavedTerminating": "進捗を保存しました。終了します。",
+      "quittingWithoutSaving": "\n強制終了します。現在のバッチは失敗として記録され、以降のバッチのリクエストはスキップされます。\n",
+      "retrying": "[試行 {{ .Attempt }}] チャンクが失敗しました。再試行中...",
+      "retryWithTemp": "[試行 {{ .Attempt }}] チャンクが失敗しました。temperature {{ .Temp }} で再試行中...",
+      "sourceEmpty": "ソースファイルが空か、空白のみが含まれています。出力は生成されません。",
+      "staleLockRecovered": "中断された実行が残した古いバッチロックを削除しました。",
+      "terminatedForcefully": "\n強制終了しました。部分的な進捗と現在のバッチの失敗は保存されました。\n",
+      "wroteEntries": "{{ .Count }} 件のエントリを '{{ .TargetPath }}' に正常に書き込みました"
+    }
+  }
+}
